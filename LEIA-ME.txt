@@ -14,7 +14,7 @@ O que é esta pasta
 2) Publicar esta pasta (GitHub Pages, gratuito)
   - Crie uma conta em github.com e um repositório novo, por exemplo "preventivas-allonda" (Public).
   - Clique em "uploading an existing file" e arraste TODO o conteúdo desta pasta
-    (inclusive as pastas "fonts" e "icones"). Clique em "Commit changes".
+    (todos os arquivos; não há subpastas). Clique em "Commit changes".
   - Settings > Pages > Source: "Deploy from a branch" > Branch: main / (root) > Save.
   - Em 1 a 2 minutos o app fica em https://SEU-USUARIO.github.io/preventivas-allonda/
 

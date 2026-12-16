@@ -1,5 +1,5 @@
 /* Guarda o app no celular para abrir sem internet. Troque VERSAO a cada atualização. */
-const VERSAO = "16-12-2026a";
+const VERSAO = "16-12-2026b";
 const CACHE = "preventivas-" + VERSAO;
 const ARQUIVOS = [
  "./",
@@ -14,19 +14,19 @@ const ARQUIVOS = [
  "api.js",
  "heic2any.min.js",
  "manifest.webmanifest",
- "fonts/barlow-condensed-latin-600-normal.woff2",
- "fonts/barlow-condensed-latin-700-normal.woff2",
- "fonts/barlow-condensed-latin-800-normal.woff2",
- "fonts/barlow-latin-400-normal.woff2",
- "fonts/barlow-latin-500-normal.woff2",
- "fonts/barlow-latin-600-normal.woff2",
- "fonts/barlow-latin-700-normal.woff2",
- "fonts/ibm-plex-mono-latin-500-normal.woff2",
- "fonts/ibm-plex-mono-latin-600-normal.woff2",
- "icones/apple-touch-icon.png",
- "icones/icone-192.png",
- "icones/icone-512.png",
- "icones/icone-mask-512.png"
+ "apple-touch-icon.png",
+ "barlow-condensed-latin-600-normal.woff2",
+ "barlow-condensed-latin-700-normal.woff2",
+ "barlow-condensed-latin-800-normal.woff2",
+ "barlow-latin-400-normal.woff2",
+ "barlow-latin-500-normal.woff2",
+ "barlow-latin-600-normal.woff2",
+ "barlow-latin-700-normal.woff2",
+ "ibm-plex-mono-latin-500-normal.woff2",
+ "ibm-plex-mono-latin-600-normal.woff2",
+ "icone-192.png",
+ "icone-512.png",
+ "icone-mask-512.png"
 ];
 
 self.addEventListener("install", e => {

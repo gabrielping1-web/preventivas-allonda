@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8261c">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<script src="config.js"></script>
+<script src="api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preventivas Allonda Incêndio</title>
+<style>
+/* Layout: field form, one column on the phone; sticky header with two views (Nova / Registros); sections color-coded like the paper checklist */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --sunk:#e9ebef; --line:#d5d9e0; --fg:#1b2230; --muted:#5d6676;
+  --red:#c8261c; --red-soft:#fbe6e4; --ok:#1d7a46; --ok-soft:#e2f3e8; --warn:#a35d00; --warn-soft:#fdf0dc;
+  --s1:#1f5fad; --s2:#5b3a97; --s3:#127466; --s4:#9a5b14; --s5:#2b3445;
+  --chip:#ffffff; --chip-on:#1b2230; --chip-on-fg:#ffffff;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",Arial,Helvetica,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --surface:#1b212b; --sunk:#151a22; --line:#2f3745; --fg:#e7eaf0; --muted:#9aa3b2;
+  --red:#ff6a5c; --red-soft:#3a1d1b; --ok:#5fd08c; --ok-soft:#173226; --warn:#f2b155; --warn-soft:#3a2a12;
+  --s1:#6aa4ef; --s2:#a98be0; --s3:#4cc2ae; --s4:#e0a35a; --s5:#aab4c5;
+  --chip:#1b212b; --chip-on:#e7eaf0; --chip-on-fg:#12161d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1b212b; --sunk:#151a22; --line:#2f3745; --fg:#e7eaf0; --muted:#9aa3b2;
+  --red:#ff6a5c; --red-soft:#3a1d1b; --ok:#5fd08c; --ok-soft:#173226; --warn:#f2b155; --warn-soft:#3a2a12;
+  --s1:#6aa4ef; --s2:#a98be0; --s3:#4cc2ae; --s4:#e0a35a; --s5:#aab4c5;
+  --chip:#1b212b; --chip-on:#e7eaf0; --chip-on-fg:#12161d; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.4;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 120px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.05;margin-right:auto;min-width:0}
+.brand img.logo{height:26px;width:auto;align-self:flex-start;margin-bottom:7px}
+.brand b{font-family:var(--f-display);font-size:22px;letter-spacing:.3px;text-transform:uppercase}
+.brand b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:2px}
+.brand span{font-size:12.5px;color:var(--muted)}
+nav.tabs{display:flex;background:var(--sunk);border-radius:10px;padding:3px}
+nav.tabs a{font-family:var(--f-display);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.4px;padding:7px 14px;border-radius:8px;color:var(--muted);text-decoration:none}
+nav.tabs a[aria-current="page"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.notice{border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0;background:var(--warn-soft);color:var(--fg);border:1px solid var(--line)}
+.notice b{color:var(--warn)}
+h2.sec{font-family:var(--f-display);font-size:19px;letter-spacing:.4px;text-transform:uppercase;margin:0;color:#fff;padding:8px 12px;display:flex;align-items:center;gap:8px}
+h2.sec .n{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+h2.sec small{margin-left:auto;font-family:var(--f-body);font-size:12px;text-transform:none;letter-spacing:0;font-weight:500;opacity:.9;text-align:right}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+.card.c1 h2{background:var(--s1)} .card.c1 .n{color:#1f5fad}
+.card.c2 h2{background:var(--s2)} .card.c2 .n{color:#5b3a97}
+.card.c3 h2{background:var(--s3)} .card.c3 .n{color:#127466}
+.card.c4 h2{background:var(--s4)} .card.c4 .n{color:#9a5b14}
+.card.c5 h2{background:var(--s5)} .card.c5 .n{color:#2b3445}
+.card.c0 h2{background:var(--s5)} .card.c0 .n{color:#2b3445}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2.sec{color:#12161d}}
+:root[data-theme="dark"] h2.sec{color:#12161d}
+.body{padding:4px 12px 12px}
+.row{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}
+.row:last-child{border-bottom:0}
+.row .num{font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--muted);padding-top:2px}
+.row .lbl{font-weight:600;font-size:16px}
+.row .lbl small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.row .ctl{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp>span.k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;min-width:58px}
+.chips{display:inline-flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--fg);font:600 15px var(--f-body);min-width:46px;height:40px;padding:0 10px;border-radius:9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav.tabs a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--chip-on);border-color:var(--chip-on);color:var(--chip-on-fg)}
+.chip.ok[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.bad[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.hose .chip.bad{min-width:auto}
+.chip.miss{border-color:color-mix(in srgb,var(--red) 45%,var(--line));color:var(--red)}
+.chip.miss[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.row.err{background:var(--red-soft);margin:0 -12px;padding-left:12px;padding-right:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;min-width:0}
+input[type=text],input[type=date],input[type=time],input[type=month],input[type=search],input[type=number],textarea,select{font:500 16px var(--f-body);color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+textarea{min-height:92px;resize:vertical}
+.mono{font-family:var(--f-mono)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:12px}
+@media (max-width:560px){.g3{grid-template-columns:1fr 1fr}.g3 .wide{grid-column:1/-1}}
+.tipos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media (max-width:560px){.tipos{grid-template-columns:repeat(2,1fr)}}
+.tipos .chip{height:auto;padding:8px 6px;line-height:1.1;font-size:14px}
+.ac{position:relative}
+.ac ul{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:300px;overflow:auto;z-index:4}
+.ac li{padding:8px 10px;border-radius:7px;cursor:pointer}
+.ac li[aria-selected="true"],.ac li:hover{background:var(--sunk)}
+.ac li b{font-family:var(--f-mono);font-size:15px}
+.ac li span{display:block;font-size:13px;color:var(--muted)}
+.picked{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.picked b{color:var(--fg)}
+.hose-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0 4px}
+.hose-head b{font-family:var(--f-display);font-size:18px;text-transform:uppercase;letter-spacing:.3px;color:var(--s2);margin-right:auto}
+.hose{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;display:grid;gap:8px}
+.hose .t{font-family:var(--f-display);font-weight:800;font-size:17px}
+.hose .grp>span.k{min-width:86px}
+.hose input[type=month]{max-width:170px;width:170px}
+.hose input[type=month]:disabled{opacity:.45}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.bad{background:var(--red-soft);color:var(--red)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+@media (max-width:560px){.photos{grid-template-columns:repeat(3,1fr)}}
+.ph{position:relative;aspect-ratio:1;max-width:100%;border-radius:9px;overflow:hidden;background:var(--sunk);border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:30px;cursor:pointer}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.slot{border:1.5px dashed var(--line);border-radius:10px;padding:8px;display:grid;gap:8px;align-content:start;min-width:0}
+.slot.done{border-style:solid;border-color:var(--ok)}
+#ident-row.err{background:var(--red-soft);border-radius:8px;outline:6px solid var(--red-soft)}
+.hr{display:flex;gap:6px;align-items:center}.hr input{flex:1;min-width:0}
+@media (max-width:560px){#horas-row{grid-template-columns:1fr}}
+#horas-row.err{background:var(--red-soft);border-radius:8px;outline:6px solid var(--red-soft)}
+#team-row.err{background:var(--red-soft);border-radius:8px;outline:6px solid var(--red-soft)}
+.tm{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:6px 6px 6px 10px}
+.tm b{font-weight:600;margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.tm span{font-size:13px;color:var(--muted)}
+#mo .chip{height:auto;min-height:40px;padding:6px 10px;line-height:1.15;text-align:left}
+#mo .chip small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+.hose.miss-h{border-color:color-mix(in srgb,var(--red) 45%,var(--line));border-style:dashed}
+.hose.err{border-color:var(--red);background:var(--red-soft)}
+.slot.err{border-color:var(--red);background:var(--red-soft)}
+.slot .st{font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.1}
+.slot .st span{display:block;font-family:var(--f-body);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.slot .ph{aspect-ratio:4/3}
+.slot .sb{display:flex;gap:6px}
+.slot .sb label{flex:1;height:38px;font-size:13.5px;padding:0 6px}
+.ph.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center;border-style:dashed}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:700 15px var(--f-body);height:44px;padding:0 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dark{background:var(--chip-on);border-color:var(--chip-on);color:var(--chip-on-fg)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.sm{height:36px;font-size:14px;padding:0 12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar .in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:12px}
+.bar .prog{flex:1;min-width:0}
+.bar .prog .t{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:6px;background:var(--sunk);border-radius:3px;margin-top:5px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--chip-on);color:var(--chip-on-fg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
+.errbox{background:var(--red-soft);border:1px solid var(--red);color:var(--fg);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px}
+.errbox b{color:var(--red)}
+/* registros */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-family:var(--f-display);font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600}
+.stat.bad b{color:var(--red)}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-top:14px}
+@media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:1/-1}}
+.list{margin-top:12px;display:grid;gap:8px}
+.rec{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.rec.nc{border-left-color:var(--red)}
+.rec .tg{font-family:var(--f-mono);font-weight:600;font-size:16px}
+.rec .meta{font-size:13px;color:var(--muted);grid-column:1/-1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .rt{text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bombas-resumo{background:var(--surface);border:2px solid var(--s2);border-radius:12px;padding:12px 14px;margin-top:14px}
+.bombas-resumo .t{font-weight:700;font-size:16px}
+.bombas-resumo .s{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.bombas-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bomba-chip{display:flex;justify-content:space-between;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:10px;padding:10px 12px;font:inherit;cursor:pointer;text-align:left}
+.bomba-chip b{font-size:15px}.bomba-chip small{color:var(--muted);font-variant-numeric:tabular-nums}
+.bomba-chip.ok{border-color:#1b8a5a;background:rgba(27,138,90,.1)}.bomba-chip.ok small{color:#1b8a5a;font-weight:700}
+.sec-intro{background:rgba(91,58,151,.09);border-left:4px solid var(--s2);border-radius:6px;padding:9px 11px;margin:4px 0 8px;font-size:14px;font-weight:600}
+.card.c3 .sec-intro{background:rgba(18,116,102,.09);border-left-color:var(--s3)}
+.card-bomba{scroll-margin-top:12px}
+.empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);margin-top:14px}
+.empty-state b{display:block;color:var(--fg);font-size:17px;margin-bottom:4px}
+dialog{border:0;border-radius:14px;padding:0;background:var(--surface);color:var(--fg);width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px)}
+#lb{width:min(1000px,calc(100% - 16px));background:#0e1116;color:#e7eaf0}
+.lb-h,.lb-f{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.lb-h b{margin-right:auto;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.lb-f{justify-content:space-between;font-variant-numeric:tabular-nums}
+.lb-b{display:flex;justify-content:center;background:#000}
+.lb-b img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;display:block}
+.gal button{all:unset;cursor:pointer;display:block;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--sunk);max-width:100%}
+.gal button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+dialog::backdrop{background:rgba(10,14,20,.55)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.dlg-h b{font-family:var(--f-mono);font-size:18px;margin-right:auto}
+.dlg-b{padding:12px 14px;display:grid;gap:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+pre.log{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;background:var(--sunk);border-radius:10px;padding:10px;margin:0;max-height:260px;overflow:auto}
+.ncl{margin:0;padding-left:18px;font-size:14px}
+.ncl li{color:var(--red)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.gal a{display:block;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--sunk);max-width:100%}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.confirm{background:var(--red-soft);border:1px solid var(--red);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+/* seletor de checklist (Hidrante / Gás inerte / Porta corta-fogo) – mesmo app, mesmo link */
+.mods a{line-height:1.1;display:flex;align-items:center;justify-content:center}
+@media (max-width:600px){.mods{grid-template-columns:repeat(6,1fr)!important}.mods a{grid-column:span 2}}
+.mods{flex-basis:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--sunk);border-radius:10px;padding:3px}
+.mods a{font-family:var(--f-display);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.3px;padding:6px 4px;min-height:40px;border-radius:8px;color:var(--muted);text-decoration:none;text-align:center}
+.mods a[aria-current="page"]{background:var(--red);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.mods a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+</style>
+<style>
+.mp,.ac li .mp{display:inline-block!important;width:auto!important;font-family:var(--f-mono);font-size:.78em;font-weight:700;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.ac li b.atv-t{font-family:var(--f-display);font-size:19px;font-weight:700;letter-spacing:.2px}
+#picked b.atv-t{font-family:var(--f-display);font-size:19px;display:block;color:var(--fg)}
+.ativos{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media (min-width:600px){.ativos{grid-template-columns:repeat(4,1fr)}}
+.ativos .chip{height:auto;min-height:52px;padding:7px 8px;line-height:1.12;text-align:left;font-size:14px}
+.ativos .chip small{display:block;font-family:var(--f-mono);font-size:11.5px;font-weight:600;opacity:.75;margin-bottom:2px}
+.planos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.planos .chip{height:auto;padding:10px;line-height:1.15;font-size:17px;font-family:var(--f-display);text-transform:uppercase;letter-spacing:.4px}
+.planos .chip small{display:block;font-family:var(--f-body);text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;opacity:.8}
+.alerta{background:var(--red-soft);border:1.5px solid var(--red);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:14px}
+.alerta b{color:var(--red)}
+.xin{max-width:130px}
+.xin.wide{max-width:200px}
+.unit{color:var(--muted);font-size:14px}
+#plano-row.err,#ativo-row.err{background:var(--red-soft);border-radius:8px;outline:6px solid var(--red-soft)}
+</style>
+</head>
+<body data-mod="porta">
+
+<header class="top"><div class="in">
+  <div class="brand"><img class="logo" alt="Allonda" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWEAAAA6CAMAAABWHxhlAAAAYFBMVEUAKyj///8ABgMAFRExVlOInJtviIasurlYdXMAIBwPOjeWqKfm6upOami3w8JjfHva4eDF0M8dSEXQ2djL1NR9k5JGWlgiQD2BjIo4S0koMi8AAAAAAAAAAAAAAAAAAADfvQDkAAAAIHRSTlP/AP////////////8V//H/TrD/fZT///////8AAAAAAMwWzD0AAAolSURBVHja1VzbtqQoDFWCKOK1bqd6/v9DB62byk6A0/XSrJnVPaMFZIdskhAsyn+ndWsr/7FWZAhYV43Wp/bk/9H6z/B5Uv2ng/af2f14/AGvuMh49bz+5bwO3LbF0tr2dBvr98i3Jmj95fmwDh72flIO/CRopqqnFEwu7j42/SJM3zf99DcId9WtIKUUPZtS8+dh+/7fn6aq3e8temXgx6v7n9vdDzG5prXqMbB9/uv/q7g/p69Ae42sw0ea+Qlo9o+LYOLnSI936fHnXyB86f28bLFpdNqgX6C2G26g8AVqueHmkVSx4ORuHl3wU6/s2zov9ExdX4oPnipXnqlIbEr9EShpureHqZHeSVxV1b1ORPjcUyCmaj7PnQIQ7IYrDXhl28VubjelfoanWnn5Fxaq0HM1PvUUYmkn/BNujBNr0qMNIdnyotF351xjkhC+E4JnQwKN4sV8GSxYOQpaYdd7a/FPLjfaW81RhcvMe4hw/+RohdTeZCBcHKjus/EUwLK28lyNu5n+1plrHOH5B5vphkNPCL56B1sBwKIz4ja/bm+dx5liSCwjtHBq+kXDSO0t5SCsoU3/gZDY88bqy8YrpzmV/RRDuMKS2uJDUZOVny+4qUQaNp7b/CbmSKWsrxmi9eoY0HCNmZs3FDRHZnLbd6uqbG71oEf/twjCvcIz2tLsF2nYMwT5pXlTlGTBlSRquLkuas+h4WChiJBs17upS/PTLHTlZIS7H24+W3ggDZvf0HDjd7ZzORdJKPjfa8a+zliri9r7LIQpRPiPkrbeFw27snela8vIGp54Ud8eUYmZLYGG7QQowktUUxoIdOE4lWaGhk0mDYcs0QmQbFbM0JSeIUrdls0gIDwJotIHQeRgptBw4AnVK8BOUaIB+wkKkwNa9WqfswA+kp205p56fVmjmxZDqo0RfAkJ4O2+mUDDY9yd85CQWnmSjrEFs1BPLKeuPlao1UXt1yySOJKduOZ2i6rT1RoI645HeNebFaznWzSsFU3BCibSDTZsryGtBFwwDcOfkPWxOOsRMhRhI8vd9OO4pEFYhHe9tdry3SEAaNjbVjSqXjliKIcDwHYx+A5C7N8uSNiGQ61yNEzucqlvFHcl9pAwcc4mkpjFvMTWi1DV0R43rgRyMGnfawKPLNkj5+2GUEwFwzBbntldvYc07NXOp0c6a2OT3EFyPdrIwWyjmR+9s4dAxk13iAwPoVBCVO210CwoQ031WENGCftTSMNLZ9Av71l3Z4faFhKvlaONKJeF8G4mfpyW7w6Jv/XlkqLqslzkDzTxtDzoDhrI7u9VGWKpGBp+2MlAERreQ+LKo0aozkF4vwCoDLsbMmg4wZ3zS/gMlt1DeOhh+fR0YXlHjqFhmB65cKa4neRuctZ6z4f3ruII7+nQ6z6U8d3dHE/8ptBw6zki3Lgk4csL7zlZ7yMhtdf8ZLU8yQMkTdAVn+wuIrvcaipHjKjt/paG9/vCrJHTLAtvBN+0u6g06nhv2gwTMZDMgdx0ykB4L+oysyvfnVbRrGo8qi7dgDwDWXjNh2fqUmEaZv1ySMMfaj1AcgrXA+l0hAcVbPoN3x2k4Xl3ApVAwx1UlSC8p+2Cz8+TawioXchSo9X98TkPO8SytgNXoklH+ECHC1x8dwnnb1WKN3zU60b4K6bhWYrpdYvULqRHtEh2R0jOoX/EusMhwof1usLVst1dFX+KI7lzRnLA4zSsRBpO9+DeiwV6w1cswbI8AnPgzptChGsQWwjd/ZaGj+f4syA8wSFOeVmyRe08DddKOCgLILkCF4oNOAKEj/IswwjdIfHpssMuHlVzC13Yg6bSFnkIV7jo4JGlNtIpVwDJBaiEhkSEgy2yRQ7te5P9JQ0HB4ww0ysIX0DejuTrBb8crm7NQHJCUtlLGsKBy7Ra6pVVWML5W0JUzcAo7kFjPg3zWepOoOGAv9Y95NiXLaY0hANxVksNQ4azRMMuSsOBSUGuFoTPp+FGSo9gGn74nCeFfqL5GExEGNhRB2zo7c0mlEHMKeVU0OQl4buSMmnYSUUHAg2HDFmgZBYfNO8RDvatBxe1XHcJ528J7hxXhyMJj0ZuJZY4Z9Nwz0DSIO+OD+l2CIOM3zhN08CuwQQaTnDnGCYRhQ91Qk1PIg3z6RGOiTAkFdrh0xDuKNH03t0lnL/Fo2qOJAThHaznMfR1Gu4oHL5dWtQsIcLJ2/ML4YQyiKSqVvMNGrZSlMdUtT5peGRpGK37tYo5tY50h/BENrNeLoGGTQoNnyh3Dwo51Y8rIGynbBpumLMDBpIxAeH0eqMXRAllECk0jDb5bBr2iPAIL2rnaRiOv5KdVr8srIAIp+vrbRIJNByPqvEZyEt4xuRhdTtf9MdVtT78cjj+4nPOqvgmwhklc0+Ep+I7Va0jT8NY+PCQbOWBWiopE4oOGm6SWv11KfcG4Ywl/FLYt6padbbwDtbzDLwInZQeOTE0PKvimwjnVH0+Ef5SORV2yEThe1jdfraC78NnqWHWaZmkzoHExRCeKL9e7kuXC/ApkSB8jWkYjyaWUw1c8m8hnaxq+TjCv7g/8q2q1oqn4SqVhh/jcrXBTFXrc0NAC2WZZFYtN8UQ7shmI+ziru6YcoCEN7qB9URa5pJRyZ0+c5cLHhvCXeG9fMor5Y4hDF3Jx8VNFmG4C+mrebdxQJkC6s3mlZnBhXzh7awZ4XF1O4swR8PUO1fh3/hVjxX/uC1aSBXrGGG4WMywtIYYhKFN2u29VaNhLLF9ZebYk4oWp0lgVeuDVBiqYy8XrJPlyrIgJGO1NKCVGMIOH5hzRrzSetS9I11FXznxPpblTB6MLITYD/iHzHy9xjUIBet3xRA+8flRZHorwtFrUzRGS/oXH6tSucIbhoaZKwTLUsm9XFALpy7QICIIC0cM0FqYo6XgnKuhBB/HZAvP0TCOANmqVvFC78xvv9DvjiDcC7HthYsZ4temqlNUli7TT1ynBS8Zrc4hcTRcZLGEPwPVAiSwglNEGPv1De/SLghfvkHDOtcTX4bGl4zYQmPucoEwLYsSHx8/E1K0iLARLAI7ki6BPpUxKiU2zIt12Or2RyrKppdTiVocuXQbm7AXEW6lc4iGQTga8agqTsN1mbcJkZq56vZHkM4Ulujc+/gFSWdnuQjXSsp3crmbBBpui5Rr2Rm3NInJPrzLL1piyqkyIlb1w2WsK+noUUIYrsZ3lpyZ9PwtGs7Y5xVz1/NTBadxeqdWGUq8cVOyncRFAsKdaBFni+uNvkbD6wcAKAnfnxqz4KcKjimRTaVhH20Wjk3paSkXKCFs4Iearu8THtSMrzUiufmQOfKKemc6x2LzESz8qrLasV+nMpvPU/z+61RU/PT16yMMoLnPFwSE72MBhOt7BdorCXlBT++Xso62Kf7K5stqptdCa8zn62dgPu9nQzjb5YtiVUpzw2eI0QRtfKuxBk/XFBbT/gc3kmoEkVKGWQAAAABJRU5ErkJggg=="><b>Preventivas Allonda Incêndio</b><span>RIOgaleão · <span id="mod-nome">Gás inerte</span> · <i style="font-style:normal">versão 16/12 12h40</i></span></div>
+  <nav class="tabs" aria-label="Telas">
+    <a href="#nova" id="tab-nova">Nova</a>
+    <a href="#registros" id="tab-reg">Registros</a>
+  </nav>
+  <nav class="mods" aria-label="Checklist">
+    <a href="index.html">Hidrante</a>
+    <a href="gas.html" id="mod-gas">Gás inerte</a>
+    <a href="porta.html" id="mod-porta">Porta corta‑fogo</a>
+    <a href="bomba.html" id="mod-bomba">Casa de bombas</a>
+    <a href="vga.html" id="mod-vga">VGA</a>
+    <a href="poco.html" id="mod-poco">Poço de recalque</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div id="cap-note" class="notice" hidden></div>
+  <div id="edit-note" class="notice" hidden style="border-color:var(--s1)"></div>
+  <div id="fila" class="notice" hidden style="display:grid;gap:6px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b id="fila-t" style="margin-right:auto"></b><button type="button" class="btn sm dark" id="fila-btn">Enviar agora</button></div>
+    <div id="fila-s" style="font-size:13px;color:var(--muted)"></div>
+    <details><summary style="font-size:13px">Ver checklists na fila</summary><ul id="fila-lista" style="margin:6px 0 0;padding-left:18px;font-size:13px"></ul></details>
+  </div>
+
+  <!-- ============ NOVA ============ -->
+  <section id="v-nova">
+    <form id="frm" novalidate autocomplete="off">
+      <div class="card c0">
+        <h2 class="sec"><span class="n">i</span>Identificação</h2>
+        <div class="body" style="padding-top:12px;display:grid;gap:14px">
+          <div id="plano-row" data-k="plano">
+            <div class="f" style="margin-bottom:6px">Plano da preventiva</div>
+            <div class="planos" id="planos"></div>
+          </div>
+          <div id="ativo-row" data-k="ativo">
+            <div class="f" style="margin-bottom:6px"><span id="lbl-ativo">Sistema de gás inerte</span> <span id="lbl-qtd" style="text-transform:none;letter-spacing:0;font-weight:500"></span></div>
+            <div class="ativos" id="ativos-chips" hidden></div>
+            <div class="ac">
+              <input type="search" id="atv-q" class="mono" placeholder="Digite a sala, o código PAIC ou o local (ex.: 701A, jirau)" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="atv-list" enterkeyhint="search">
+              <ul id="atv-list" role="listbox" hidden></ul>
+            </div>
+            <div class="picked" id="picked" hidden></div>
+          </div>
+          <div class="g2">
+            <label class="f" for="os">Nº da OS<input type="text" id="os" inputmode="numeric" class="mono" placeholder="Ex.: 66512345"></label>
+            <label class="f" for="data">Data<input type="date" id="data"></label>
+          </div>
+          <div class="g2" data-k="horas" id="horas-row">
+            <label class="f" for="hini">Hora de início
+              <span class="hr"><input type="time" id="hini"><button type="button" class="btn sm" id="hini-now">Agora</button></span></label>
+            <label class="f" for="hfim">Hora de término
+              <span class="hr"><input type="time" id="hfim"><button type="button" class="btn sm" id="hfim-now">Agora</button></span></label>
+          </div>
+          <div id="team-row" data-k="team">
+            <label class="f" for="mo">Responsável pelo checklist (mão de obra do Maximo)
+              <select id="mo"><option value="">Selecione…</option></select>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="alerta" class="alerta" hidden></div>
+      <div id="secs"></div>
+
+      <div class="card c5">
+        <h2 class="sec"><span class="n" id="n-obs">5</span>Observações e fotos</h2>
+        <div class="body" style="padding-top:12px;display:grid;gap:12px">
+          <label class="f" for="obs">Observações / pendências<textarea id="obs" placeholder="Descreva cada item NC (nº do item e o que foi encontrado)"></textarea></label>
+          <div>
+            <div class="f">Fotos da preventiva <span style="text-transform:none;letter-spacing:0;font-weight:500">(obrigatórias)</span></div>
+            <div class="slots" id="slots"></div>
+            <div style="margin-top:12px;display:grid;gap:6px">
+              <button type="button" class="btn" id="btn-baixar">Salvar as fotos no celular</button>
+              <div style="font-size:12.5px;color:var(--muted)">As fotos ficam guardadas neste app até o envio dar certo, mesmo se o navegador fechar. Este botão grava também uma cópia, já com data e hora, na pasta Downloads do celular.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="errs" class="errbox" hidden></div>
+    </form>
+  </section>
+
+  <!-- ============ REGISTROS ============ -->
+  <section id="v-reg" hidden>
+    <div class="stats">
+      <div class="stat"><b id="st-tot">–</b><span>Registros</span></div>
+      <div class="stat"><b id="st-hoje">–</b><span>Hoje</span></div>
+      <div class="stat bad"><b id="st-nc">–</b><span>Com NC</span></div>
+      <div class="stat"><b id="st-mes">–</b><span id="lbl-mes">Sistemas no mês</span></div>
+    </div>
+    <div class="filters">
+      <label class="f wide" for="q">Buscar<input type="search" id="q" placeholder="Sala, PAIC, local, OS ou responsável"></label>
+      <label class="f" for="fdata">Data<input type="date" id="fdata"></label>
+      <label class="f" for="fpl">Plano<select id="fpl"><option value="">Todos</option><option value="M">Mensal</option><option value="T">Trimestral</option></select></label>
+      <label class="f" for="fst">Situação<select id="fst"><option value="">Todas</option><option value="nc">Com NC</option><option value="ok">Sem pendência</option></select></label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" class="btn sm" id="btn-reload">Atualizar lista</button></div>
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty-state"><b>Carregando registros…</b>As preventivas enviadas pela equipe aparecem aqui, mais recentes primeiro.</div>
+  </section>
+</main>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="prog"><div class="t" id="prog-t">0 de 0 campos preenchidos</div><div class="track"><i id="prog-i"></i></div></div>
+  <button type="button" class="btn" id="btn-clear">Limpar</button>
+  <button type="button" class="btn primary" id="btn-send">Enviar</button>
+</div></div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<dialog id="lb" aria-label="Foto ampliada">
+  <div class="lb-h"><b id="lb-t"></b><button class="btn sm" id="lb-x" type="button">Fechar</button></div>
+  <div class="lb-b"><img id="lb-img" alt=""></div>
+  <div class="lb-f"><button class="btn sm" id="lb-prev" type="button">‹ Anterior</button><span id="lb-n"></span><button class="btn sm" id="lb-next" type="button">Próxima ›</button></div>
+</dialog>
+<dialog id="dlg">
+  <div class="dlg-h"><b id="d-tag"></b><span id="d-pill"></span><button class="btn sm" id="d-close" type="button">Fechar</button></div>
+  <div class="dlg-b" id="d-body"></div>
+</dialog>
+
+<script>
+/* ===== Qual checklist esta tela mostra: "gas" ou "porta" (vem do link ?p=) ===== */
+/* o módulo vem do servidor num atributo do <body> (scriptlet fora do JavaScript, que o Apps Script escapa diferente) */
+const MOD = ["porta","bomba","vga","poco"].find(m => m === (document.body.dataset.mod||"").trim()) || "gas";
+/* ===== Sistemas de gás inerte (P52S 2026 REV02) ===== */
+const ATIVOS_GAS = [["PAIC0044GL", "Data Center (anexo UAC)", "Painel NF230 · UAC", "PAIC0044GL"], ["PAIC0045GL", "Mapoteca UAC", "Painel NF230 · UAC", "PAIC0045GL"], ["PAIC0046GL", "Sala 701A – Casa de máquinas dos elevadores", "Cobertura TPS-2 Setor A", "PAIC0046GL"], ["PAIC0047GL", "Sala 701B – Casa de máquinas dos elevadores", "Cobertura TPS-2 Setor B", "PAIC0047GL"], ["PAIC0048GL", "Sala 701C – Casa de máquinas dos elevadores", "Cobertura TPS-2 Setor C", "PAIC0048GL"], ["PAIC0049GL", "Sala 701D – Casa de máquinas dos elevadores", "Cobertura TPS-2 Setor D", "PAIC0049GL"], ["PAIC0050GL", "Sala 601A – Quadros elétricos", "Pavimento Técnico TPS-2 Setor A", "PAIC0050GL"], ["PAIC0051GL", "Sala 601A/601AR – Exaustores", "Pavimento Técnico TPS-2 Setor A", "PAIC0051GL"], ["PAIC0052GL", "Sala 601D – Quadros elétricos", "Pavimento Técnico TPS-2 Setor D", "PAIC0052GL"], ["PAIC0053GL", "Sala PF7 6218 – Exaustores", "Pavimento Técnico TPS-2 Setor A", "PAIC0053GL"], ["PAIC0059GL", "Sala 101B – Baterias", "Via de Serviço TPS-2 Setor B", "PAIC0059GL"], ["PAIC0060GL", "Sala 101A – Baterias", "Via de Serviço TPS-2 Setor A", "PAIC0060GL"], ["PAIC0061GL", "Sala 102A – Baterias", "Via de Serviço TPS-2 Setor A", "PAIC0061GL"], ["PAIC0062GL", "Sala 602D – Exaustores", "Pavimento Técnico TPS-2 Setor D", "PAIC0062GL"], ["PAIC0063GL", "Sala 601A – Equipamentos eletrônicos", "Pavimento Técnico TPS-2 Setor A", "PAIC0063GL"], ["PAIC0064GL", "Sala 602A/602AR – Exaustores", "Pavimento Técnico TPS-2 Setor A", "PAIC0064GL"], ["PAIC0065GL", "Sala 601B – Quadros elétricos", "Pavimento Técnico TPS-2 Setor B", "PAIC0065GL"], ["PAIC0066GL", "Sala 601B – Exaustores", "Pavimento Técnico TPS-2 Setor B", "PAIC0066GL"], ["PAIC0067GL", "Sala 601B – Equipamentos eletrônicos", "Pavimento Técnico TPS-2 Setor B", "PAIC0067GL"], ["PAIC0068GL", "Sala 601C – Equipamentos eletrônicos", "Pavimento Técnico TPS-2 Setor C", "PAIC0068GL"], ["PAIC0069GL", "Sala 603C – Exaustores", "Pavimento Técnico TPS-2 Setor C", "PAIC0069GL"], ["PAIC0070GL", "Sala 602C – Exaustores", "Pavimento Técnico TPS-2 Setor C", "PAIC0070GL"], ["PAIC0071GL", "Sala 601C – Quadros elétricos", "Pavimento Técnico TPS-2 Setor C", "PAIC0071GL"], ["PAIC0072GL", "Sala 601D – Exaustores", "Pavimento Técnico TPS-2 Setor D", "PAIC0072GL"], ["PAIC0073GL", "Sala 101A – Equipamentos eletrônicos", "Via de Serviço TPS-2 Setor A", "PAIC0073GL"], ["PAIC0074GL", "Subestação 101A/102A", "Via de Serviço TPS-2 Setor A", "PAIC0074GL"], ["PAIC0075GL", "Sala 102B – Baterias", "Via de Serviço TPS-2 Setor B", "PAIC0075GL"], ["PAIC0076GL", "Sala 101B – Equipamentos eletrônicos", "Via de Serviço TPS-2 Setor B", "PAIC0076GL"], ["PAIC0077GL", "Subestação 101B/102B", "Via de Serviço TPS-2 Setor B", "PAIC0077GL"], ["PAIC0078GL", "Sala 101C – Baterias", "Via de Serviço TPS-2 Setor C", "PAIC0078GL"], ["PAIC0079GL", "Sala 102C – Baterias", "Via de Serviço TPS-2 Setor C", "PAIC0079GL"], ["PAIC0080GL", "Sala 101C – Equipamentos eletrônicos", "Via de Serviço TPS-2 Setor C", "PAIC0080GL"], ["PAIC0081GL", "Subestação 101C/102C", "Via de Serviço TPS-2 Setor C", "PAIC0081GL"], ["PAIC0082GL", "Sala 101D – Baterias", "Via de Serviço TPS-2 Setor D", "PAIC0082GL"], ["PAIC0083GL", "Sala 102D – Baterias", "Via de Serviço TPS-2 Setor D", "PAIC0083GL"], ["PAIC0084GL", "Sala 101D – Equipamentos eletrônicos", "Via de Serviço TPS-2 Setor D", "PAIC0084GL"], ["PAIC0085GL", "Subestação 101D/102D", "Via de Serviço TPS-2 Setor D", "PAIC0085GL"], ["PAIC0086GL", "Sala 602B/602BR – Exaustores", "Pavimento Técnico TPS-2 Setor B", "PAIC0086GL"], ["PAIC0087GL", "Sala 601D – Equipamentos eletrônicos", "Pavimento Técnico TPS-2 Setor D", "PAIC0087GL"], ["PAIC0088GL", "Sala 0005D/0006D – Exaustores", "Pavimento Técnico TPS-2 Setor D", "PAIC0088GL"], ["PAIC0089GL", "Sala 0007D/0008D – Exaustores", "Pavimento Técnico TPS-2 Setor D", "PAIC0089GL"], ["PAIC0090GL", "Sala 201A – Equipamentos eletrônicos", "Triagem de Bagagem TPS-2 Setor A - Porta 2038", "PAIC0090GL"], ["PAIC0091GL", "Sala 201A – Quadros elétricos", "Triagem de Bagagem TPS-2 Setor A - Porta 2034", "PAIC0091GL"], ["PAIC0092GL", "Sala 202A – Quadros elétricos", "Triagem de Bagagem TPS-2 Setor A - Porta 2021", "PAIC0092GL"], ["PAIC0093GL", "Sala 202B – Equipamentos eletrônicos", "Triagem de Bagagem TPS-2 Setor B - Porta 2042", "PAIC0093GL"], ["PAIC0094GL", "Sala 203A – Quadros elétricos", "Ponte Pátio TPS-2 Setor A - Porta QE - 203A / 36A", "PAIC0094GL"], ["PAIC0095GL", "Sala 202A – Equipamentos eletrônicos", "Triagem de Bagagem TPS-2 Setor A - Porta 2295", "PAIC0095GL"], ["PAIC0096GL", "Sala 203D – Quadros elétricos", "Ponte Pátio TPS-2 Setor D - Porta QE - 203D / 22A", "PAIC0096GL"], ["PAIC0097GL", "Sala 204B – Quadros elétricos", "Ponte Pátio TPS-2 Setor B - Porta QE - 204B / 32A", "PAIC0097GL"], ["PAIC0098GL", "Sala 204A – Quadros elétricos", "Ponte Pátio TPS-2 Setor A - Porta QE - 204A / 38A", "PAIC0098GL"], ["PAIC0099GL", "Sala 204C – Quadros elétricos", "Ponte Pátio TPS-2 Setor C - Porta QE - 204C / 26A", "PAIC0099GL"], ["PAIC0100GL", "Sala 204D – Quadros elétricos", "Ponte Pátio TPS-2 Setor D - Porta QE - 204D / 24A", "PAIC0100GL"], ["PAIC0101GL", "Sala 205B – Quadros elétricos", "Ponte Pátio TPS-2 Setor B - Porta QE - 205B / 34A", "PAIC0101GL"], ["PAIC0102GL", "Sala 205C – Quadros elétricos", "Ponte Pátio TPS-2 Setor C - Porta QE - 205C / 28A", "PAIC0102GL"], ["PAIC0113GL", "Sala 501B – Equipamentos eletrônicos", "Jirau TPS-2 Setor B", "PAIC0113GL"], ["PAIC0114GL", "Sala 501A – Equipamentos eletrônicos", "Jirau TPS-2 Setor A - Porta 5057", "PAIC0114GL"], ["PAIC0115GL", "Sala 501A – Quadros elétricos", "Jirau TPS-2 Setor A - Porta 5048", "PAIC0115GL"], ["PAIC0116GL", "Sala 501B – Quadros elétricos", "Jirau TPS-2 Setor B", "PAIC0116GL"], ["PAIC0117GL", "Sala 501C – Equipamentos eletrônicos", "Jirau TPS-2 Setor C", "PAIC0117GL"], ["PAIC0118GL", "Sala 501C – Quadros elétricos", "Jirau TPS-2 Setor C", "PAIC0118GL"], ["PAIC0119GL", "Sala 501D – Equipamentos eletrônicos", "Jirau TPS-2 Setor D", "PAIC0119GL"], ["PAIC0120GL", "Sala 501D – Quadros elétricos", "Jirau TPS-2 Setor D", "PAIC0120GL"], ["PAIC0121GL", "Sala 502A – Quadros elétricos", "Jirau TPS-2 Setor A - Porta 5031", "PAIC0121GL"], ["PAIC0122GL", "Sala 502B – Quadros elétricos", "Jirau TPS-2 Setor B", "PAIC0122GL"], ["PAIC0123GL", "Sala 502C – Quadros elétricos", "Jirau TPS-2 Setor C", "PAIC0123GL"], ["PAIC0124GL", "Sala 502D – Equipamentos eletrônicos", "Jirau TPS-2 Setor D", "PAIC0124GL"], ["PAIC0125GL", "Sala 502D – Quadros elétricos", "Jirau TPS-2 Setor D", "PAIC0125GL"], ["PAIC0126GL", "Sala 401A – Quadros elétricos", "Embarque Público TPS-2 Setor A - Porta 4049", "PAIC0126GL"], ["PAIC0127GL", "Sala 401B – Quadros elétricos", "Embarque Público TPS-2 Setor B - Porta 4001", "PAIC0127GL"], ["PAIC0128GL", "Sala 401B – Quadros elétricos", "Embarque TPS-2 Setor B - Porta 4092", "PAIC0128GL"], ["PAIC0129GL", "Sala 401C – Quadros elétricos", "Embarque Público TPS-2 Setor C - Porta 4171", "PAIC0129GL"], ["PAIC0130GL", "Sala 403C – Quadros elétricos", "Embarque Público TPS-2 Setor C - Porta 4430", "PAIC0130GL"], ["PAIC0131GL", "Sala 401D – Equipamentos eletrônicos", "Embarque Público TPS-2 Setor D - Porta 4226", "PAIC0131GL"], ["PAIC0132GL", "Sala 302B – Quadros elétricos", "Mezanino Restrito TPS-2 Setor B - Porta 3162", "PAIC0132GL"], ["PAIC0133GL", "Sala 301B – Equipamentos eletrônicos", "Mezanino Restrito TPS-2 Setor B - Porta 3163", "PAIC0133GL"], ["PAIC0134GL", "Sala 301B – Equipamentos eletrônicos", "Mezanino Público TPS-2 Setor B - Porta 3175", "PAIC0134GL"], ["PAIC0135GL", "Sala 302A – Equipamentos eletrônicos", "Mezanino Restrito TPS-2 Setor A - Porta 3016", "PAIC0135GL"], ["PAIC0136GL", "Sala 301A e Sala 302A – Equipamentos eletrônicos", "Mezanino Restrito TPS-2 Setor A - Porta 3009", "PAIC0136GL"], ["PAIC0137GL", "Sala 301A – Quadros elétricos", "Mezanino Restrito TPS-2 Setor A - Porta 3014", "PAIC0137GL"], ["PAIC0138GL", "Sala 303B – Quadros elétricos", "Mezanino Restrito TPS-2 Setor C - Porta 1050", "PAIC0138GL"], ["PAIC0139GL", "Sala 302C – Equipamentos eletrônicos", "Mezanino Restrito TPS-2 Setor C - Porta 3038", "PAIC0139GL"], ["PAIC0140GL", "Sala 302C – Quadros elétricos", "Mezanino Público TPS-2 Setor C - Porta 3043", "PAIC0140GL"], ["PAIC0141GL", "Sala 301C – Equipamentos eletrônicos", "Mezanino Público TPS-2 Setor C - Porta 3190", "PAIC0141GL"], ["PAIC0142GL", "Sala 301C – Quadros elétricos", "Mezanino Restrito TPS-2 Setor C - Porta 3036", "PAIC0142GL"], ["PAIC0143GL", "Sala 301C – Quadros elétricos", "Mezanino Público TPS-2 Setor C - Porta C41-D", "PAIC0143GL"], ["PAIC0144GL", "Sala 301D – Quadros elétricos", "Mezanino Restrito TPS-2 Setor D - Porta 3052", "PAIC0144GL"], ["PAIC0145GL", "Sala 302D – Equipamentos eletrônicos", "Mezanino Restrito TPS-2 Setor D - Porta 3056", "PAIC0145GL"], ["PAIC0034GL", "COR · Sala de TI", "Painel NF230 · COR", "PAIC1034GL"]];
+const ativoBy = c => ATIVOS.find(a=>a[0]===c) || (c==="PAIC1034GL" ? ATIVOS.find(a=>a[3]===c) : undefined);
+const mpDe = r => (r&&(r.mp||(ativoBy(r.ativo)||[])[3]))||"";
+const mpEl = c => c ? el("span",{class:"mp",text:c}) : null;
+/* ===== Planos (tarefas do MAXIMO, sem "iniciar no mobile" / "WCOMP") =====
+   x = campo extra: pressao | aviso | validade | bat | det                      */
+/* ===== Portas corta-fogo (P52S 2026 REV02) ===== */
+const ATIVOS_PORTA = [["PTCF0412GL", "Porta PT30-C", "Pier Sul / Conector / Embarque", "MPPTCF0022GL"], ["PTCF0413GL", "Porta PT31-C", "Pier Sul / Conector / Embarque", "MPPTCF0023GL"], ["PTCF0414GL", "Porta PT32-C2", "Pier Sul / Conector / Desembarque", "MPPTCF0024GL"], ["PTCF0415GL", "Porta PT33-C2", "Pier Sul / Conector / Desembarque", "MPPTCF0025GL"], ["PTCF0416GL", "Porta PT34-C4", "Pier Sul / Conector / Térreo", "MPPTCF0026GL"], ["PTCF0422GL", "Porta PT24-CVIP", "Pier Sul / Setor C / VIP", "MPPTCF0027GL"], ["PTCF0423GL", "Porta PT24-C1VIP", "Pier Sul / Setor C / VIP", "MPPTCF0028GL"], ["PTCF0424GL", "Porta PT25-CVIP", "Pier Sul / Setor C / VIP", "MPPTCF0029GL"], ["PTCF0425GL", "Porta PT25-C1VIP", "Pier Sul / Setor C / VIP", "MPPTCF0030GL"], ["PTCF0426GL", "Porta PT26-CVIP", "Pier Sul / Setor C / VIP", "MPPTCF0031GL"], ["PTCF0427GL", "Porta PT26-C1VIP", "Pier Sul / Setor C / VIP", "MPPTCF0032GL"], ["PTCF0428GL", "Porta PT27-CVIP", "Pier Sul / Setor C / VIP", "MPPTCF0033GL"], ["PTCF0429GL", "Porta PT27-C1VIP", "Pier Sul / Setor C / VIP", "MPPTCF0034GL"], ["PTCF0430GL", "Porta PT28-CVIP", "Pier Sul / Setor C / VIP", "MPPTCF0035GL"], ["PTCF0431GL", "Porta PT28-C1VIP", "Pier Sul / Setor C / VIP", "MPPTCF0036GL"], ["PTCF0432GL", "Porta PT29-CVIP", "Pier Sul / Setor C / VIP", "MPPTCF0037GL"], ["PTCF0346GL", "Porta PT01-C", "Pier Sul / Embarque / Setor C", "MPPTCF0346GL"], ["PTCF0347GL", "Porta PT01-C1", "Pier Sul / Embarque / Setor C", "MPPTCF0347GL"], ["PTCF0348GL", "Porta PT02-C", "Pier Sul / Embarque / Setor C", "MPPTCF0348GL"], ["PTCF0349GL", "Porta PT02-C1", "Pier Sul / Embarque / Setor C", "MPPTCF0349GL"], ["PTCF0350GL", "Porta PT03-C", "Pier Sul / Embarque / Setor C", "MPPTCF0350GL"], ["PTCF0351GL", "Porta PT03-C1", "Pier Sul / Embarque / Setor C", "MPPTCF0351GL"], ["PTCF0352GL", "Porta PT04-C", "Pier Sul / Embarque / Setor C", "MPPTCF0352GL"], ["PTCF0353GL", "Porta PT04-C1", "Pier Sul / Embarque / Setor C", "MPPTCF0353GL"], ["PTCF0354GL", "Porta PT05-C", "Pier Sul / Embarque / Setor C", "MPPTCF0354GL"], ["PTCF0355GL", "Porta PT05-C1", "Pier Sul / Embarque / Setor C", "MPPTCF0355GL"], ["PTCF0356GL", "Porta PT06-C", "Pier Sul / Embarque / Setor C", "MPPTCF0356GL"], ["PTCF0357GL", "Porta PT06-C1", "Pier Sul / Embarque / Setor C", "MPPTCF0357GL"], ["PTCF0339GL", "Porta PT16-B", "Pier Sul / Embarque / Setor B", "MPPTCF0339GL"], ["PTCF0340GL", "Porta PT16-B1", "Pier Sul / Embarque / Setor B", "MPPTCF0340GL"], ["PTCF0341GL", "Porta PT17-B", "Pier Sul / Embarque / Setor B", "MPPTCF0341GL"], ["PTCF0342GL", "Porta PT18-B", "Pier Sul / Embarque / Setor B", "MPPTCF0342GL"], ["PTCF0343GL", "Porta PT19-B", "Pier Sul / Embarque / Setor B", "MPPTCF0343GL"], ["PTCF0344GL", "Porta PT20-B", "Pier Sul / Embarque / Setor B", "MPPTCF0344GL"], ["PTCF0345GL", "Porta PT21-B", "Pier Sul / Embarque / Setor B", "MPPTCF0345GL"], ["PTCF0329GL", "Porta PT07-A", "Pier Sul / Embarque / Setor A", "MPPTCF0329GL"], ["PTCF0330GL", "Porta PT07-A1", "Pier Sul / Embarque / Setor A", "MPPTCF0330GL"], ["PTCF0331GL", "Porta PT08-A", "Pier Sul / Embarque / Setor A", "MPPTCF0331GL"], ["PTCF0332GL", "Porta PT09-A", "Pier Sul / Embarque / Setor A", "MPPTCF0332GL"], ["PTCF0333GL", "Porta PT10-A", "Pier Sul / Embarque / Setor A", "MPPTCF0333GL"], ["PTCF0334GL", "Porta PT11-A", "Pier Sul / Embarque / Setor A", "MPPTCF0334GL"], ["PTCF0335GL", "Porta PT12-A", "Pier Sul / Embarque / Setor A", "MPPTCF0335GL"], ["PTCF0336GL", "Porta PT13-A", "Pier Sul / Embarque / Setor A", "MPPTCF0336GL"], ["PTCF0337GL", "Porta PT14-A", "Pier Sul / Embarque / Setor A", "MPPTCF0337GL"], ["PTCF0338GL", "Porta PT15-A", "Pier Sul / Embarque / Setor A", "MPPTCF0338GL"], ["PTCF0410GL", "Porta PT23-A", "Pier Sul / Embarque / Setor A", "MPPTCF0410GL"], ["PTCF0411GL", "Porta PT23-A1", "Pier Sul / Embarque / Setor A", "MPPTCF0411GL"], ["PTCF0376GL", "Porta PT01-C2", "Pier Sul / Desembarque / Setor C", "MPPTCF0376GL"], ["PTCF0377GL", "Porta PT01-C3", "Pier Sul / Desembarque / Setor C", "MPPTCF0377GL"], ["PTCF0378GL", "Porta PT02-C2", "Pier Sul / Desembarque / Setor C", "MPPTCF0378GL"], ["PTCF0379GL", "Porta PT02-C3", "Pier Sul / Desembarque / Setor C", "MPPTCF0379GL"], ["PTCF0380GL", "Porta PT03-C2", "Pier Sul / Desembarque / Setor C", "MPPTCF0380GL"], ["PTCF0382GL", "Porta PT04-C2", "Pier Sul / Desembarque / Setor C", "MPPTCF0382GL"], ["PTCF0383GL", "Porta PT04-C3", "Pier Sul / Desembarque / Setor C", "MPPTCF0383GL"], ["PTCF0384GL", "Porta PT05-C2", "Pier Sul / Desembarque / Setor C", "MPPTCF0384GL"], ["PTCF0385GL", "Porta PT05-C3", "Pier Sul / Desembarque / Setor C", "MPPTCF0385GL"], ["PTCF0386GL", "Porta PT06-C2", "Pier Sul / Desembarque / Setor C", "MPPTCF0386GL"], ["PTCF0387GL", "Porta PT06-C3", "Pier Sul / Desembarque / Setor C", "MPPTCF0387GL"], ["PTCF0381GL", "Porta PT03-C3", "Pier Sul / Desembarque / Setor C", "MPPTCF0390GL"], ["PTCF0358GL", "Porta PT22-B", "Pier Sul / Embarque / Setor B", "MPPTCF0358GL"], ["PTCF0359GL", "Porta PT22-B1", "Pier Sul / Embarque / Setor B", "MPPTCF0359GL"], ["PTCF0369GL", "Porta PT16-B2", "Pier Sul / Desembarque / Setor B", "MPPTCF0369GL"], ["PTCF0370GL", "Porta PT16-B3", "Pier Sul / Desembarque / Setor B", "MPPTCF0370GL"], ["PTCF0371GL", "Porta PT17-B2", "Pier Sul / Desembarque / Setor B", "MPPTCF0371GL"], ["PTCF0372GL", "Porta PT18-B2", "Pier Sul / Desembarque / Setor B", "MPPTCF0372GL"], ["PTCF0373GL", "Porta PT19-B2", "Pier Sul / Desembarque / Setor B", "MPPTCF0373GL"], ["PTCF0374GL", "Porta PT20-B2", "Pier Sul / Desembarque / Setor B", "MPPTCF0374GL"], ["PTCF0375GL", "Porta PT21-B2", "Pier Sul / Desembarque / Setor B", "MPPTCF0375GL"], ["PTCF0388GL", "Porta PT22-B2", "Pier Sul / Desembarque / Setor B", "MPPTCF0388GL"], ["PTCF0389GL", "Porta PT22-B3", "Pier Sul / Desembarque / Setor B", "MPPTCF0389GL"], ["PTCF0360GL", "Porta PT07-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0360GL"], ["PTCF0361GL", "Porta PT07-A3", "Pier Sul / Desembarque / Setor A", "MPPTCF0361GL"], ["PTCF0362GL", "Porta PT08-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0362GL"], ["PTCF0363GL", "Porta PT09-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0363GL"], ["PTCF0364GL", "Porta PT10-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0364GL"], ["PTCF0365GL", "Porta PT11-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0365GL"], ["PTCF0366GL", "Porta PT12-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0366GL"], ["PTCF0367GL", "Porta PT13-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0367GL"], ["PTCF0368GL", "Porta PT14-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0368GL"], ["PTCF0408GL", "Porta PT23-A2", "Pier Sul / Desembarque / Setor A", "MPPTCF0408GL"], ["PTCF0409GL", "Porta PT23-A3", "Pier Sul / Desembarque / Setor A", "MPPTCF0409GL"], ["PTCF0394GL", "Porta PT01-C4", "Pier Sul / Térreo / Setor C", "MPPTCF0010GL"], ["PTCF0395GL", "Porta PT01-C5", "Pier Sul / Térreo / Setor C", "MPPTCF0011GL"], ["PTCF0396GL", "Porta PT02-C4", "Pier Sul / Térreo / Setor C", "MPPTCF0012GL"], ["PTCF0397GL", "Porta PT02-C5", "Pier Sul / Térreo / Setor C", "MPPTCF0013GL"], ["PTCF0398GL", "Porta PT03-C4", "Pier Sul / Térreo / Setor C", "MPPTCF0014GL"], ["PTCF0399GL", "Porta PT03-C5", "Pier Sul / Térreo / Setor C", "MPPTCF0015GL"], ["PTCF0400GL", "Porta PT04-C4", "Pier Sul / Térreo / Setor C", "MPPTCF0016GL"], ["PTCF0401GL", "Porta PT04-C5", "Pier Sul / Térreo / Setor C", "MPPTCF0017GL"], ["PTCF0402GL", "Porta PT05-C4", "Pier Sul / Térreo / Setor C", "MPPTCF0018GL"], ["PTCF0403GL", "Porta PT05-C5", "Pier Sul / Térreo / Setor C", "MPPTCF0019GL"], ["PTCF0404GL", "Porta PT06-C4", "Pier Sul / Térreo / Setor C", "MPPTCF0020GL"], ["PTCF0405GL", "Porta PT06-C5", "Pier Sul / Térreo / Setor C", "MPPTCF0021GL"], ["PTCF0390GL", "Porta PT07-A4", "Pier Sul / Térreo / Setor A", "MPPTCF0001GL"], ["PTCF0391GL", "Porta PT07-A5", "Pier Sul / Térreo / Setor A", "MPPTCF0002GL"], ["PTCF0420GL", "Porta PT23-A4", "Pier Sul / Térreo / Setor A", "MPPTCF0003GL"], ["PTCF0421GL", "Porta PT23-A5", "Pier Sul / Térreo / Setor A", "MPPTCF0004GL"], ["PTCF0392GL", "Porta PT16-B4", "Pier Sul / Térreo / Setor B", "MPPTCF0005GL"], ["PTCF0393GL", "Porta PT16-B5", "Pier Sul / Térreo / Setor B", "MPPTCF0007GL"], ["PTCF0418GL", "Porta PT22-B4", "Pier Sul / Térreo / Setor B", "MPPTCF0008GL"], ["PTCF0419GL", "Porta PT22-B5", "Pier Sul / Térreo / Setor B", "MPPTCF0009GL"], ["PTCF0434GL", "Porta PT604C", "COR / Comercial / Setor C / TPS-1", "PTCF4435GL"], ["PTCF0473GL", "Porta PT605C", "COR / Comercial / Setor C / TPS-1", "PTCF4473GL"], ["PTCF0474GL", "Porta PT606C", "COR / Comercial / Setor C / TPS-1", "PTCF4474GL"], ["PTCF0475GL", "Porta PT607C", "COR / Comercial / Setor C / TPS-1", "PTCF4475GL"], ["PTCF0476GL", "Porta PT608C", "COR / Comercial / Setor C / TPS-1", "PTCF4576GL"], ["PTCF0106GL", "Porta PT601B", "Restrito / Comercial / Setor B / TPS-1", "MPPTCF0106GL"], ["PTCF0107GL", "Porta PT602B", "Restrito / Comercial / Setor B / TPS-1", "MPPTCF0107GL"], ["PTCF0108GL", "Porta PT603B", "Restrito / Comercial / Setor B / TPS-1", "MPPTCF0108GL"], ["PTCF0109GL", "Porta PT604B", "Restrito / Comercial / Setor B / TPS-1", "MPPTCF0109GL"], ["PTCF0110GL", "Porta PT601C", "Restrito / Comercial / Setor C / TPS-1", "MPPTCF0110GL"], ["PTCF0111GL", "Porta PT602C", "Restrito / Comercial / Setor C / TPS-1", "MPPTCF0111GL"], ["PTCF0112GL", "Porta PT603C", "Restrito / Comercial / Setor C / TPS-1", "MPPTCF0112GL"], ["PTCF0064GL", "Porta PT200B", "Restrito / Subsolo 1 / Setor B / TPS-1", "MPPTCF0064GL"], ["PTCF0065GL", "Porta PT201B", "Restrito / Subsolo 1 / Setor B / TPS-1", "MPPTCF0065GL"], ["PTCF0066GL", "Porta PT202B", "Restrito / Subsolo 1 / Setor B / TPS-1", "MPPTCF0066GL"], ["PTCF0067GL", "Porta PT200C", "Restrito / Subsolo 1 / Setor C / TPS-1", "MPPTCF0067GL"], ["PTCF0500GL", "Porta PTCF-6-A", "TPS-2 / EDG / 6º andar", "MPPTCF0500GL"], ["PTCF0501GL", "Porta PTCF-6-B", "TPS-2 / EDG / 6º andar", "MPPTCF0501GL"], ["PTCF0502GL", "Porta PTCF-6-C", "TPS-2 / EDG / 6º andar", "MPPTCF0502GL"], ["PTCF0503GL", "Porta PTCF-6-D", "TPS-2 / EDG / 6º andar", "MPPTCF0503GL"], ["PTCF0504GL", "Porta PTCF-5-A", "TPS-2 / EDG / 5º andar", "MPPTCF0504GL"], ["PTCF0505GL", "Porta PTCF-5-B", "TPS-2 / EDG / 5º andar", "MPPTCF0505GL"], ["PTCF0506GL", "Porta PTCF-5-C", "TPS-2 / EDG / 5º andar", "MPPTCF0506GL"], ["PTCF0507GL", "Porta PTCF-5-D", "TPS-2 / EDG / 5º andar", "MPPTCF0507GL"], ["PTCF0508GL", "Porta PTCF-4-A", "TPS-2 / EDG / 4º andar", "MPPTCF0508GL"], ["PTCF0509GL", "Porta PTCF-4-B", "TPS-2 / EDG / 4º andar", "MPPTCF0509GL"], ["PTCF0510GL", "Porta PTCF-4-C", "TPS-2 / EDG / 4º andar", "MPPTCF0510GL"], ["PTCF0511GL", "Porta PTCF-4-D", "TPS-2 / EDG / 4º andar", "MPPTCF0511GL"], ["PTCF0512GL", "Porta PTCF-3-A", "TPS-2 / EDG / 3º andar", "MPPTCF0512GL"], ["PTCF0513GL", "Porta PTCF-3-B", "TPS-2 / EDG / 3º andar", "MPPTCF0513GL"], ["PTCF0514GL", "Porta PTCF-3-C", "TPS-2 / EDG / 3º andar", "MPPTCF0514GL"], ["PTCF0515GL", "Porta PTCF-3-D", "TPS-2 / EDG / 3º andar", "MPPTCF0515GL"], ["PTCF0516GL", "Porta PTCF-2-A", "TPS-2 / EDG / 2º andar", "MPPTCF0516GL"], ["PTCF0517GL", "Porta PTCF-2-B", "TPS-2 / EDG / 2º andar", "MPPTCF0517GL"], ["PTCF0518GL", "Porta PTCF-2-C", "TPS-2 / EDG / 2º andar", "MPPTCF0518GL"], ["PTCF0519GL", "Porta PTCF-2-D", "TPS-2 / EDG / 2º andar", "MPPTCF0519GL"], ["PTCF0520GL", "Porta PTCF-1-A", "TPS-2 / EDG / 1º andar", "MPPTCF0520GL"], ["PTCF0521GL", "Porta PTCF-1-B", "TPS-2 / EDG / 1º andar", "MPPTCF0521GL"], ["PTCF0522GL", "Porta PTCF-1-C", "TPS-2 / EDG / 1º andar", "MPPTCF0522GL"], ["PTCF0523GL", "Porta PTCF-1-D", "TPS-2 / EDG / 1º andar", "MPPTCF0523GL"], ["PTCF0524GL", "Porta PTCF-T-A", "TPS-2 / EDG / Térreo", "MPPTCF0524GL"], ["PTCF0525GL", "Porta PTCF-T-B", "TPS-2 / EDG / Térreo", "MPPTCF0525GL"], ["PTCF0526GL", "Porta PTCF-T-C", "TPS-2 / EDG / Térreo", "MPPTCF0526GL"], ["PTCF0527GL", "Porta PTCF-T-D", "TPS-2 / EDG / Térreo", "MPPTCF0527GL"]];
+/* ===== Casas de bombas de incêndio (P52S 2026 REV02) ===== */
+const ATIVOS_BOMBA = [["CSBM0001GL", "Casa de Bomba 100", "CB-CB100-19 · Área de Apoio", "MPCSBM0002GL"], ["CSBM0027GL", "Casa de Bomba SEP", "CB-SEP-22 · Subestação Principal (SEP) · Área Externa", "MPCSBM0009GL"], ["CSBM0006GL", "Casa de Bomba 112 – UAC", "CB-CB112-03 · Via de Serviço · Prédio Principal · UAC", "MPCSBM0001GL"], ["CSBM0024GL", "Casa de Bomba TECA", "CB-TCMI-21 · TECA", "MPCSBM0024GL"], ["CSBM0007GL", "Casa de Bomba TECA Novo", "CB-TIMPO-06 · Armazém de Importação · TECA", "MPCSBM0007GL"], ["CSBM0002GL", "Casa de Bomba PACI 1A", "CB-PACI1A-17 · PACI 1 · Lado Ar", "MPCSBM0010GL"], ["CSBM0003GL", "Casa de Bomba PACI 1B", "CB-PACI1B-18 · PACI 1B · Lado Ar", "MPCSBM0004GL"], ["CSBM0004GL", "Casa de Bomba PACI 2", "CB-PACI2-07 · PACI 2 · Lado Ar", "MPCSBM0006GL"], ["CSBM0005GL", "Casa de Bomba PACI 3", "CB-PACI3-08 · PACI 3 · Lado Ar", "MPCSBM0005GL"]];
+/* ===== VGA – válvulas de governo e alarme e dilúvio (P52S 2026 REV02) ===== */
+const ATIVOS_VGA = [["SPKL0046GL", "VGA 110C", "Térreo / Setor C / Pier Sul", "MPSPKL0009GL"], ["SPKL0047GL", "VGA 111C", "Térreo / Setor C / Pier Sul", "MPSPKL0010GL"], ["SPKL0048GL", "VGA 112C", "Térreo / Setor C / Pier Sul", "MPSPKL0011GL"], ["SPKL0049GL", "VGA 113C", "Térreo / Setor C / Pier Sul", "MPSPKL0012GL"], ["SPKL0050GL", "VGA 114C", "Térreo / Setor C / Pier Sul", "MPSPKL0013GL"], ["SPKL0051GL", "VGA 115C", "Térreo / Setor C / Pier Sul", "MPSPKL0014GL"], ["SPKL0052GL", "VGA 116C", "Térreo / Setor C / Pier Sul", "MPSPKL0015GL"], ["SPKL0053GL", "VGA 117C", "Térreo / Setor C / Pier Sul", "MPSPKL0016GL"], ["SPKL0054GL", "VGA 118C", "Térreo / Setor C / Pier Sul", "MPSPKL0017GL"], ["SPKL0043GL", "VGA 107B", "Térreo / Setor B / Pier Sul", "MPSPKL0006GL"], ["SPKL0044GL", "VGA 108B", "Térreo / Setor B / Pier Sul", "MPSPKL0007GL"], ["SPKL0045GL", "VGA 109B", "Térreo / Setor B / Pier Sul", "MPSPKL0008GL"], ["SPKL0037GL", "VGA 101A", "Térreo / Setor A / Pier Sul", "MPSPKL0001GL"], ["SPKL0038GL", "VGA 102A", "Térreo / Setor A / Pier Sul", "MPSPKL0002GL"], ["SPKL0039GL", "VGA 103A", "Térreo / Setor A / Pier Sul", "MPSPKL0003GL"], ["SPKL0040GL", "VGA 104A", "Térreo / Setor A / Pier Sul", "MPSPKL0004GL"], ["SPKL0041GL", "VGA 105A", "Térreo / Setor A / Pier Sul", "MPSPKL0005GL"], ["SPKL0056GL", "VGA E6", "COR / Comercial / Setor C / TPS-1", "MPSPKL0056GL"], ["SPKL0003GL", "VGA E3", "Estacionamento / Subsolo 1 / Setor B / TPS-1", "MPSPKL1003GL"], ["SPKL0004GL", "VGA E4", "Estacionamento / Subsolo 1 / Setor C / TPS-1", "MPSPKL1004GL"], ["SPKL0005GL", "VGA E5", "Estacionamento / Subsolo 1 / Setor C / TPS-1", "MPSPKL1005GL"], ["SPKL0007GL", "VGA B2", "Triagem de Bagagem / Desembarque / Setor B / TPS-1", "MPSPKL1007GL"], ["SPKL0008GL", "VGA B3", "Triagem de Bagagem / Desembarque / Setor C / TPS-1", "MPSPKL1008GL"], ["SPKL0019GL", "VGA U10", "Via de Serviço / Prédio Principal / UAC", "MPSPKL0019GL"], ["SPKL0015GL", "VGA U02", "Via de Serviço / Prédio Principal / UAC", "MPSPKL1015GL"], ["SPKL0016GL", "VGA U04", "Via de Serviço / Prédio Principal / UAC", "MPSPKL1018GL"], ["SPKL0017GL", "VGA U06", "Via de Serviço / Prédio Principal / UAC", "MPSPKL1018GL"], ["SPKL0018GL", "VGA U08", "Via de Serviço / Prédio Principal / UAC", "MPSPKL1019GL"], ["SPKL0115GL", "VGA 63D", "Sala 601D / Restrito / Pavimento Técnico / Setor D / TPS-2", "MPSPKL0115GL"], ["SPKL0116GL", "VGA 62C", "Pavimento Técnico / Setor C / TPS-2", "MPSPKL0116GL"], ["SPKL0117GL", "VGA 61B", "Sala 601B / Restrito / Pavimento Técnico / Setor B / TPS-2", "MPSPKL0117GL"], ["SPKL0118GL", "VGA 60A", "Sala 601A / Restrito / Pavimento Técnico / Setor A / TPS-2", "MPSPKL0118GL"], ["SPKL0119GL", "VGA 59D", "Jirau / Setor D / TPS-2", "MPSPKL0119GL"], ["SPKL0120GL", "VGA 58C", "Jirau / Setor C / TPS-2", "MPSPKL0120GL"], ["SPKL0121GL", "VGA 57B", "Jirau / Setor B / TPS-2", "MPSPKL0121GL"], ["SPKL0122GL", "VGA Jirau A", "Jirau / Setor A / TPS-2", "MPSPKL0122GL"], ["SPKL0058GL", "VGA 36A", "TPS-2 / Embarque Restrito (A1/A2)", "SPKL0058GL"], ["SPKL0059GL", "VGA 37A", "TPS-2 / Embarque Restrito (A1/A2)", "SPKL0059GL"], ["SPKL0060GL", "VGA 38A", "TPS-2 / Embarque Público (A1/A2)", "SPKL0060GL"], ["SPKL0061GL", "VGA 39A", "TPS-2 / Embarque Restrito (A2)", "SPKL0061GL"], ["SPKL0062GL", "VGA 40A", "TPS-2 / Embarque Público (A2)", "SPKL0062GL"], ["SPKL0063GL", "VGA 41B", "TPS-2 / Embarque Restrito (B)", "SPKL0063GL"], ["SPKL0064GL", "VGA 42B", "TPS-2 / Embarque Restrito (B)", "SPKL0064GL"], ["SPKL0065GL", "VGA 43B", "TPS-2 / Embarque Público (B/C)", "SPKL0065GL"], ["SPKL0066GL", "VGA 44B", "TPS-2 / Embarque Público (B/C)", "SPKL0066GL"], ["SPKL0057GL", "VGA 45C", "TPS-2 / Embarque Público (C)", "SPKL0057GL"], ["SPKL0073GL", "VGA 46C", "TPS-2 / Embarque Restrito (C)", "SPKL0073GL"], ["SPKL0074GL", "VGA 47C", "TPS-2 / Embarque Restrito (C)", "SPKL0074GL"], ["SPKL0075GL", "VGA 48C", "TPS-2 / Embarque Restrito (C)", "SPKL0075GL"], ["SPKL0076GL", "VGA 49C", "TPS-2 / Embarque Público (C)", "SPKL0076GL"], ["SPKL0067GL", "VGA 50D", "TPS-2 / Embarque Público (D1/D2)", "SPKL0067GL"], ["SPKL0068GL", "VGA 51D", "TPS-2 / Embarque Público (D1/D2)", "SPKL0068GL"], ["SPKL0069GL", "VGA 52D", "TPS-2 / Embarque Público (D1/D2)", "SPKL0069GL"], ["SPKL0070GL", "VGA 53D", "TPS-2 / Embarque Restrito (D2)", "SPKL0070GL"], ["SPKL0071GL", "VGA 54D", "TPS-2 / Embarque Público (D2)", "SPKL0071GL"], ["SPKL0072GL", "VGA 55D", "TPS-2 / Embarque Público (D2)", "SPKL0072GL"], ["SPKL0077GL", "VGA 01 Dilúvio", "SEP – válvula dilúvio · Área Externa", "SPKL0077GL"], ["SPKL0078GL", "VGA 02 Dilúvio", "SEP – válvula dilúvio · Área Externa", "SPKL0078GL"], ["SPKL0079GL", "VGA 03 Dilúvio", "SEP – válvula dilúvio · Área Externa", "SPKL0079GL"], ["SPKL0080GL", "VGA 01A", "Setor A / TPS-2", "SPKL0080GL"], ["SPKL0123GL", "VGA 02B", "Via de Serviço / Subsolo 1 / Setor B / TPS-2", "MPSPKL0123GL"], ["SPKL0082GL", "VGA 03C", "Setor C / TPS-2", "SPKL0082GL"], ["SPKL0083GL", "VGA 04D", "Setor D / TPS-2", "SPKL0083GL"], ["SPKL0084GL", "VGA 05A", "TPS-2 / Triagem de Bagagem (A2) / eixo 15/16", "SPKL0084GL"], ["SPKL0085GL", "VGA 06A", "TPS-2 / Triagem de Bagagem (A2) / eixo 15/16", "SPKL0085GL"], ["SPKL0086GL", "VGA 07A", "TPS-2 / Triagem de Bagagem (A2) / eixo 15/16", "SPKL0086GL"], ["SPKL0087GL", "VGA 08A", "TPS-2 / Triagem de Bagagem (A2) / eixo 15/16", "SPKL0087GL"], ["SPKL0088GL", "VGA 09B", "TPS-2 / Triagem de Bagagem (B) / eixo 25/26", "SPKL0088GL"], ["SPKL0089GL", "VGA 10B", "TPS-2 / Triagem de Bagagem (B) / eixo 25/26", "SPKL0089GL"], ["SPKL0090GL", "VGA 11B", "TPS-2 / Triagem de Bagagem (B) / eixo 25/26", "SPKL0090GL"], ["SPKL0091GL", "VGA 12C", "TPS-2 / Triagem de Bagagem (C) / eixo 39/40", "SPKL0091GL"], ["SPKL0092GL", "VGA 13C", "TPS-2 / Triagem de Bagagem (C) / eixo 39/40", "SPKL0092GL"], ["SPKL0093GL", "VGA 14C", "TPS-2 / Triagem de Bagagem (C) / eixo 39/40", "SPKL0093GL"], ["SPKL0094GL", "VGA 15D", "TPS-2 / Triagem de Bagagem (D1) / eixo 49/50", "SPKL0094GL"], ["SPKL0095GL", "VGA 16D", "TPS-2 / Triagem de Bagagem (D1) / eixo 49/50", "SPKL0095GL"], ["SPKL0096GL", "VGA 17D", "TPS-2 / Triagem de Bagagem (D1) / eixo 49/50", "SPKL0096GL"], ["SPKL0097GL", "VGA 18D", "TPS-2 / Triagem de Bagagem (D1) / eixo 49/50", "SPKL0097GL"], ["SPKL0098GL", "VGA 19D", "TPS-2 / Triagem de Bagagem (D1) / eixo 49/50", "SPKL0098GL"], ["SPKL0099GL", "VGA 20A", "TPS-2 / Mezanino (A2) / eixo 15/16", "SPKL0099GL"], ["SPKL0100GL", "VGA 21A", "TPS-2 / Mezanino (A2) / eixo 15/16", "SPKL0100GL"], ["SPKL0101GL", "VGA 22A", "TPS-2 / Mezanino (A2) / eixo 15/16", "SPKL0101GL"], ["SPKL0102GL", "VGA 23B", "TPS-2 / Mezanino (B) / eixo 25/26", "SPKL0102GL"], ["SPKL0103GL", "VGA 24B", "TPS-2 / Mezanino (B) / eixo 25/26", "SPKL0103GL"], ["SPKL0104GL", "VGA 25B", "TPS-2 / Mezanino (B) / eixo 25/26", "SPKL0104GL"], ["SPKL0105GL", "VGA 26B", "TPS-2 / Mezanino (B) / eixo 25/26", "SPKL0105GL"], ["SPKL0106GL", "VGA 27B", "TPS-2 / Mezanino (B) / eixo 25/26", "SPKL0106GL"], ["SPKL0107GL", "VGA 28C", "TPS-2 / Mezanino (C) / eixo 39/40", "SPKL0107GL"], ["SPKL0108GL", "VGA 29C", "TPS-2 / Mezanino (C) / eixo 39/40", "SPKL0108GL"], ["SPKL0109GL", "VGA 30C", "TPS-2 / Mezanino (C) / eixo 39/40", "SPKL0109GL"], ["SPKL0110GL", "VGA 31C", "TPS-2 / Mezanino (C) / eixo 39/40", "SPKL0110GL"], ["SPKL0111GL", "VGA 32D", "TPS-2 / Mezanino (D1) / eixo 49/50", "SPKL0111GL"], ["SPKL0112GL", "VGA 33D", "TPS-2 / Mezanino (D1) / eixo 49/50", "SPKL0112GL"], ["SPKL0113GL", "VGA 34D", "TPS-2 / Mezanino (D1) / eixo 49/50", "SPKL0113GL"], ["SPKL0114GL", "VGA 35D", "TPS-2 / Mezanino (D1) / eixo 49/50", "SPKL0114GL"], ["SPKL0010GL", "VGA 002 (EDG)", "TPS-2 / EDG / Piso 0", "SPKL1110GL"], ["SPKL0011GL", "VGA 001 (EDG)", "TPS-2 / EDG / Piso 0", "SPKL1111GL"], ["SPKL0021GL", "VGA 101 (EDG)", "TPS-2 / EDG / 1º andar", "SPKL1121GL"], ["SPKL0022GL", "VGA 102 (EDG)", "TPS-2 / EDG / 1º andar", "SPKL1122GL"], ["SPKL0013GL", "VGA 202 (EDG)", "TPS-2 / EDG / 2º andar", "SPKL1113GL"], ["SPKL0014GL", "VGA 201 (EDG)", "TPS-2 / EDG / 2º andar", "SPKL1114GL"], ["SPKL0025GL", "VGA 301 (EDG)", "TPS-2 / EDG / 3º andar", "SPKL1125GL"], ["SPKL0026GL", "VGA 302 (EDG)", "TPS-2 / EDG / 3º andar", "SPKL1126GL"], ["SPKL0028GL", "VGA 401 (EDG)", "TPS-2 / EDG / 4º andar", "SPKL1128GL"], ["SPKL0029GL", "VGA 402 (EDG)", "TPS-2 / EDG / 4º andar", "SPKL1129GL"], ["SPKL0031GL", "VGA 501 (EDG)", "TPS-2 / EDG / 5º andar", "SPKL1131GL"], ["SPKL0032GL", "VGA 502 (EDG)", "TPS-2 / EDG / 5º andar", "SPKL1132GL"], ["SPKL0034GL", "VGA 601 (EDG)", "TPS-2 / EDG / 6º andar", "SPKL1134GL"], ["SPKL0035GL", "VGA 602 (EDG)", "TPS-2 / EDG / 6º andar", "SPKL1135GL"]];
+/* ===== Poços de recalque (P52S 2026 REV02) ===== */
+const ATIVOS_POCO = [["PREC0002GL", "Poço 101 – CAG subsolo", "PR-CAG101A-02 · Subsolo 1 · CAG · Área de Apoio", "MPPREC0007GL"], ["PREC0003GL", "Poço 101 – CAG térreo", "PR-CAG101-03 · Térreo · CAG · Área de Apoio", "MPPREC0008GL"], ["PREC0004GL", "Poço 103", "PR-TPS1C103-04 · Via de Serviço · Subsolo 1 · Setor C · TPS-1", "MPPREC0009GL"], ["PREC0005GL", "Poço 104", "PR-TPS1B104-05 · Via de Serviço · Subsolo 1 · Setor B · TPS-1", "MPPREC0010GL"], ["PREC0006GL", "Poço 105", "PR-TPS1A105-06 · Via de Serviço · Subsolo 1 · Setor A · TPS-1", "MPPREC0011GL"], ["PREC0007GL", "Poço 106", "PR-TPS2A106-07 · Via de Serviço · Subsolo 1 · Setor A · TPS-2", "MPPREC0012GL"], ["PREC0008GL", "Poço 107", "PR-107CB112-08 · Via de Serviço · Anexo · UAC", "MPPREC0004GL"], ["PREC0009GL", "Poço 108", "PR-108TPS2-09 · Pátio 2 · Lado Ar", "MPPREC0002GL"], ["PREC0010GL", "Poço 109", "PR-109SEP-10 · Eixo Viário · Área Externa", "MPPREC0005GL"], ["PREC0011GL", "Poço 112", "PR-112RTPS2-11 · Pátio 2 · Lado Ar", "MPPREC0003GL"], ["PREC0012GL", "Poço 16", "PR-16E4-12 · E4 · Estacionamento · UAC", "MPPREC0006GL"], ["PREC0013GL", "Poço 28", "PR-28TPS1-13 · Pátio 1 · Lado Ar", "MPPREC0001GL"], ["PREC0001GL", "Poço SU PR 102", "PR-PR102-01 · Subestação Unitária · Lado Ar", "MPPREC0015GL"], ["PREC0014GL", "Poço TECA Exportação 14", "PR-TEXPO-14 · Galpão · Armazém de Exportação · TECA", "MPPREC0013GL"], ["PREC0015GL", "Poço TECA Exportação 15", "PR-TEXPO-15 · Galpão · Armazém de Exportação · TECA", "MPPREC0014GL"]];
+const ATIVOS = {porta:ATIVOS_PORTA, bomba:ATIVOS_BOMBA, vga:ATIVOS_VGA, poco:ATIVOS_POCO}[MOD] || ATIVOS_GAS;
+/* campos numéricos genéricos: [chave, rótulo, unidade, obrigatório] */
+const F_PRESS = k => [[k,"Pressão","kgf/cm²",true]];
+const F_NIVEL = k => [[k,"Nível","%",true]];
+const F_AMP = p => [[p+"R","R","A",true],[p+"S","S","A",false],[p+"T","T","A",false]];
+const PLANOS_BOMBA = {
+  P: { nome:"Preventiva", sub:"",
+    secs:[
+      {c:"c1", t:"Condição inicial", d:"antes dos testes", it:[
+        ["01","Pressão dos manômetros do barrilete da rede pressurizada","",F_PRESS("pIni")],
+        ["02","Nível dos reservatórios de combate a incêndio (RTI)","",F_NIVEL("nIni")]]},
+      {c:"c2", t:"Bomba elétrica principal", it:[
+        ["03","Manobra de válvulas para o teste de vazão da bomba principal",""],
+        ["04","Ligar a bomba elétrica principal",""],
+        ["05","Ruído, vibração e amperagem da bomba principal","registre a corrente medida em cada fase",F_AMP("aP")],
+        ["06","Vazamento na gaxeta ou selo mecânico da bomba principal",""],
+        ["07","Engraxamento dos mancais, se necessário","",null,["Realizado","Não necessário","Pendente"]],
+        ["08","Teste de desempenho: pressão máxima e vazão no hidrômetro","",[["pMax","Pressão máx.","kgf/cm²",true],["vazao","Vazão","m³/h",true]]],
+        ["09","Teste operacional da bomba principal por 10 minutos","conforme a norma vigente"],
+        ["10","Pressão dos manômetros do barrilete após os testes","",F_PRESS("pFim")]]},
+      {c:"c3", t:"Bomba jockey", it:[
+        ["11","Manobra de válvulas para o teste operacional da bomba jockey",""],
+        ["12","Ligar a bomba jockey",""],
+        ["13","Ruído, vibração e amperagem da bomba jockey","registre a corrente medida em cada fase",F_AMP("aJ")],
+        ["14","Vazamento na gaxeta ou selo mecânico da bomba jockey",""],
+        ["15","Transferência do comando das bombas jockey","manobra para a bomba reserva"]]},
+      {c:"c4", t:"Alarme e normalização", it:[
+        ["16","Funcionamento do alarme (gongo)",""],
+        ["17","Normalizar as manobras e finalizar os testes operacionais",""],
+        ["18","Nível dos reservatórios de combate a incêndio (RTI) ao final","",F_NIVEL("nFim")]]},
+      {c:"c5", t:"Limpeza e iluminação", it:[
+        ["19","Limpeza da casa de bombas e da tubulação",""],
+        ["20","Iluminação da casa de bombas",""]]}
+    ],
+    fotos:[["Manômetro do barrilete antes dos testes",{b:"ini",m:0}],["Motobomba principal em teste (amperagem)",{f:1/3}],["Hidrômetro / vazão no teste de desempenho",{f:2/3}],["Bomba jockey em teste (amperagem)",{f:5/6}],["Casa de bombas limpa e normalizada",{b:"fim",m:0}]] }
+};
+const OPC_REPARO = ["Realizado","Não necessário","Pendente"];
+const PLANOS_PORTA = {
+  P: { nome:"Preventiva", sub:"",
+    secs:[
+      {c:"c1", t:"Início e inspeção", d:"ferragens · fechamento · conservação", it:[
+        ["01","Informar o CCOM o início da manutenção",""],
+        ["02","Molas hidráulicas (fecha-porta)","fecha sozinha, sem bater e sem vazamento de óleo"],
+        ["03","Fechos e trincos",""],
+        ["04","Barras antipânico","abrem com um toque · N/A se a porta não tiver"],
+        ["05","Desnível em relação ao piso","não arrasta no piso e veda no batente"],
+        ["06","Estado de conservação da porta","folha, batente, pintura e vedação"],
+        ["07","Número de identificação","presente e legível"]]},
+      {c:"c2", t:"Teste e manutenção", it:[
+        ["08","Teste operacional","abrir até o fim e soltar: a porta deve fechar e travar sozinha"],
+        ["09","Lubrificação das dobradiças com WD-40",""],
+        ["10","Limpeza geral",""],
+        ["11","Reparo e/ou substituição dos componentes","Pendente = componente a trocar (descreva em Observações)",null,OPC_REPARO],
+        ["12","Puxadores e/ou fechaduras",""]]},
+      {c:"c3", t:"Encerramento", it:[
+        ["13","Informar o CCOM o término da manutenção",""]]}
+    ],
+    fotos:[["Porta e identificação antes",{b:"ini",m:0}],["Mola, dobradiças e ferragens",{f:1/2}],["Porta fechada após a preventiva",{b:"fim",m:0}]] }
+};
+const PLANOS_GAS = {
+  M: { nome:"Mensal", sub:"Inspeção mensal · 5 itens",
+    secs:[
+      {c:"c1", t:"Inspeção do cilindro", d:"manômetro · limpeza", it:[
+        ["01","Inspeção visual do manômetro do cilindro de gás","Pressão zero → comunicar a fiscalização imediatamente","pressao"],
+        ["02","Limpeza do cilindro do gás inerte",""]]},
+      {c:"c2", t:"Central de alarme", it:[["03","Limpeza de todos os componentes da central de alarme","parte interna e externa"]]},
+      {c:"c3", t:"Rede de descarga", it:[["04","Verificação das tubulações, bicos difusores e válvulas","fixação, corrosão, obstrução, danos"]]},
+      {c:"c4", t:"Fechamento", it:[["05","Chave de bloqueio na posição operacional após a atividade finalizada",""]]}
+    ],
+    fotos:[["Manômetro do cilindro",{b:"ini",m:0}],["Central de alarme limpa",{f:1/3}],["Cilindro limpo",{f:2/3}],["Chave de bloqueio em operação",{b:"fim",m:0}]] },
+  T: { nome:"Trimestral", sub:"Preventiva trimestral · 23 itens",
+    secs:[
+      {c:"c1", t:"Início e segurança", d:"antes de qualquer teste", it:[
+        ["01","Informar o CCOM o nº do aviso de influência para iniciar a atividade","","aviso"],
+        ["02","Inspeção visual do manômetro do cilindro","Pressão zero → comunicar a fiscalização imediatamente","pressao"],
+        ["03","Validade do cilindro","anotar na log da preventiva","validade"],
+        ["04","Desconectar a solenoide do cilindro","evita liberação do gás durante os testes"]]},
+      {c:"c2", t:"Central de alarme", it:[
+        ["05","Teste de desligamento da solenoide",""],
+        ["06","Verificação dos conectores eletroeletrônicos da central",""],
+        ["07","Funcionamento da central de alarme de incêndio",""],
+        ["08","Tensão das baterias gel-seladas","","bat"],
+        ["09","Reaperto dos conectores da central de alarme",""],
+        ["10","Limpeza dos componentes da central","parte interna e externa"]]},
+      {c:"c3", t:"Detecção, disparo e alarmes", d:"solenoide desconectada", it:[
+        ["11","Limpeza dos detectores de fumaça do teto e abaixo do piso",""],
+        ["12","Verificação das tubulações, bicos difusores e válvulas",""],
+        ["13","Teste operacional dos detectores com aerossol simulador de fumaça","","det"],
+        ["14","Circuito de disparo do gás pelos sensores",""],
+        ["15","Circuito de disparo com acionamento manual na botoeira de emergência",""],
+        ["16","Alarmes sonoros e visuais",""],
+        ["17","Desligamento dos equipamentos pendurados no sistema",""],
+        ["18","Detector de aspiração VESDA com aerossol simulador de fumaça",""]]},
+      {c:"c4", t:"Limpeza e normalização", it:[
+        ["19","Limpeza do cilindro do gás inerte",""],
+        ["20","Limpeza de todos os componentes da central de alarme",""],
+        ["21","Reconectar a solenoide do cilindro e normalizar o sistema",""],
+        ["22","Chave de bloqueio na posição operacional",""],
+        ["23","Informar o CCOM o nº do aviso de influência para término da atividade",""]]}
+    ],
+    fotos:[["Manômetro do cilindro",{b:"ini",m:0}],["Solenoide desconectada",{b:"ini",m:5}],["Teste na central de alarme",{f:1/2}],["Solenoide reconectada",{b:"fim",m:-5}],["Chave de bloqueio em operação",{b:"fim",m:0}]] }
+};
+const PLANOS_VGA = {
+  P: { nome:"Preventiva", sub:"",
+    secs:[
+      {c:"c1", t:"Início", it:[
+        ["01","Informar o CCOM o início da manutenção e o aviso de influência","","aviso"]]},
+      {c:"c2", t:"Inspeção e pressões", it:[
+        ["02","Vazamentos","corpo da válvula, conexões e flanges"],
+        ["03","Condição dos manômetros","visor, ponteiro e escala legíveis"],
+        ["04","Pressão de trabalho antes e depois da válvula de retenção","as pressões vão automaticamente para o log da preventiva",[["pAnt","Pressão antes","kgf/cm²",true],["pDep","Pressão depois","kgf/cm²",true]]]]},
+      {c:"c3", t:"Válvulas", it:[
+        ["05","Todas as válvulas abertas e operacionais",""],
+        ["06","Lubrificação da haste das válvulas",""],
+        ["07","Ajuste do prensa-gaxeta ou substituição da gaxeta, se necessário","",null,["Realizado","Não necessário","Pendente"]],
+        ["08","Teste de abertura e fechamento das válvulas",""],
+        ["09","Componentes da válvula de fluxo",""],
+        ["10","Funcionamento da válvula de drenagem",""]]},
+      {c:"c4", t:"Gongo hidráulico", it:[
+        ["11","Limpeza do filtro do gongo hidráulico",""],
+        ["12","Estado do gongo",""],
+        ["13","Teste de funcionamento do gongo",""]]},
+      {c:"c5", t:"Limpeza, sprinklers e encerramento", it:[
+        ["14","Limpeza dos componentes gerais das válvulas e conexões",""],
+        ["15","Bicos de sprinkler conforme o projeto da rede",""],
+        ["16","Checklist final: posição das válvulas e pressão dos manômetros","válvulas abertas e sistema pressurizado",[["pFin","Pressão final","kgf/cm²",true]]],
+        ["17","Informar o CCOM o término da manutenção e a finalização do aviso de influência",""]]}
+    ],
+    fotos:[["Manômetros antes e depois da retenção",{b:"ini",m:0}],["Válvulas e hastes lubrificadas",{f:1/3}],["Gongo hidráulico e filtro limpo",{f:2/3}],["VGA normalizada (válvulas abertas)",{b:"fim",m:0}]] }
+};
+const PLANOS_POCO = {
+  P: { nome:"Preventiva", sub:"",
+    secs:[
+      {c:"c1", t:"Início", it:[
+        ["01","Informar ao SSC e ao CCOM o início da manutenção",""]]},
+      {c:"c2", t:"Inspeção e manutenção", it:[
+        ["02","Inspeção visual","poço, nível, boias, bombas, tubulação e quadro de comando"],
+        ["03","Reaperto das conexões elétricas","quadro de comando e ligações das bombas"],
+        ["04","Lubrificação",""]]},
+      {c:"c4", t:"Teste manual das motobombas", d:"", it:[]},
+      {c:"c3", t:"Encerramento", it:[
+        ["06","Informar ao SSC e ao CCOM o término da manutenção","bombas de volta ao modo automático"]]}
+    ],
+    fotos:[["Poço de recalque antes da manutenção"],["Quadro de comando aberto (conexões)"],["Teste manual das bombas"],["Poço e quadro normalizados"]] }
+};
+const PLANOS = {porta:PLANOS_PORTA, bomba:PLANOS_BOMBA, vga:PLANOS_VGA, poco:PLANOS_POCO}[MOD] || PLANOS_GAS;
+const UNICO = Object.keys(PLANOS).length===1 ? Object.keys(PLANOS)[0] : "";
+const TXT = {
+  porta:{ nome:"Porta corta-fogo", ativo:"Porta corta-fogo", unid:"porta", unids:"portas", busca:"Digite a porta ou o local (ex.: PT30, EDG 3º, VIP)", buscaReg:"Porta, local, OS ou responsável", escolha:"Escolha a porta corta-fogo", log:"PORTA CORTA-FOGO", mes:"Portas no mês", foto:"porta corta-fogo", rot:"Porta" },
+  bomba:{ nome:"Casa de bombas", ativo:"Casa de bombas", unid:"casa de bombas", unids:"casas de bombas", busca:"Digite a casa de bombas (ex.: SEP, PACI 2)", buscaReg:"Casa de bombas, OS ou responsável", escolha:"Escolha a casa de bombas", log:"CASA DE BOMBAS DE INCÊNDIO", mes:"Casas no mês", foto:"casa de bombas", rot:"Casa de bombas" },
+  poco: { nome:"Poço de recalque", ativo:"Poço de recalque", unid:"poço", unids:"poços", busca:"Digite o poço ou o local (ex.: 104, TPS-1, TECA)", buscaReg:"Poço, local, OS ou responsável", escolha:"Escolha o poço de recalque", log:"POÇO DE RECALQUE", mes:"Poços no mês", foto:"poco de recalque", rot:"Poço" },
+  vga:  { nome:"VGA", ativo:"VGA (válvula de governo e alarme)", unid:"VGA", unids:"VGAs", busca:"Digite o VGA ou o local (ex.: 110C, EDG, triagem)", buscaReg:"VGA, local, OS ou responsável", escolha:"Escolha o VGA", log:"VGA – VÁLVULA DE GOVERNO E ALARME", mes:"VGAs no mês", foto:"vga", rot:"VGA" },
+  gas:  { nome:"Gás inerte", ativo:"Sistema de gás inerte", unid:"sistema", unids:"sistemas", busca:"Digite a sala, o código PAIC ou o local (ex.: 701A, jirau)", buscaReg:"Sala, PAIC, local, OS ou responsável", escolha:"Escolha o sistema de gás inerte", log:"SISTEMA DE GÁS INERTE", mes:"Sistemas no mês", foto:"gas inerte", rot:"Sistema" }
+}[MOD];
+const API = MOD==="gas" ? { salvar:["salvarGas"], listar:["listarGas"], atualizar:["atualizarGas"] } : { salvar:["salvarMod",MOD], listar:["listarMod",MOD], atualizar:["atualizarMod",MOD] };
+const api = (k,...a) => run(API[k][0], ...API[k].slice(1), ...a);
+/* Poço de recalque: PR 102 (PREC0001GL) tem 9 motobombas; os demais poços têm 3 */
+const BOMBAS_POCO = {PREC0001GL:["Motobomba 310","Motobomba 311","Motobomba 312","Motobomba 313","Motobomba 314","Motobomba 317","Motobomba 318","Motobomba 1","Motobomba 2"]};
+const bombasPoco = atv => BOMBAS_POCO[atv] || ["Motobomba 1","Motobomba 2","Motobomba 3"];
+function planoPoco(P, atv){
+  const B=bombasPoco(atv), n=B.length;
+  return Object.assign({}, P, { secs: P.secs.map(s => s.c!=="c4" ? s : Object.assign({}, s, {
+    d: `${n} motobombas${atv?"":" (escolha o poço)"}`,
+    it: Array.from({length:n}, (_,i)=>[`05.${i+1}`, `${B[i]} – verificação de operação`, i===0?"acionar no modo manual: partida, funcionamento, ruído/vibração e parada":""]) })) });
+}
+/* Casa de bombas: 2 motobombas principais + 2 jockeys; CB100 (CSBM0001GL) tem 1 principal + 2 jockeys */
+const BOMBAS_CB = {CSBM0001GL:{p:1, j:2}};
+const bombasCB = atv => BOMBAS_CB[atv] || {p:2, j:2};
+const bombaLegado = r => !(r===S && !editing) && !!(r && r.it && Object.keys(r.it).some(k=>/^(0[3-9]|1[1-4])$/.test(k)));
+function planoBomba(P, r){
+  if(bombaLegado(r)) return P;                       /* registros antigos (uma bomba de cada) */
+  const n=bombasCB(r&&r.ativo), S0=P.secs;
+  const ini=S0[0], alarme=S0[3], limp=S0[4];
+  const prin=i=>({c:"c2", bomba:`Principal ${i}`, t:`Teste da motobomba principal ${i}`, d:n.p>1?`${i} de ${n.p}`:"única",
+    intro: n.p>1 ? `Faça os itens 03 a 09 somente com a MOTOBOMBA PRINCIPAL ${i}.${i<n.p?` Depois repita tudo na principal ${i+1}, na seção seguinte.`:""}` : "Esta casa tem uma só motobomba principal: faça os itens 03 a 09 com ela.", it:[
+    [`03.${i}`,`Manobra de válvulas para o teste de vazão da principal ${i}`,""],
+    [`04.${i}`,`Ligar a motobomba principal ${i}`,""],
+    [`05.${i}`,`Ruído, vibração e amperagem da principal ${i}`,"registre a corrente medida em cada fase",F_AMP(`aP${i}`)],
+    [`06.${i}`,`Vazamento na gaxeta ou selo mecânico da principal ${i}`,""],
+    [`07.${i}`,"Engraxamento dos mancais, se necessário","",null,["Realizado","Não necessário","Pendente"]],
+    [`08.${i}`,`Teste de desempenho da principal ${i}: pressão máxima e vazão no hidrômetro`,"",[[`pMax${i}`,"Pressão máx.","kgf/cm²",true],[`vazao${i}`,"Vazão","m³/h",true]]],
+    [`09.${i}`,`Teste operacional da principal ${i} por 10 minutos`,"conforme a norma vigente"]]});
+  const jock=i=>({c:"c3", bomba:`Jockey ${i}`, t:`Teste da bomba jockey ${i}`, d:`${i} de ${n.j}`,
+    intro:`Faça os itens 11 a 14 somente com a BOMBA JOCKEY ${i}.${i<n.j?` Depois repita na jockey ${i+1}.`:""}`, it:[
+    [`11.${i}`,`Manobra de válvulas para o teste operacional da jockey ${i}`,""],
+    [`12.${i}`,`Ligar a bomba jockey ${i}`,""],
+    [`13.${i}`,`Ruído, vibração e amperagem da jockey ${i}`,"registre a corrente medida em cada fase",F_AMP(`aJ${i}`)],
+    [`14.${i}`,`Vazamento na gaxeta ou selo mecânico da jockey ${i}`,""]].concat(i===n.j?[["15","Transferência do comando das bombas jockey","manobra para a bomba reserva"]]:[])});
+  const secs=[ini];
+  for(let i=1;i<=n.p;i++) secs.push(prin(i));
+  for(let i=1;i<=n.j;i++) secs.push(jock(i));
+  secs.push(Object.assign({}, alarme, {it:[["10","Pressão dos manômetros do barrilete após os testes","",F_PRESS("pFim")], ...alarme.it]}), limp);
+  return Object.assign({}, P, {secs});
+}
+const PL = (p, r) => { r = r===undefined ? S : r; const P=PLANOS[p||S.plano]; if(!P) return P;
+  if(MOD==="poco") return planoPoco(P, r && r.ativo);
+  if(MOD==="bomba") return planoBomba(P, r);
+  return P; };
+const itens = (p, r) => PL(p, r) ? PL(p, r).secs.flatMap(s=>s.it) : [];
+const FOTOS = p => PL(p) ? PL(p).fotos.map(f=>f[0]) : [];
+const MAXF = 5;
+// Mão de obra de incêndio – lida da aba "Mão de obra" da planilha
+let MAO_OBRA = [{"cod": "4943", "nome": "ALLONDA PREVENTIVA SCI", "cat": "TÉCNICO"}, {"cod": "2478", "nome": "CARLOS ALBERTO RAIMUNDO DE MENEZES", "cat": "BOMBEIRO HIDRÁULICO"}];
+
+const $ = s => document.querySelector(s);
+const el = (t, a={}, ...k) => { const e=document.createElement(t); for (const [x,v] of Object.entries(a)) { if (v==null) continue; if (x==="class") e.className=v; else if (x==="text") e.textContent=v; else if (x.startsWith("on")) e.addEventListener(x.slice(2),v); else e.setAttribute(x,v); } for (const c of k) if (c!=null) e.append(c); return e; };
+const today = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const fmtD = s => s ? s.split("-").reverse().join("/") : "";
+const fmtM = s => s ? s.split("-").reverse().join("/") : "";
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+const num = v => v===""||v==null ? null : Number(String(v).replace(",","."));
+
+/* ---------- estado ---------- */
+const blank = () => ({ plano:UNICO, ativo:"", local:"", os:"", data:today(), hIni:"", hFim:"", resp:"", it:{},
+  pressao:"", unid:"bar", aviso:"", validade:"", b1:"", b2:"", detT:"", detF:"", obs:"" });
+let S = blank();
+let photos = [null,null,null,null,null];
+let editing = null;
+const DRAFT = "prev-"+MOD+"-draft-v1";
+function saveDraft(){ if(editing) return; try{ localStorage.setItem(DRAFT, JSON.stringify(S)); }catch(e){} }
+function loadDraft(){ try{ const d=JSON.parse(localStorage.getItem(DRAFT)||"null"); if (d && d.it) S = Object.assign(blank(), d); }catch(e){} }
+
+/* ---------- formulário ---------- */
+function chipGroup(values, cur, onPick, cls=v=>"") {
+  const w = el("div",{class:"chips",role:"group"});
+  for (const v of values) {
+    const b = el("button",{type:"button",class:"chip "+cls(v),"aria-pressed":String(cur===v),text:String(v)});
+    b.addEventListener("click",()=>{ onPick(cur===v ? null : v); });
+    w.append(b);
+  }
+  return w;
+}
+const condCls = v => (v==="C"||v==="Realizado") ? "ok" : (v==="NC"||v==="Pendente") ? "bad" : "";
+const OPC = it => it[4] || ["C","NC","N/A"];
+function it(k){ return S.it[k] || (S.it[k]={}); }
+function rowEl(numero, lbl, sub, ...ctls){
+  return el("div",{class:"row","data-k":numero}, el("div",{class:"num",text:numero}), el("div",{class:"lbl"}, lbl, sub?el("small",{text:sub}):null), el("div",{class:"ctl"},...ctls));
+}
+function grp(k, node){ return el("div",{class:"grp"}, el("span",{class:"k",text:k}), node); }
+function inp(key, attrs, cls="xin"){
+  const i=el("input",Object.assign({class:cls,value:S[key]||""},attrs));
+  i.addEventListener("input",()=>{ S[key]=i.value; changed(false); renderAlerta(); updPills(); const rw=i.closest(".row"); if(rw) rw.classList.remove("err"); });
+  return i;
+}
+function updPills(){
+  const pz=$("#pz"); if(pz) pz.hidden = num(S.pressao)!==0;
+  const pv=$("#pv"); if(pv) pv.hidden = !(S.validade && S.validade < (S.data||today()).slice(0,7));
+}
+let planoArm=null;
+function renderPlanos(){
+  const w=$("#planos"); w.replaceChildren();
+  if(UNICO){ $("#plano-row").hidden=true; S.plano=UNICO; return; }
+  for (const [k,p] of Object.entries(PLANOS)){
+    const b=el("button",{type:"button",class:"chip","aria-pressed":String(S.plano===k)}, p.nome, el("small",{text:p.sub}));
+    b.onclick=()=>{
+      if(S.plano===k) return;
+      const marcados=Object.values(S.it).some(o=>o&&o.c);
+      if(S.plano && marcados && planoArm!==k){ planoArm=k; toast(`Toque de novo em ${p.nome} para trocar o plano. As marcações dos itens serão apagadas.`); setTimeout(()=>{planoArm=null;},4000); return; }
+      planoArm=null; S.plano=k; S.it={};
+      for(let i=FOTOS(k).length;i<MAXF;i++){ if(photos[i]){ URL.revokeObjectURL(photos[i].url); photos[i]=null; IDB.del(i); } }
+      changed(); renderPhotos();
+    };
+    w.append(b);
+  }
+}
+function renderAtivos(){
+  if(ATIVOS.length<=16){ const w=$("#ativos-chips"); w.hidden=false; $("#atv-q").closest(".ac").hidden=true; w.replaceChildren(...ATIVOS.map(a=>{
+    const b=el("button",{type:"button",class:"chip","aria-pressed":String(S.ativo===a[0])}, el("small",{text:a[3]}), a[1]);
+    b.onclick=()=>{ if(S.ativo===a[0]){ S.ativo=""; S.local=""; S.mp=""; } else { S.ativo=a[0]; S.mp=a[3]; S.local=`${a[1]} – ${a[2]}`; } changed(); }; return b; })); }
+  const p=$("#picked"); const a=ativoBy(S.ativo); const q=$("#atv-q");
+  if(a){ p.hidden=false; p.replaceChildren(el("b",{class:"atv-t"}, mpEl(a[3]), a[1]), a[0]+" · "+a[2]); if(document.activeElement!==q) q.value=`${a[1]} (${a[0]})`; }
+  else p.hidden=true;
+}
+const AIDX = ATIVOS.map(a=>({a,k:norm(a.join(" "))}));
+let atvSel=-1, atvRes=[];
+function atvRender(){
+  const ul=$("#atv-list"), q=norm($("#atv-q").value).trim();
+  if(!q){ ul.hidden=true; $("#atv-q").setAttribute("aria-expanded","false"); return; }
+  const parts=q.split(/\s+/);
+  atvRes=AIDX.filter(x=>parts.every(p=>x.k.includes(p))).map(x=>x.a).slice(0,40);
+  ul.replaceChildren(...atvRes.map((a,i)=>{ const li=el("li",{role:"option","aria-selected":String(i===atvSel)}, el("b",{class:"atv-t"}, mpEl(a[3]), a[1]), el("span",{text:`${a[0]} · ${a[2]}`})); li.onmousedown=e=>{e.preventDefault(); atvPick(a);}; return li; }));
+  if(!atvRes.length) ul.replaceChildren(el("li",{"aria-disabled":"true"}, el("span",{text:`Nenhum(a) ${TXT.unid} do P52S com esse texto.`})));
+  ul.hidden=false; $("#atv-q").setAttribute("aria-expanded","true");
+}
+function atvPick(a){ S.ativo=a[0]; S.mp=a[3]; S.local=`${a[1]} – ${a[2]}`; $("#atv-q").value=`${a[1]} (${a[0]})`; $("#atv-list").hidden=true; atvSel=-1; $("#atv-q").blur(); changed(); }
+$("#atv-q").addEventListener("input",()=>{ if(S.ativo){ S.ativo=""; S.local=""; S.mp=""; renderAtivos(); saveDraft(); progress(); } atvSel=-1; atvRender(); });
+$("#atv-q").addEventListener("focus",()=>{ if(S.ativo) $("#atv-q").select(); });
+$("#atv-q").addEventListener("keydown",e=>{ if($("#atv-list").hidden) return;
+  if(e.key==="ArrowDown"){atvSel=Math.min(atvSel+1,atvRes.length-1); atvRender(); e.preventDefault();}
+  else if(e.key==="ArrowUp"){atvSel=Math.max(atvSel-1,0); atvRender(); e.preventDefault();}
+  else if(e.key==="Enter"&&atvSel>=0){atvPick(atvRes[atvSel]); e.preventDefault();}
+  else if(e.key==="Escape"){$("#atv-list").hidden=true;} });
+$("#atv-q").addEventListener("blur",()=>setTimeout(()=>{ $("#atv-list").hidden=true; renderAtivos(); },150));
+function extra(x){
+  if(Array.isArray(x)) return el("div",{class:"chips",style:"align-items:center;gap:8px 14px"}, ...x.map(([k,l,u])=>
+    l.length<=2
+      ? el("div",{class:"grp"}, el("span",{class:"k",style:"min-width:auto",text:l}), inp(k,{type:"number",id:k,inputmode:"decimal",step:"0.1",min:"0",placeholder:"0",style:"max-width:84px"}), el("span",{class:"unit",text:u}))
+      : grp(l, el("span",{class:"chips",style:"align-items:center"}, inp(k,{type:"number",id:k,inputmode:"decimal",step:"0.1",min:"0",placeholder:"0"}), el("span",{class:"unit",text:u})))));
+  if(x==="pressao"){
+    const z = num(S.pressao)===0;
+    return el("div",{class:"chips",style:"align-items:center"},
+      inp("pressao",{type:"number",id:"pressao",inputmode:"decimal",step:"0.1",min:"0",placeholder:"Pressão"}),
+      chipGroup(["bar","psi"], S.unid, v=>{ S.unid=v||"bar"; changed(); }),
+      el("span",{class:"pill bad",id:"pz",text:"pressão zero",hidden:z?null:""}));
+  }
+  if(x==="aviso") return grp("Aviso nº", inp("aviso",{type:"text",id:"aviso",placeholder:"Nº do aviso"},"xin wide mono"));
+  if(x==="validade"){
+    const venc = S.validade && S.validade < (S.data||today()).slice(0,7);
+    return el("div",{class:"chips",style:"align-items:center"}, grp("Validade", inp("validade",{type:"month",id:"validade"},"xin wide")), el("span",{class:"pill bad",id:"pv",text:"vencido",hidden:venc?null:""}));
+  }
+  if(x==="bat") return el("div",{class:"chips",style:"align-items:center;gap:8px 14px"},
+    grp("B1", el("span",{class:"chips",style:"align-items:center"}, inp("b1",{type:"number",id:"b1",inputmode:"decimal",step:"0.1",min:"0",placeholder:"0,0"}), el("span",{class:"unit",text:"V"}))),
+    grp("B2", el("span",{class:"chips",style:"align-items:center"}, inp("b2",{type:"number",id:"b2",inputmode:"decimal",step:"0.1",min:"0",placeholder:"0,0"}), el("span",{class:"unit",text:"V"}))));
+  if(x==="det") return el("div",{class:"chips",style:"align-items:center;gap:8px 14px"},
+    grp("Testados", inp("detT",{type:"number",id:"detT",inputmode:"numeric",step:"1",min:"0",placeholder:"0"})),
+    grp("Com falha", inp("detF",{type:"number",id:"detF",inputmode:"numeric",step:"1",min:"0",placeholder:"0"})));
+  return null;
+}
+function renderSecs(){
+  const w=$("#secs"); w.replaceChildren();
+  const P=PL();
+  if(!P){ w.append(el("div",{class:"empty-state"}, el("b",{text:"Escolha o plano"}), "Mensal ou trimestral: os itens e as fotos aparecem conforme o plano.")); $("#n-obs").textContent="·"; return; }
+  const bs=P.secs.map((s,i)=>[s,i]).filter(([s])=>s.bomba);
+  if(bs.length){
+    const n=bombasCB(S.ativo);
+    const chip=([s,i])=>{ const tot=s.it.length, ok=s.it.filter(([k])=>S.it[k]&&S.it[k].c).length;
+      const b=el("button",{type:"button",class:"bomba-chip"+(ok===tot?" ok":"")}, el("b",{text:s.bomba}), el("small",{text:`${ok}/${tot}`}));
+      b.onclick=()=>{ const c=document.getElementById("sec-"+i); if(c) c.scrollIntoView({behavior:"smooth",block:"start"}); }; return b; };
+    w.append(el("div",{class:"bombas-resumo"},
+      el("div",{class:"t"}, S.ativo ? `Esta casa tem ${n.p>1?n.p+" motobombas principais":"1 motobomba principal"} e ${n.j} jockeys` : "Escolha a casa de bombas para ver quantas bombas testar"),
+      el("div",{class:"s",text:"Cada bomba tem a sua seção de teste abaixo. Toque numa bomba para ir até ela; o número mostra os itens já marcados."}),
+      el("div",{class:"bombas-chips"}, ...bs.map(chip))));
+  }
+  P.secs.forEach((s,i)=>{
+    const body=el("div",{class:"body"});
+    if(s.intro) body.append(el("div",{class:"sec-intro",text:s.intro}));
+    for (const item of s.it){ const [k,n,sub,x]=item; const o=it(k);
+      body.append(rowEl(k,n,sub, chipGroup(OPC(item), o.c, v=>{o.c=v; changed();}, condCls), x?extra(x):null)); }
+    w.append(el("div",{class:"card "+s.c+(s.bomba?" card-bomba":""),id:"sec-"+i}, el("h2",{class:"sec"}, el("span",{class:"n",text:String(i+1)}), s.t, s.d?el("small",{text:s.d}):null), body));
+  });
+  $("#n-obs").textContent=String(P.secs.length+1);
+}
+function renderAlerta(){
+  const a=$("#alerta"); const L=[];
+  if(num(S.pressao)===0) L.push(el("div",{}, el("b",{text:"Manômetro em pressão zero: "}), "interrompa e comunique a fiscalização imediatamente."));
+  if(MOD==="poco") L.push(el("div",{}, el("b",{text:"Atenção: "}), "ao final, deixe as bombas no modo automático e o quadro fechado. Poço sem bomba funcionando é NC: comunique o SSC e o CCOM."));
+  else if(MOD==="vga") L.push(el("div",{}, el("b",{text:"Atenção: "}), "ao final, todas as válvulas devem ficar abertas e o sistema pressurizado. Válvula fechada deixa a área sem proteção: comunique o CCOM e a fiscalização."));
+  else if(MOD==="bomba") L.push(el("div",{}, el("b",{text:"Atenção: "}), "ao final, normalize todas as manobras de válvulas e deixe as bombas em automático. Sistema fora de operação é NC: comunique a fiscalização."));
+  else if(MOD==="porta") L.push(el("div",{}, el("b",{text:"Atenção: "}), "ao final, a porta deve ficar fechada e travada. Porta que não fecha sozinha é NC: descreva em Observações."));
+  else if(S.plano==="T") L.push(el("div",{}, el("b",{text:"Atenção: "}), "testes de disparo (itens 14 e 15) só com a solenoide desconectada (item 04). Ao final, solenoide reconectada e chave de bloqueio em operação."));
+  else if(S.plano==="M") L.push(el("div",{}, el("b",{text:"Atenção: "}), "não deixe a sala com a chave de bloqueio fora da posição operacional."));
+  a.hidden=!L.length; a.replaceChildren(...L);
+}
+
+/* ---------- backup das fotos no celular (IndexedDB) e fila ---------- */
+const IDB={ db:null,
+  open(){ if(this.db) return Promise.resolve(this.db); return new Promise((res,rej)=>{ try{ const r=indexedDB.open({porta:"checklist-porta-corta-fogo",bomba:"checklist-casa-de-bombas",vga:"checklist-vga",poco:"checklist-poco-recalque"}[MOD]||"checklist-gas-inerte",1);
+    r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains("fotos")) d.createObjectStore("fotos"); if(!d.objectStoreNames.contains("fila")) d.createObjectStore("fila",{keyPath:"qid"}); }; r.onsuccess=()=>{this.db=r.result; res(this.db);}; r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); },
+  async tx(mode,fn){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction("fotos",mode); const st=t.objectStore("fotos"); const out=fn(st); t.oncomplete=()=>res(out&&out.result); t.onerror=()=>rej(t.error); }); },
+  put(i,blob){ return this.tx("readwrite",st=>st.put({blob,type:blob.type||"image/jpeg",ts:Date.now()},i)).catch(()=>{}); },
+  del(i){ return this.tx("readwrite",st=>st.delete(i)).catch(()=>{}); },
+  clear(){ return this.tx("readwrite",st=>st.clear()).catch(()=>{}); },
+  async all(){ try{ const db=await this.open(); return await new Promise((res,rej)=>{ const out={}; const t=db.transaction("fotos","readonly"); const c=t.objectStore("fotos").openCursor();
+    c.onsuccess=()=>{ const cur=c.result; if(cur){ out[cur.key]=cur.value; cur.continue(); } }; t.oncomplete=()=>res(out); t.onerror=()=>rej(t.error); }); }catch(e){ return {}; } }
+};
+const FILA={
+  async put(item){ const db=await IDB.open(); return new Promise((res,rej)=>{ const t=db.transaction("fila","readwrite"); t.objectStore("fila").put(item); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); },
+  async del(qid){ const db=await IDB.open(); return new Promise((res,rej)=>{ const t=db.transaction("fila","readwrite"); t.objectStore("fila").delete(qid); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); },
+  async all(){ try{ const db=await IDB.open(); return await new Promise((res,rej)=>{ const t=db.transaction("fila","readonly"); const q=t.objectStore("fila").getAll(); q.onsuccess=()=>res((q.result||[]).sort((a,b)=>a.ts-b.ts)); q.onerror=()=>rej(q.error); }); }catch(e){ return []; } }
+};
+let filaRodando=false, filaN=0, filaErro="";
+async function atualizarBanner(){
+  const L=await FILA.all(); filaN=L.length; const bn=$("#fila");
+  if(!filaN){ bn.hidden=true; return; }
+  bn.hidden=false;
+  $("#fila-t").textContent = filaRodando ? `Enviando ${filaN} checklist(s) da fila…` : `${filaN} checklist(s) aguardando envio`;
+  $("#fila-s").textContent = filaErro ? `Última tentativa: ${filaErro}. Nova tentativa automática quando a internet voltar.` : "Ficam guardados neste celular e são enviados sozinhos quando houver internet. Não limpe os dados do navegador.";
+  $("#fila-lista").replaceChildren(...L.map(x=>el("li",{text:`OS ${x.rec.os} · ${x.rec.ativo||""} · ${PL(x.rec.plano)?PL(x.rec.plano).nome:""} · ${fmtD(x.rec.data)} ${x.rec.hIni||""}`})));
+  $("#fila-btn").disabled=filaRodando;
+}
+async function processarFila(){
+  if(filaRodando) return; const L=await FILA.all(); if(!L.length){ atualizarBanner(); return; }
+  filaRodando=true; filaErro=""; atualizarBanner(); let ok=0;
+  for(const x of L){
+    try{ await api("salvar", x.rec, x.fotos); await FILA.del(x.qid); ok++; }
+    catch(e){ filaErro=(e&&e.message==="offline")?"sem conexão com o servidor":((e&&e.message)||"falha de rede"); break; }
+  }
+  filaRodando=false; await atualizarBanner();
+  if(ok) { toast(`${ok} checklist(s) da fila enviado(s).`); if(VIEW==="#registros") carregar(); }
+}
+addEventListener("online",()=>setTimeout(processarFila,1500));
+setInterval(()=>{ if(filaN && navigator.onLine!==false) processarFila(); },60000);
+async function restaurarFotos(){
+  const all=await IDB.all(); let n=0;
+  for(let i=0;i<MAXF;i++){ const v=all[i]; if(v&&v.blob&&!photos[i]){ photos[i]={file:v.blob,url:URL.createObjectURL(v.blob)}; n++; } }
+  if(n){ renderPhotos(); progress(); toast(`${n} foto(s) recuperada(s) do celular.`); }
+}
+
+/* ---------- fotos ---------- */
+const toMin = hm => { const [h,m]=String(hm).split(":").map(Number); return h*60+m; };
+function fmtStamp(dateStr, mins){ const [y,mo,d]=dateStr.split("-").map(Number); const t=new Date(y,mo-1,d,0,mins);
+  const p=n=>String(n).padStart(2,"0"); return `${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`; }
+/* carimbo das fotos: início, +2, +5, +7 min; a última foto é sempre início + 13 min */
+const OFFSETS_FOTO = [0,2,5,7];
+/* Casa de bombas: registros antigos tinham 4 fotos; a 4ª ("casa limpa") hoje é a 5ª, e a foto da jockey não existia */
+const fotosLegado = r => MOD==="bomba" && (r.fotos||[]).length===4 && !(r.fotos||[]).some(f=>f.slot===4);
+const slotFoto = (r,f,k) => { const i=f.slot!=null?f.slot:k; return (fotosLegado(r) && i===3) ? 4 : i; };
+function offsetFoto(i){ const n=FOTOS().length; if(!n||i>=n) return null; return i===n-1 ? 13 : OFFSETS_FOTO[i]; }
+/* Casa de bombas, poço de recalque e VGA: a última foto (normalizado) leva a hora de término da preventiva */
+/* minutos antes do término (0 = no término); null = conta a partir do início. Casa de bombas: jockey 3 min antes do fim */
+const fotoNoFim = i => { const n=FOTOS().length;
+  if(i===n-1) return 0;   /* todas as preventivas: última foto no término */
+  if(MOD==="bomba" && n===5 && i===3) return 3;
+  return null; };
+function refTexto(i){ const fm=fotoNoFim(i); if(fm!=null) return fm ? `hora de término − ${fm} min` : "hora de término"; const m=offsetFoto(i); return m ? `hora de início + ${m} min` : "data e hora de início"; }
+function stampWhen(i){
+  if(!PL()||!S.data||!S.hIni) return null;
+  const fm=fotoNoFim(i); if(fm!=null){ if(!S.hFim) return null; let f=toMin(S.hFim); if(f<toMin(S.hIni)) f+=1440; return {quando:fmtStamp(S.data, f-fm)}; }
+  const m=offsetFoto(i); if(m==null) return null;
+  return {quando:fmtStamp(S.data, toMin(S.hIni)+m)};
+}
+
+/* ---------- data e hora de cada foto (ajuste manual na edição) ---------- */
+const brToIso = q => { const m=/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})$/.exec(q||""); return m ? `${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}` : ""; };
+const isoToBr = v => { const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v||""); return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}` : null; };
+function stampText(i){ const ov=(S.fotoHora||{})[i]; if(ov) return isoToBr(ov); const w=stampWhen(i); return w ? w.quando : null; }
+function horaFotoEl(i){
+  const ov=(S.fotoHora||{})[i]; const auto=stampWhen(i);
+  const val=ov || (auto?brToIso(auto.quando):"");
+  const d=el("input",{type:"date",value:val.slice(0,10),"aria-label":`Data na foto ${i+1}`,style:"font-size:14px;padding:6px 8px;min-height:36px;width:100%"});
+  const t=el("input",{type:"time",value:val.slice(11,16),"aria-label":`Hora na foto ${i+1}`,style:"font-size:14px;padding:6px 8px;min-height:36px;width:100%"});
+  const salvar=()=>{ if(!d.value||!t.value) return; S.fotoHora=Object.assign({},S.fotoHora||{}); S.fotoHora[i]=`${d.value}T${t.value}`; renderPhotos(); progress(); };
+  d.addEventListener("change",salvar); t.addEventListener("change",salvar);
+  const box=el("div",{style:"display:grid;gap:4px;margin:2px 0 4px"},
+    el("div",{style:"font-size:12px;font-weight:600;color:var(--fg)",text:"Data e hora na foto"}), d, t);
+  if(ov){ const b=el("button",{type:"button",class:"btn sm",style:"min-height:32px;font-size:12.5px",text:"Voltar ao automático"});
+    b.onclick=()=>{ const x=Object.assign({},S.fotoHora||{}); delete x[i]; S.fotoHora=x; renderPhotos(); progress(); }; box.append(b); }
+  else box.append(el("div",{style:"font-size:11.5px;color:var(--muted)",text:"Automático pela hora de início. Altere se precisar."}));
+  return box;
+}
+
+/* abre qualquer foto (JPEG, PNG; HEIC/HEIF quando o aparelho suporta), inclusive a guardada no backup do celular */
+async function abrirImg(blob){
+  if(!blob || !blob.size) throw new Error("foto vazia");
+  if(window.createImageBitmap){ try{ return await createImageBitmap(blob,{imageOrientation:"from-image"}); }catch(e){} try{ return await createImageBitmap(blob); }catch(e){} }
+  const tenta=src=>new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error("x")); im.src=src; });
+  const u=URL.createObjectURL(blob);
+  try{ return await tenta(u); }catch(e){} finally{ setTimeout(()=>URL.revokeObjectURL(u),30000); }
+  try{ return await tenta(await blobToDataURL(blob)); }catch(e){}
+  /* foto HEIC/HEIF (Samsung, iPhone): converte para JPEG aqui mesmo no celular */
+  if(await ehHeif(blob)){
+    try{ toast("Convertendo a foto HEIC para JPEG…"); }catch(e){}
+    let lib; try{ lib=await carregarHeic(); }catch(e){ throw new Error("heic-rede"); }
+    let jpg; try{ jpg=await lib({blob, toType:"image/jpeg", quality:0.9}); }catch(e){ throw new Error("heic"); }
+    if(Array.isArray(jpg)) jpg=jpg[0];
+    if(window.createImageBitmap){ try{ return await createImageBitmap(jpg); }catch(e){} }
+    try{ return await tenta(await blobToDataURL(jpg)); }catch(e){}
+    throw new Error("heic");
+  }
+  throw new Error("ilegivel");
+}
+async function ehHeif(blob){
+  if(/hei[cf]/i.test(blob.type||"")||/\.hei[cf]$/i.test(blob.name||"")) return true;
+  try{ const b=new Uint8Array(await blob.slice(4,12).arrayBuffer()); const t=String.fromCharCode(...b); return /^ftyp(hei|hev|mif1|msf1)/.test(t); }catch(e){ return false; }
+}
+let heicLib=null;
+function carregarHeic(){
+  if(window.heic2any) return Promise.resolve(window.heic2any);
+  if(heicLib) return heicLib;
+  heicLib=new Promise((res,rej)=>{ const sc=document.createElement("script");
+    sc.src="heic2any.min.js";
+    sc.onload=()=>window.heic2any?res(window.heic2any):rej(new Error("heic"));
+    sc.onerror=()=>{ heicLib=null; rej(new Error("heic-rede")); };
+    document.head.append(sc); });
+  return heicLib;
+}
+function msgFoto(err){
+  const m=(err&&err.message)||"";
+  if(m==="heic-rede") return "essa foto está em HEIC e, para converter em JPEG, o celular precisa de internet. Conecte e escolha a foto de novo, ou tire pelo botão Câmera.";
+  if(m==="heic") return "não foi possível converter essa foto HEIC em JPEG. Tire pelo botão Câmera ou, na câmera do celular, mude o formato para JPEG.";
+  if(m==="foto vazia") return "o arquivo da foto veio vazio. Tire a foto de novo.";
+  return "não foi possível abrir essa foto. Tire de novo pelo botão Câmera.";
+}
+const dimsImg = img => [img.naturalWidth||img.width, img.naturalHeight||img.height];
+const canvasJpg = (c,q) => new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("conversão")),"image/jpeg",q));
+async function shrink(file, stamp){
+  const img=await abrirImg(file);
+  const M=1600; let [w,h]=dimsImg(img); const s=Math.min(1,M/Math.max(w,h)); w=Math.round(w*s); h=Math.round(h*s);
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d"); g.drawImage(img,0,0,w,h); if(img.close) img.close();
+  if(stamp){ const fs=Math.max(16,Math.round(Math.min(w,h)*0.045)); g.font=`700 ${fs}px Arial, sans-serif`; const pad=Math.round(fs*0.5);
+    const tw=Math.min(w-2*pad, g.measureText(stamp).width); g.fillStyle="rgba(0,0,0,.62)"; g.fillRect(0,h-fs-2*pad,tw+2*pad*2,fs+2*pad);
+    g.fillStyle="#ffd84d"; g.textBaseline="middle"; g.fillText(stamp,pad*2,h-pad-fs/2,w-4*pad); }
+  return canvasJpg(c,0.8);
+}
+const hhmm = () => { const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+function nomeFoto(i){ const os=(S.os||"sem-OS").replace(/[^\w-]/g,""); const d=(S.data||"").split("-").reverse().join("-"); const n=FOTOS().length; return `OS ${os} - ${d} - ${TXT.foto} - foto ${i+1} de ${n} - ${FOTOS()[i]}.jpg`; }
+async function baixarFotos(){
+  const idx=[...Array(FOTOS().length).keys()].filter(i=>photos[i]); if(!idx.length){ toast("Nenhuma foto para salvar."); return; }
+  try{
+    for(const i of idx){ const b=await shrink(photos[i].file, stampText(i)); const u=URL.createObjectURL(b);
+      const a=document.createElement("a"); a.href=u; a.download=nomeFoto(i); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
+      await new Promise(r=>setTimeout(r,600)); }
+    toast(`${idx.length} foto(s) enviada(s) para a pasta Downloads do celular.`);
+  }catch(e){ toast("O celular não permitiu salvar. As fotos continuam guardadas no app até o envio."); }
+}
+function slotEl(i){
+  const nomes=FOTOS(); const n=nomes.length;
+  const ex = editing && editing.fotos[i]; const nw = photos[i];
+  const src = nw ? nw.url : ex ? "data:image/gif;base64,R0lGODlhAQABAAAAACw=" : null;
+  const box = el("div",{class:"slot"+(src?" done":""),"data-k":"foto"+i});
+  box.append(el("div",{class:"st"}, el("span",{text:`Foto ${i+1} de ${n}`}), nomes[i]));
+  if(!ex){ box.append(el("div",{style:"font-size:12px;color:var(--muted);line-height:1.3",text: stampText(i) ? `Registrada com ${stampText(i)}` : `Registrada com a ${refTexto(i)}`})); }
+  if(editing && (ex||nw)) box.append(horaFotoEl(i));
+  if (src) {
+    const rm=el("button",{type:"button","aria-label":`Remover foto ${i+1}`,text:"×"});
+    rm.onclick=()=>{ if(nw){URL.revokeObjectURL(nw.url); photos[i]=null; IDB.del(i);} else editing.fotos[i]=null; renderPhotos(); progress(); };
+    const im=el("img",{src,alt:nomes[i],style:"cursor:zoom-in",title:"Toque para ampliar"}); if(!nw && ex) fotoURL(ex).then(u=>{im.src=u;}).catch(()=>{});
+    im.addEventListener("click",()=>{ const lst=[]; for(let j=0;j<n;j++){ if(photos[j]) lst.push({url:photos[j].url,i:j,nome:nomes[j]}); else if(editing&&editing.fotos[j]) lst.push({id:editing.fotos[j],i:j,nome:nomes[j]}); }
+      openLb(lst, Math.max(0,lst.findIndex(x=>x.i===i))); });
+    box.append(el("div",{class:"ph"}, im, rm));
+  } else box.append(el("div",{class:"ph empty",text:"sem foto"}));
+  const cam=el("input",{type:"file",accept:"image/"+"*",capture:"environment",id:`cam${i}`,hidden:""});
+  const gal=el("input",{type:"file",accept:"image/"+"*",id:`gal${i}`,hidden:""});
+  const pick=async e=>{ const f0=e.target.files&&e.target.files[0]; e.target.value=""; if(!f0) return; let f; try{ f=await shrink(f0,null); }catch(err){ toast(`Foto ${i+1}: ${msgFoto(err)}`); return; } if(photos[i]) URL.revokeObjectURL(photos[i].url); photos[i]={file:f,url:URL.createObjectURL(f)}; if(!editing) IDB.put(i,f);
+    if(i===0 && !S.hIni){ S.hIni=hhmm(); $("#hini").value=S.hIni; saveDraft(); toast("Hora de início preenchida: "+S.hIni); }
+    if(i===n-1 && !S.hFim){ S.hFim=hhmm(); $("#hfim").value=S.hFim; saveDraft(); toast("Hora de término preenchida: "+S.hFim); }
+    renderPhotos(); progress(); };
+  cam.onchange=pick; gal.onchange=pick;
+  box.append(el("div",{class:"sb"}, el("label",{class:"btn dark",for:`cam${i}`,text:src?"Refazer":"Câmera"}), el("label",{class:"btn",for:`gal${i}`,text:"Galeria"}), cam, gal));
+  return box;
+}
+function renderPhotos(){
+  const w=$("#slots");
+  if(!PL()){ w.replaceChildren(el("div",{style:"font-size:13.5px;color:var(--muted)",text:"Escolha o plano (mensal ou trimestral) para ver as fotos pedidas."})); return; }
+  w.replaceChildren(...FOTOS().map((_,i)=>slotEl(i)));
+}
+function renderTeam(){
+  const sel=$("#mo");
+  sel.replaceChildren(el("option",{value:"",text:"Selecione…"}), ...MAO_OBRA.slice().sort((x,y)=>x.nome.localeCompare(y.nome)).map(m=>{ const o=el("option",{value:m.cod,text:`${m.nome} – ${m.cod} (${m.cat})`}); if(m.cod===S.resp) o.selected=true; return o; }));
+}
+$("#mo").addEventListener("change",e=>{ S.resp=e.target.value; saveDraft(); progress(); });
+const moByCod = c => MAO_OBRA.find(m=>m.cod===c);
+function renderForm(){ renderPlanos(); renderAtivos(); renderSecs(); renderAlerta(); }
+function renderAll(){ renderTeam(); renderForm(); renderPhotos();
+  $("#os").value=S.os; $("#data").value=S.data; $("#hini").value=S.hIni||""; $("#hfim").value=S.hFim||""; $("#obs").value=S.obs; progress(); }
+function changed(full=true){ if(full){ const y=scrollY; const a=document.activeElement&&document.activeElement.id; renderForm(); scrollTo(0,y); if(a&&document.getElementById(a)&&a!=="mo") try{ document.getElementById(a).focus({preventScroll:true}); }catch(e){} } saveDraft(); progress(); }
+
+/* ---------- validação ---------- */
+function problems(){
+  const p=[];
+  if(!S.plano) p.push(["plano","Escolha o plano (mensal ou trimestral)"]);
+  if(!S.ativo) p.push(["ativo",TXT.escolha]);
+  if(!S.os) p.push(["os","Informe o nº da OS"]);
+  if(!S.data) p.push(["data","Informe a data"]);
+  if(!S.hIni) p.push(["horas","Informe a hora de início"]);
+  if(!S.hFim) p.push(["horas","Informe a hora de término"]);
+  else if(S.hIni && S.hFim<=S.hIni) p.push(["horas","A hora de término deve ser depois da hora de início"]);
+  if(!moByCod(S.resp)) p.push(["team","Selecione o responsável pelo checklist"]);
+  for (const [k,n,,x] of itens()){
+    const o=S.it[k]||{};
+    if(!o.c){ p.push([k,`Item ${k}: ${n}`]); continue; }
+    if(o.c==="N/A") continue;
+    if(Array.isArray(x)) for(const [fk,fl,fu,req] of x){ if(req && num(S[fk])==null) p.push([k,`Item ${k}: informe ${fl.length===1?"a corrente da fase "+fl:fl.toLowerCase()} (${fu})`]); }
+    if(x==="pressao" && num(S.pressao)==null) p.push([k,`Item ${k}: informe a pressão do manômetro`]);
+    if(x==="aviso" && !String(S.aviso).trim()) p.push([k,`Item ${k}: informe o nº do aviso de influência`]);
+    if(x==="validade" && !S.validade) p.push([k,`Item ${k}: informe a validade do cilindro`]);
+    if(x==="bat" && num(S.b1)==null) p.push([k,`Item ${k}: informe a tensão da bateria B1`]);
+    if(x==="det" && num(S.detT)==null) p.push([k,`Item ${k}: informe quantos detectores foram testados`]);
+  }
+  if(nc(S).length && !S.obs.trim()) p.push(["obs","Descreva os itens NC em Observações"]);
+  FOTOS().forEach((f,i)=>{ if(!photos[i] && !(editing&&editing.fotos[i]) && !(editing&&editing.semJockey&&i===3)) p.push(["foto"+i,`Foto ${i+1}: ${f}`]); });
+  return p;
+}
+function totalReq(){ return 7 + itens().length + itens().filter(x=>x[3]).length + FOTOS().length; }
+function progress(){
+  const t=totalReq(), miss=problems().filter(x=>x[0]!=="obs").length, done=Math.max(0,t-miss);
+  $("#prog-t").textContent=`${done} de ${t} campos preenchidos`+(nc(S).length?` · ${nc(S).length} com NC`:"");
+  $("#prog-i").style.width=(t?done/t*100:0)+"%";
+}
+function nc(r){
+  const out=[];
+  for (const [k,n,,x] of itens(r.plano, r)){ const o=(r.it||{})[k]||{};
+    if(o.c==="NC") out.push(`${k} ${n}`);
+    if(o.c==="Pendente") out.push(`${k} ${n}: pendente`);
+    if(o.c==="N/A") continue;
+    if(x==="pressao" && num(r.pressao)===0) out.push(`${k} Manômetro em pressão zero`);
+    if(x==="validade" && r.validade && r.validade < (r.data||today()).slice(0,7)) out.push(`${k} Cilindro com validade vencida (${fmtM(r.validade)})`);
+    if(x==="det" && num(r.detF)>0) out.push(`${k} ${num(r.detF)} detector(es) com falha no teste`);
+  }
+  return [...new Set(out)];
+}
+
+/* ---------- texto para o log da OS ---------- */
+function logText(r){
+  const L=[]; const mark=(opts,v)=>opts.map(o=>`(${o===v?"X":" "}) ${o}`).join("  ");
+  const P=PL(r.plano, r)||{nome:"",secs:[],fotos:[]}; const a=ativoBy(r.ativo);
+  L.push(MOD!=="gas" ? `PREVENTIVA – ${TXT.log} – REGISTRO` : `PREVENTIVA ${P.nome.toUpperCase()} – ${TXT.log} – REGISTRO`);
+  L.push(`Nº da OS: ${r.os}`); if(mpDe(r)) L.push(`MP: ${mpDe(r)}`); L.push(`${TXT.rot}: ${r.ativo}${a?` – ${a[1]} (${a[2]})`:""}`);
+  L.push(`Data: ${fmtD(r.data)}`); L.push(`Hora início: ${r.hIni||"-"}   Hora término: ${r.hFim||"-"}`);
+  if (r.responsavel) L.push(`Responsável pelo checklist (mão de obra): ${r.responsavel.codigo?r.responsavel.codigo+" – ":""}${r.responsavel.nome}${r.responsavel.categoria?` (${r.responsavel.categoria})`:""}`);
+  P.secs.forEach((s,i)=>{ L.push(""); L.push(`${i+1}. ${s.t.toUpperCase()}`);
+    for (const item of s.it){ const [k,n,,x]=item; const o=(r.it||{})[k]||{}; let ex="";
+      if(Array.isArray(x)) ex="   "+x.map(([fk,fl,fu])=>`${fl}: ${r[fk]!==""&&r[fk]!=null?r[fk]:"-"} ${fu}`).join("   ");
+      if(x==="pressao") ex=`   Pressão: ${r.pressao!==""&&r.pressao!=null?r.pressao+" "+(r.unid||"bar"):"-"}`;
+      if(x==="aviso") ex=`   Aviso de influência nº: ${r.aviso||"-"}`;
+      if(x==="validade") ex=`   Validade: ${fmtM(r.validade)||"-"}`;
+      if(x==="bat") ex=`   B1: ${r.b1||"-"} V   B2: ${r.b2||"-"} V`;
+      if(x==="det") ex=`   Testados: ${r.detT||"-"}   Com falha: ${r.detF||"0"}`;
+      L.push(`${k} - ${n}: ${mark(OPC(item),o.c)}${ex}`); } });
+  L.push(""); L.push(`${P.secs.length+1}. OBSERVAÇÕES / PENDÊNCIAS`);
+  const n=nc(r); L.push(n.length?("Itens NC: "+n.join("; ")):"Sem pendências.");
+  if (r.obs) L.push(r.obs);
+  L.push(`Fotos: ${P.fotos.length} (${P.fotos.map((f,i)=>`${i+1} ${f[0]}`).join("; ")})`);
+  return L.join("\n");
+}
+
+/* ---------- campos fixos ---------- */
+$("#os").addEventListener("input",e=>{S.os=e.target.value.trim(); saveDraft(); progress();});
+$("#data").addEventListener("input",e=>{S.data=e.target.value; saveDraft(); progress(); renderPhotos();});
+$("#hini").addEventListener("input",e=>{S.hIni=e.target.value; saveDraft(); progress(); renderPhotos();});
+$("#hfim").addEventListener("input",e=>{S.hFim=e.target.value; saveDraft(); progress(); renderPhotos();});
+$("#hini-now").addEventListener("click",()=>{S.hIni=hhmm(); $("#hini").value=S.hIni; saveDraft(); progress(); renderPhotos();});
+$("#hfim-now").addEventListener("click",()=>{S.hFim=hhmm(); $("#hfim").value=S.hFim; saveDraft(); progress(); renderPhotos();});
+$("#obs").addEventListener("input",e=>{S.obs=e.target.value; saveDraft(); progress();});
+$("#frm").addEventListener("submit",e=>e.preventDefault());
+
+/* ---------- toast e servidor ---------- */
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,3600); }
+const run=(fn,...args)=>new Promise((res,rej)=>{ if(!(window.google&&google.script&&google.script.run)) return rej(new Error("offline")); google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args); });
+function capNote(h){ const n=$("#cap-note"); n.innerHTML=h; n.hidden=false; }
+const blobToDataURL = b => new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=()=>rej(new Error("leitura da foto")); fr.readAsDataURL(b); });
+async function boot(){
+  try{ const l=await run("listarResponsaveis"); if(Array.isArray(l)&&l.length){ MAO_OBRA=l; renderTeam(); } }
+  catch(e){ if(e&&e.message==="offline") capNote("Sem internet agora. Pode preencher normalmente: o checklist fica guardado no celular e é enviado sozinho quando conectar."); }
+}
+function montarRec(){
+  const rec=JSON.parse(JSON.stringify(S));
+  const keep={}; for(const [k] of itens()) if(S.it[k]) keep[k]=S.it[k]; rec.it=keep;
+  if(MOD==="bomba"){ const ok=new Set(itens().flatMap(([, , ,x])=>Array.isArray(x)?x.map(f=>f[0]):[])); for(const k of Object.keys(rec)) if(/^(aP\d|aJ\d|pMax\d|vazao\d)/.test(k) && !ok.has(k)) delete rec[k]; }
+  { const m=moByCod(S.resp); rec.responsavel={codigo:m.cod,nome:m.nome,categoria:m.cat}; }
+  const a=ativoBy(S.ativo); if(a) rec.local=`${a[1]} – ${a[2]}`;
+  rec.nc=nc(rec); rec.temNC=rec.nc.length>0; rec.log=logText(rec);
+  return rec;
+}
+
+/* ---------- enviar ---------- */
+let sending=false;
+$("#btn-send").addEventListener("click", async ()=>{
+  if (sending) return;
+  const p=problems(); const box=$("#errs");
+  document.querySelectorAll(".row.err,.slot.err,#plano-row.err,#ativo-row.err,#team-row.err,#horas-row.err").forEach(r=>r.classList.remove("err"));
+  if(p.length){
+    box.hidden=false; box.replaceChildren(el("b",{text:`Faltam ${p.length} informação(ões) para enviar:`}), el("ul",{class:"ncl",style:"color:var(--fg)"}, ...p.slice(0,12).map(x=>el("li",{text:x[1],style:"color:var(--fg)"}))), ...(p.length>12?[el("div",{text:`… e mais ${p.length-12}.`})]:[]));
+    for(const [k] of p){ document.querySelectorAll(`[data-k="${k}"]`).forEach(r=>{ if(r.classList.contains("row")||r.classList.contains("slot")||/-row$/.test(r.id)) r.classList.add("err"); }); }
+    const first=document.querySelector(`[data-k="${p[0][0]}"]`)||document.getElementById(p[0][0]); (first||box).scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  box.hidden=true;
+  if(editing){ salvarEdicao(); return; }
+  sending=true; const btn=$("#btn-send"); btn.disabled=true;
+  try{
+    const n=FOTOS().length, fotos=[];
+    for (let i=0;i<n;i++){ btn.textContent=`Preparando foto ${i+1}/${n}…`; let fb; try{ fb=await shrink(photos[i].file, stampText(i)); }catch(err){ URL.revokeObjectURL(photos[i].url); photos[i]=null; IDB.del(i); renderPhotos(); progress(); throw new Error(`foto ${i+1}: ${msgFoto(err)}`); } fotos.push(await blobToDataURL(fb)); }
+    btn.textContent="Enviando…";
+    const rec=montarRec();
+    rec.qid=Date.now()+"-"+Math.random().toString(36).slice(2,7);
+    let enviado=false, erro="";
+    if(navigator.onLine!==false){ try{ await api("salvar", rec, fotos); enviado=true; }catch(e){ erro=(e&&e.message)||"falha de rede"; } }
+    if(!enviado){
+      try{ await FILA.put({qid:rec.qid, ts:Date.now(), rec, fotos}); }
+      catch(e2){ toast("Sem internet e não foi possível guardar na fila. Não feche o app e tente Enviar de novo."); return; }
+    }
+    photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); try{localStorage.removeItem(DRAFT);}catch(e){}
+    renderAll(); scrollTo(0,0);
+    if(enviado){ toast(`Preventiva de ${TXT.nome.toLowerCase()} enviada. Fotos salvas no Drive.`); go("#registros"); }
+    else { filaErro=erro==="offline"?"sem conexão com o servidor":(erro||"sem internet"); toast("Sem internet: checklist guardado na fila. Pode fazer o próximo."); }
+    atualizarBanner();
+  }catch(e){
+    toast("Não foi possível preparar o envio: "+((e&&e.message)||"tente de novo."));
+  }finally{ sending=false; btn.disabled=false; btn.textContent=editing?"Salvar alterações":"Enviar"; }
+});
+
+/* ---------- edição pelo coordenador ---------- */
+let PIN=null; try{ PIN=sessionStorage.getItem("pin-edicao"); }catch(e){}
+const DRAFT_BAK=DRAFT+"-antes-da-edicao";
+function iniciarEdicao(r){
+  try{ localStorage.setItem(DRAFT_BAK, JSON.stringify(S)); }catch(e){}
+  S=Object.assign(blank(), JSON.parse(JSON.stringify(r)));
+  ["id","fotos","nc","temNC","criadoEm","editadoEm","edicoes","responsavel","log","qid"].forEach(k=>delete S[k]);
+  S.resp=(r.responsavel&&r.responsavel.codigo)||S.resp||"";
+  const ids=[null,null,null,null,null]; (r.fotos||[]).forEach((f,k)=>{ const sl=slotFoto(r,f,k); if(sl<MAXF) ids[sl]=f.id; });
+  editing={id:r.id, fotos:ids, semJockey:fotosLegado(r), orig:{data:r.data,hIni:r.hIni,hFim:r.hFim,fotoHora:JSON.parse(JSON.stringify(r.fotoHora||{}))}};
+  photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null];
+  $("#dlg").close(); renderAll();
+  $("#btn-send").textContent="Salvar alterações"; $("#btn-clear").textContent="Cancelar edição";
+  const n=$("#edit-note"); n.hidden=false; n.replaceChildren(el("b",{text:`Editando a preventiva OS ${r.os} · ${r.ativo} · ${fmtD(r.data)}. `}), "Corrija o que precisar e toque em Salvar alterações. A data e a hora de cada foto podem ser ajustadas abaixo dela; se mudar a data ou a hora de início, as fotos ganham o novo carimbo.");
+  go("#nova");
+}
+function sairEdicao(){
+  editing=null; photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null];
+  S=blank(); try{ const d=JSON.parse(localStorage.getItem(DRAFT_BAK)||"null"); if(d&&d.it) S=Object.assign(blank(),d); localStorage.removeItem(DRAFT_BAK); }catch(e){}
+  saveDraft(); $("#edit-note").hidden=true; $("#btn-send").textContent="Enviar"; $("#btn-clear").textContent="Limpar"; $("#errs").hidden=true; renderAll(); restaurarFotos();
+}
+
+/* ---------- recarimbar foto já enviada (edição com nova data/hora) ---------- */
+async function restamp(blob, stamp){
+  const img=await abrirImg(blob); const [w,h]=dimsImg(img);
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d"); g.drawImage(img,0,0); if(img.close) img.close();
+  const fs=Math.max(16,Math.round(Math.min(w,h)*0.045)); g.font=`700 ${fs}px Arial, sans-serif`; const pad=Math.round(fs*0.5);
+  const larg=Math.max(g.measureText(stamp).width, g.measureText("00/00/0000 00:00").width)*1.06;
+  const tw=Math.min(w-2*pad, larg);
+  g.fillStyle="#141414"; g.fillRect(0,h-fs-2*pad-3,tw+2*pad*2+6,fs+2*pad+3);   /* cobre o carimbo antigo */
+  g.fillStyle="#ffd84d"; g.textBaseline="middle"; g.fillText(stamp,pad*2,h-pad-fs/2,w-4*pad);
+  return canvasJpg(c,0.85);
+}
+function stampTextDe(rec,i){ const salvo=S; try{ S=Object.assign({},S,{data:rec.data,hIni:rec.hIni,hFim:rec.hFim,fotoHora:rec.fotoHora||{}}); return stampText(i); } finally{ S=salvo; } }
+async function fotosRecarimbadas(btn, n, novas){
+  if(!editing||!editing.orig) return 0; let k=0;
+  for(let i=0;i<n;i++){
+    if(photos[i]||!editing.fotos[i]) continue;
+    const novo=stampText(i), velho=stampTextDe(editing.orig,i);
+    if(!novo||novo===velho) continue;
+    btn.textContent=`Atualizando data e hora da foto ${i+1}…`;
+    const url=await fotoURL(editing.fotos[i]);
+    const blob=await (await fetch(url)).blob();
+    novas[i]=await blobToDataURL(await restamp(blob, novo)); k++;
+  }
+  return k;
+}
+async function salvarEdicao(){
+  if(sending) return; sending=true; const btn=$("#btn-send"); btn.disabled=true;
+  try{
+    const novas={};
+    for(let i=0;i<FOTOS().length;i++){ if(photos[i]){ btn.textContent=`Preparando foto ${i+1}…`; novas[i]=await blobToDataURL(await shrink(photos[i].file, stampText(i))); } }
+    const recarimbadas=await fotosRecarimbadas(btn, FOTOS().length, novas);
+    btn.textContent="Salvando…";
+    const rec=montarRec();
+    await api("atualizar", editing.id, rec, novas, PIN);
+    sairEdicao(); scrollTo(0,0);
+    toast("Preventiva atualizada."+(recarimbadas?` ${recarimbadas} foto(s) com nova data e hora.`:""));
+    go("#registros");
+  }catch(e){
+    const m=(e&&e.message)||"";
+    if(/senha/i.test(m)){ PIN=null; try{sessionStorage.removeItem("pin-edicao");}catch(_){} }
+    toast(m==="offline"?"Sem conexão: a edição precisa de internet para salvar.":"Não foi possível salvar: "+(m||"verifique a conexão."));
+  }finally{ sending=false; btn.disabled=false; btn.textContent=editing?"Salvar alterações":"Enviar"; }
+}
+function pedirSenha(r, onde){
+  if(PIN){ iniciarEdicao(r); return; }
+  const box=el("div",{class:"confirm",style:"background:var(--sunk);border-color:var(--line)"});
+  const i=el("input",{type:"password",placeholder:"Senha do coordenador",autocomplete:"off",style:"flex:1;min-width:160px"});
+  const ok=el("button",{type:"button",class:"btn dark sm",text:"Entrar"});
+  const msg=el("span",{style:"font-size:13px;color:var(--red);width:100%"});
+  ok.onclick=async()=>{ ok.disabled=true; msg.textContent="";
+    try{ const v=await run("verificarSenha", i.value); if(v){ PIN=i.value; try{sessionStorage.setItem("pin-edicao",PIN);}catch(_){} iniciarEdicao(r); } else msg.textContent="Senha incorreta."; }
+    catch(e){ msg.textContent=(e&&e.message)||"Sem conexão."; } finally{ ok.disabled=false; } };
+  i.addEventListener("keydown",e=>{ if(e.key==="Enter") ok.click(); });
+  box.append(i, ok, msg); onde.after(box); i.focus();
+}
+
+let clearArm=false;
+$("#btn-clear").addEventListener("click",()=>{
+  if(editing){ sairEdicao(); scrollTo(0,0); toast("Edição cancelada. Nada foi alterado."); return; }
+  if(!clearArm){ clearArm=true; $("#btn-clear").textContent="Confirmar"; setTimeout(()=>{clearArm=false; $("#btn-clear").textContent="Limpar";},3000); return; }
+  clearArm=false; photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); try{localStorage.removeItem(DRAFT);}catch(e){}
+  $("#btn-clear").textContent="Limpar"; $("#errs").hidden=true; renderAll(); scrollTo(0,0);
+});
+
+/* ---------- registros ---------- */
+let RECS=[];
+function setEmpty(t,s){ const e=$("#empty"); e.hidden=false; e.replaceChildren(el("b",{text:t}), s||""); }
+async function carregar(){
+  setEmpty("Carregando registros…","");
+  try{ RECS=await api("listar"); renderList(); }
+  catch(e){ setEmpty("Não foi possível carregar os registros", e&&e.message==="offline"?"Sem internet: a lista aparece quando o celular conectar.":"Verifique a conexão e toque em Atualizar lista."); }
+}
+$("#btn-reload").addEventListener("click",carregar);
+function renderList(){
+  const q=norm($("#q").value).trim(), fd=$("#fdata").value, fp=$("#fpl").value, fs=$("#fst").value, hoje=today(), mes=hoje.slice(0,7);
+  $("#st-tot").textContent=RECS.length; $("#st-hoje").textContent=RECS.filter(r=>r.data===hoje).length;
+  $("#st-nc").textContent=RECS.filter(r=>r.temNC).length;
+  $("#st-mes").textContent=`${new Set(RECS.filter(r=>(r.data||"").slice(0,7)===mes).map(r=>r.ativo)).size}/${ATIVOS.length}`;
+  const L=RECS.filter(r=>{ if(fd && r.data!==fd) return false; if(fp && r.plano!==fp) return false; if(fs==="nc"&&!r.temNC) return false; if(fs==="ok"&&r.temNC) return false;
+    if(q){ const k=norm([mpDe(r),r.ativo,r.local,r.os,r.responsavel&&r.responsavel.nome,r.responsavel&&r.responsavel.codigo].join(" ")); if(!q.split(/\s+/).every(p=>k.includes(p))) return false; } return true; });
+  const w=$("#list"); w.replaceChildren(...L.map(r=>{ const a=ativoBy(r.ativo); const b=el("button",{type:"button",class:"rec"+(r.temNC?" nc":"")},
+      el("div",{class:"tg",style:"font-family:var(--f-display);font-size:18px"}, mpEl(mpDe(r)), a?a[1]:r.ativo), el("div",{class:"rt",text:`${fmtD(r.data)} ${r.hIni||""}`}),
+      el("div",{class:"meta",text:`${r.ativo} · OS ${r.os} · ${PL(r.plano, r)?PL(r.plano, r).nome:""} · ${r.responsavel?r.responsavel.nome:""}`}),
+      el("div",{class:"meta"}, r.temNC?el("span",{class:"pill bad",text:`${(r.nc||[]).length} NC`}):el("span",{class:"pill ok",text:"sem pendência"}), `  ${(r.fotos||[]).length} foto(s)`));
+    b.onclick=()=>openRec(r); return b; }));
+  if(!RECS.length) setEmpty(`Nenhuma preventiva de ${TXT.nome.toLowerCase()} enviada ainda`,"Preencha a tela Nova e toque em Enviar: o registro aparece aqui.");
+  else if(!L.length) setEmpty("Nenhum registro com esses filtros","Limpe a busca, a data, o plano ou a situação para ver os demais.");
+  else $("#empty").hidden=true;
+}
+["#q","#fdata","#fpl","#fst"].forEach(s=>$(s).addEventListener("input",renderList));
+
+const FOTO_CACHE={};
+function fotoURL(id){ if(!FOTO_CACHE[id]) FOTO_CACHE[id]=run("abrirFoto",id).catch(e=>{ delete FOTO_CACHE[id]; throw e; }); return FOTO_CACHE[id]; }
+function openRec(r){
+  const a=ativoBy(r.ativo); const nomes=FOTOS(r.plano);
+  $("#d-tag").replaceChildren(mpEl(mpDe(r)), a?a[1]:r.ativo);
+  $("#d-pill").replaceChildren(r.temNC?el("span",{class:"pill bad",text:`${(r.nc||[]).length} NC`}):el("span",{class:"pill ok",text:"sem pendência"}));
+  const txt=r.log||logText(r);
+  const body=$("#d-body"); body.replaceChildren();
+  body.append(el("dl",{class:"kv"},
+    el("dt",{text:"Plano"}),el("dd",{text:PL(r.plano, r)?PL(r.plano, r).nome:"—"}),
+    el("dt",{text:"OS"}),el("dd",{style:"display:flex;align-items:center;gap:10px;flex-wrap:wrap"}, el("span",{class:"mono",text:r.os}), (()=>{ const c=el("button",{type:"button",class:"btn sm",style:"min-height:34px;padding:4px 12px;font-size:13px",text:"Copiar nº da OS"}); c.onclick=()=>copiarTexto(String(r.os||"").trim(), `Nº da OS ${r.os} copiado.`); if(!r.os) c.disabled=true; return c; })()),
+    el("dt",{text:"Data"}),el("dd",{text:fmtD(r.data)}),
+    el("dt",{text:"Horário"}),el("dd",{text:r.hIni?`${r.hIni} às ${r.hFim}`:"—"}),
+    el("dt",{text:MOD==="gas"?"Sistema":"Ativo"}),el("dd",{text:a?`${a[0]} · ${a[2]}`:(r.local||"—")}),
+    el("dt",{text:"Responsável"}),el("dd",{text:r.responsavel?`${r.responsavel.codigo?r.responsavel.codigo+" – ":""}${r.responsavel.nome}${r.responsavel.categoria?` (${r.responsavel.categoria})`:""}`:"—"}),
+    el("dt",{text:"Pressão"}),el("dd",{text:r.pressao!==""&&r.pressao!=null?`${r.pressao} ${r.unid||"bar"}`:"—"}),
+    ...(r.plano==="T"?[el("dt",{text:"Aviso influência"}),el("dd",{class:"mono",text:r.aviso||"—"}),
+      el("dt",{text:"Validade cilindro"}),el("dd",{text:fmtM(r.validade)||"—"}),
+      el("dt",{text:"Baterias"}),el("dd",{text:`B1 ${r.b1||"-"} V · B2 ${r.b2||"-"} V`}),
+      el("dt",{text:"Detectores"}),el("dd",{text:`${r.detT||"-"} testados · ${r.detF||0} com falha`})]:[])));
+  if(r.nc&&r.nc.length) body.append(el("div",{}, el("b",{text:"Itens NC"}), el("ul",{class:"ncl"},...r.nc.map(x=>el("li",{text:x})))));
+  if(r.obs) body.append(el("div",{}, el("b",{text:"Observações"}), el("div",{style:"white-space:pre-wrap",text:r.obs})));
+  const fl=(r.fotos||[]).map((f,k)=>{ const i=slotFoto(r,f,k); return {id:f.id,i,nome:nomes[i]||"Foto"}; });
+  if(fl.length){
+    const gal=el("div",{class:"gal"});
+    fl.forEach((f,k)=>{ const img=el("img",{alt:f.nome}); const bt=el("button",{type:"button","aria-label":`Ampliar foto ${f.i+1}: ${f.nome}`}, img);
+      bt.onclick=()=>openLb(fl,k); gal.append(el("figure",{style:"margin:0;min-width:0"}, bt, el("figcaption",{style:"font-size:12px;color:var(--muted);margin-top:3px",text:`${f.i+1}. ${f.nome}`})));
+      fotoURL(f.id).then(u=>{img.src=u;}).catch(()=>{ img.alt="Foto indisponível"; }); });
+    body.append(gal);
+  }
+  const pre=el("pre",{class:"log",text:txt});
+  const copy=el("button",{type:"button",class:"btn dark sm",text:"Copiar texto para o log da OS"});
+  copy.onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast("Texto copiado. Cole no log da OS no Maximo."); }catch(e){ const s=getSelection(), rg=document.createRange(); rg.selectNodeContents(pre); s.removeAllRanges(); s.addRange(rg); toast("Texto selecionado. Use Copiar do aparelho."); } };
+  const ed=el("button",{type:"button",class:"btn sm",text:"Editar (coordenador)"});
+  const fz=el("button",{type:"button",class:"btn sm",text:`Baixar todas as fotos (${(r.fotos||[]).length})`});
+  fz.onclick=()=>baixarTodasFotos((r.fotos||[]).slice().sort((a,b)=>(a.slot||0)-(b.slot||0)), nomeZip(r, (ativoBy(r.ativo)||[,r.ativo])[1]), fz);
+  if(!(r.fotos||[]).length) fz.disabled=true;
+  const acts=el("div",{class:"btns"}, copy, fz, ed);
+  ed.onclick=()=>pedirSenha(r, acts);
+  if(r.editadoEm) body.append(el("div",{style:"font-size:12.5px;color:var(--muted)",text:`Editada pelo coordenador em ${new Date(r.editadoEm).toLocaleString("pt-BR")}`}));
+  body.append(acts, el("details",{}, el("summary",{text:"Ver texto do log"}), pre));
+  $("#dlg").showModal();
+}
+$("#d-close").onclick=()=>$("#dlg").close();
+
+/* ---------- baixar arquivo vindo do servidor em base64 ---------- */
+function baixarB64(nome, b64, tipo){
+  const bin=atob(b64); const u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([u8],{type:tipo||"application/octet-stream"}));
+  const a=document.createElement("a"); a.href=url; a.download=nome; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),8000);
+}
+async function copiarTexto(txt, msg){
+  try{ await navigator.clipboard.writeText(txt); toast(msg); }
+  catch(e){ const t=document.createElement("textarea"); t.value=txt; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.opacity="0"; document.body.append(t); t.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} t.remove(); toast(ok?msg:`Nº da OS: ${txt} (copie manualmente)`); }
+}
+async function baixarRMArq(rm, bt){
+  const t0=bt.textContent; bt.disabled=true; bt.textContent="Preparando a RM…";
+  try{ const z=await run("baixarRM", rm.id||rm.url); baixarB64(z.nome, z.b64, z.tipo); toast(`RM baixada: ${z.nome}`); }
+  catch(e){ toast(e&&e.message==="offline"?"Sem conexão: baixar a RM precisa de internet.":"Não foi possível baixar a RM: "+((e&&e.message)||"tente de novo.")); }
+  finally{ bt.disabled=false; bt.textContent=t0; }
+}
+/* ---------- baixar todas as fotos do registro (planejador) ---------- */
+async function baixarTodasFotos(lista, nome, bt){
+  if(!lista.length){ toast("Este registro não tem fotos."); return; }
+  const txt0=bt.textContent; bt.disabled=true; let ok=0;
+  try{
+    for(let k=0;k<lista.length;k++){
+      const f=lista[k]; bt.textContent=`Baixando foto ${k+1} de ${lista.length}…`;
+      const url=await fotoURL(f.id);
+      const blob=await (await fetch(url)).blob();
+      let n=String(f.nome||`${nome} - foto ${(f.slot!=null?f.slot:k)+1}`).replace(/[\\/:*?"<>|]/g,"-").replace(/\.(jpe?g|png|webp)$/i,"")+".jpg";
+      const jpg = /jpe?g/i.test(blob.type) ? blob : await new Promise((res,rej)=>{ const im=new Image(), u=URL.createObjectURL(blob); im.onload=()=>{ const c=document.createElement("canvas"); c.width=im.width; c.height=im.height; c.getContext("2d").drawImage(im,0,0); URL.revokeObjectURL(u); c.toBlob(b=>b?res(b):rej(new Error("conversão")),"image/jpeg",0.92); }; im.onerror=()=>rej(new Error("foto ilegível")); im.src=u; });
+      const u=URL.createObjectURL(jpg); const a=document.createElement("a"); a.href=u; a.download=n; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),8000);
+      ok++; await new Promise(r=>setTimeout(r,500));
+    }
+    toast(`${ok} foto(s) baixada(s) em JPG.`);
+  }catch(e){ toast((ok?`${ok} foto(s) baixada(s). `:"")+(e&&e.message==="offline"?"Sem conexão: baixar as fotos precisa de internet.":"Não foi possível baixar as fotos: "+((e&&e.message)||"tente de novo."))); }
+  finally{ bt.disabled=false; bt.textContent=txt0; }
+}
+const nomeZip = (r, quem) => `OS ${String(r.os||"sem OS").replace(/[^\w-]/g,"")} - ${quem} - ${fmtD(r.data).replace(/\//g,"-")}`;
+
+let LB=[], LBi=0;
+function showLb(){ const f=LB[LBi]; const im=$("#lb-img"); im.removeAttribute("src"); im.alt="Carregando…"; (f.url?Promise.resolve(f.url):fotoURL(f.id)).then(u=>{ if(LB[LBi]===f){ im.src=u; im.alt=f.nome||"Foto"; } }).catch(()=>{ im.alt="Foto indisponível"; });
+  $("#lb-t").textContent=`Foto ${f.i+1} – ${f.nome||""}`; $("#lb-n").textContent=`${LBi+1} de ${LB.length}`; $("#lb-prev").disabled=LBi===0; $("#lb-next").disabled=LBi===LB.length-1; }
+function openLb(list,k){ LB=list; LBi=k; showLb(); $("#lb").showModal(); }
+$("#lb-x").onclick=()=>$("#lb").close();
+$("#lb-prev").onclick=()=>{ if(LBi>0){LBi--; showLb();} };
+$("#lb-next").onclick=()=>{ if(LBi<LB.length-1){LBi++; showLb();} };
+$("#lb").addEventListener("keydown",e=>{ if(e.key==="ArrowLeft") $("#lb-prev").click(); if(e.key==="ArrowRight") $("#lb-next").click(); });
+
+/* ---------- telas ---------- */
+let VIEW="#nova";
+function go(v){ VIEW=v; route(); scrollTo(0,0); if(v==="#registros") carregar(); }
+function route(){
+  const reg = VIEW==="#registros";
+  $("#v-nova").hidden=reg; $("#v-reg").hidden=!reg; $("#bar").hidden=reg;
+  $("#tab-nova").removeAttribute("aria-current"); $("#tab-reg").removeAttribute("aria-current");
+  (reg?$("#tab-reg"):$("#tab-nova")).setAttribute("aria-current","page");
+}
+document.querySelectorAll("nav.tabs a").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); go(a.getAttribute("href")); }));
+
+$("#btn-baixar").addEventListener("click",baixarFotos);
+$("#fila-btn").addEventListener("click",processarFila);
+/* textos e seletor conforme o checklist */
+$("#mod-nome").textContent=TXT.nome; document.title="Preventivas Allonda Incêndio · "+TXT.nome;
+$("#mod-"+MOD).setAttribute("aria-current","page");
+$("#lbl-ativo").textContent=TXT.ativo; $("#lbl-qtd").textContent=`(${ATIVOS.length} do P52S)`; $("#lbl-mes").textContent=TXT.mes;
+$("#atv-q").placeholder=TXT.busca; $("#q").placeholder=TXT.buscaReg;
+loadDraft(); renderAll(); route(); boot(); restaurarFotos(); atualizarBanner().then(()=>{ if(filaN) setTimeout(processarFila,2000); });
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+PREVENTIVAS ALLONDA INCÊNDIO – APP INSTALÁVEL (FUNCIONA SEM INTERNET)
+
+O que é esta pasta
+  São os arquivos do app que a equipe instala no Android. Depois de instalado, o app abre
+  e funciona sem internet. Os checklists e as fotos ficam guardados no celular e são
+  enviados sozinhos para a mesma planilha e as mesmas pastas do Drive quando o celular conecta.
+
+1) Apps Script (uma vez)
+  - Cole o Code.gs novo (ele tem a "porta de entrada" do app: função doPost).
+  - Implantar > Gerenciar implantações > lápis (Editar) > Versão: Nova versão.
+  - Confira: Executar como = Eu; Quem pode acessar = Qualquer pessoa.
+  - O link /exec continua o mesmo. Se mudar, troque em config.js (API_URL).
+
+2) Publicar esta pasta (GitHub Pages, gratuito)
+  - Crie uma conta em github.com e um repositório novo, por exemplo "preventivas-allonda" (Public).
+  - Clique em "uploading an existing file" e arraste TODO o conteúdo desta pasta
+    (inclusive as pastas "fonts" e "icones"). Clique em "Commit changes".
+  - Settings > Pages > Source: "Deploy from a branch" > Branch: main / (root) > Save.
+  - Em 1 a 2 minutos o app fica em https://SEU-USUARIO.github.io/preventivas-allonda/
+
+3) Instalar nos celulares (com internet, só na primeira vez)
+  - Abra o endereço acima no Chrome do Android.
+  - Toque em "Instalar app" (faixa no topo) ou no menu ⋮ > "Instalar app".
+  - Abra uma vez cada preventiva com internet e pronto: daí em diante funciona offline.
+
+4) Atualizações
+  - Quando o app mudar, suba os arquivos novos no mesmo repositório (substituindo).
+  - Os celulares baixam a versão nova sozinhos na próxima vez que abrirem com internet.
+
+Observação: o endereço e a chave em config.js ficam visíveis para quem tiver o app.
+A chave impede envios de robôs e de quem não tem o app; não é uma senha secreta.

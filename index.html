@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#c8261c">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts.css">
+<script src="config.js"></script>
+<script src="api.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Preventivas Allonda Incêndio</title>
+<style>
+/* Layout: field form, one column on the phone; sticky header with two views (Nova / Registros); sections color-coded like the paper checklist */
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --sunk:#e9ebef; --line:#d5d9e0; --fg:#1b2230; --muted:#5d6676;
+  --red:#c8261c; --red-soft:#fbe6e4; --ok:#1d7a46; --ok-soft:#e2f3e8; --warn:#a35d00; --warn-soft:#fdf0dc;
+  --s1:#1f5fad; --s2:#5b3a97; --s3:#127466; --s4:#9a5b14; --s5:#2b3445;
+  --chip:#ffffff; --chip-on:#1b2230; --chip-on-fg:#ffffff;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",Arial,Helvetica,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --surface:#1b212b; --sunk:#151a22; --line:#2f3745; --fg:#e7eaf0; --muted:#9aa3b2;
+  --red:#ff6a5c; --red-soft:#3a1d1b; --ok:#5fd08c; --ok-soft:#173226; --warn:#f2b155; --warn-soft:#3a2a12;
+  --s1:#6aa4ef; --s2:#a98be0; --s3:#4cc2ae; --s4:#e0a35a; --s5:#aab4c5;
+  --chip:#1b212b; --chip-on:#e7eaf0; --chip-on-fg:#12161d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1b212b; --sunk:#151a22; --line:#2f3745; --fg:#e7eaf0; --muted:#9aa3b2;
+  --red:#ff6a5c; --red-soft:#3a1d1b; --ok:#5fd08c; --ok-soft:#173226; --warn:#f2b155; --warn-soft:#3a2a12;
+  --s1:#6aa4ef; --s2:#a98be0; --s3:#4cc2ae; --s4:#e0a35a; --s5:#aab4c5;
+  --chip:#1b212b; --chip-on:#e7eaf0; --chip-on-fg:#12161d; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.4;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 120px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.05;margin-right:auto;min-width:0}
+.brand img.logo{height:26px;width:auto;align-self:flex-start;margin-bottom:7px}
+.brand b{font-family:var(--f-display);font-size:22px;letter-spacing:.3px;text-transform:uppercase}
+.brand b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:2px}
+.brand span{font-size:12.5px;color:var(--muted)}
+nav.tabs{display:flex;background:var(--sunk);border-radius:10px;padding:3px}
+nav.tabs a{font-family:var(--f-display);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.4px;padding:7px 14px;border-radius:8px;color:var(--muted);text-decoration:none}
+nav.tabs a[aria-current="page"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.notice{border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0;background:var(--warn-soft);color:var(--fg);border:1px solid var(--line)}
+.notice b{color:var(--warn)}
+h2.sec{font-family:var(--f-display);font-size:19px;letter-spacing:.4px;text-transform:uppercase;margin:0;color:#fff;padding:8px 12px;display:flex;align-items:center;gap:8px}
+h2.sec .n{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+h2.sec small{margin-left:auto;font-family:var(--f-body);font-size:12px;text-transform:none;letter-spacing:0;font-weight:500;opacity:.9;text-align:right}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+.card.c1 h2{background:var(--s1)} .card.c1 .n{color:#1f5fad}
+.card.c2 h2{background:var(--s2)} .card.c2 .n{color:#5b3a97}
+.card.c3 h2{background:var(--s3)} .card.c3 .n{color:#127466}
+.card.c4 h2{background:var(--s4)} .card.c4 .n{color:#9a5b14}
+.card.c5 h2{background:var(--s5)} .card.c5 .n{color:#2b3445}
+.card.c0 h2{background:var(--s5)} .card.c0 .n{color:#2b3445}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2.sec{color:#12161d}}
+:root[data-theme="dark"] h2.sec{color:#12161d}
+.body{padding:4px 12px 12px}
+.row{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}
+.row:last-child{border-bottom:0}
+.row .num{font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--muted);padding-top:2px}
+.row .lbl{font-weight:600;font-size:16px}
+.row .lbl small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.row .ctl{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp>span.k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;min-width:58px}
+.chips{display:inline-flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--fg);font:600 15px var(--f-body);min-width:46px;height:40px;padding:0 10px;border-radius:9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav.tabs a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--chip-on);border-color:var(--chip-on);color:var(--chip-on-fg)}
+.chip.ok[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.bad[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.hose .chip.bad{min-width:auto}
+.chip.miss{border-color:color-mix(in srgb,var(--red) 45%,var(--line));color:var(--red)}
+.chip.miss[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.row.err{background:var(--red-soft);margin:0 -12px;padding-left:12px;padding-right:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;min-width:0}
+input[type=text],input[type=date],input[type=time],input[type=month],input[type=search],input[type=number],textarea,select{font:500 16px var(--f-body);color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+textarea{min-height:92px;resize:vertical}
+.mono{font-family:var(--f-mono)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:12px}
+@media (max-width:560px){.g3{grid-template-columns:1fr 1fr}.g3 .wide{grid-column:1/-1}}
+.tipos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media (max-width:560px){.tipos{grid-template-columns:repeat(2,1fr)}}
+.tipos .chip{height:auto;padding:8px 6px;line-height:1.1;font-size:14px}
+.ac{position:relative}
+.ac ul{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:300px;overflow:auto;z-index:4}
+.ac li{padding:8px 10px;border-radius:7px;cursor:pointer}
+.ac li[aria-selected="true"],.ac li:hover{background:var(--sunk)}
+.ac li b{font-family:var(--f-mono);font-size:15px}
+.ac li span{display:block;font-size:13px;color:var(--muted)}
+.mp,.ac li .mp{display:inline-block!important;width:auto!important;font-family:var(--f-mono);font-size:.78em;font-weight:700;background:var(--sunk);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:1px 5px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.picked{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.picked b{color:var(--fg)}
+.hose-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0 4px}
+.hose-head b{font-family:var(--f-display);font-size:18px;text-transform:uppercase;letter-spacing:.3px;color:var(--s2);margin-right:auto}
+.hose{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;display:grid;gap:8px}
+.hose .t{font-family:var(--f-display);font-weight:800;font-size:17px}
+.hose .grp>span.k{min-width:86px}
+.hose input[type=month]{max-width:170px;width:170px}
+.hose input[type=month]:disabled{opacity:.45}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.bad{background:var(--red-soft);color:var(--red)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+@media (max-width:560px){.photos{grid-template-columns:repeat(3,1fr)}}
+.ph{position:relative;aspect-ratio:1;max-width:100%;border-radius:9px;overflow:hidden;background:var(--sunk);border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:30px;cursor:pointer}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.slot{border:1.5px dashed var(--line);border-radius:10px;padding:8px;display:grid;gap:8px;align-content:start;min-width:0}
+.slot.done{border-style:solid;border-color:var(--ok)}
+#ident-row.err{background:var(--red-soft);border-radius:8px;outline:6px solid var(--red-soft)}
+.hr{display:flex;gap:6px;align-items:center}.hr input{flex:1;min-width:0}
+@media (max-width:560px){#horas-row{grid-template-columns:1fr}}
+#horas-row.err{background:var(--red-soft);border-radius:8px;outline:6px solid var(--red-soft)}
+#team-row.err{background:var(--red-soft);border-radius:8px;outline:6px solid var(--red-soft)}
+.tm{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:9px;padding:6px 6px 6px 10px}
+.tm b{font-weight:600;margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.tm span{font-size:13px;color:var(--muted)}
+#mo .chip{height:auto;min-height:40px;padding:6px 10px;line-height:1.15;text-align:left}
+#mo .chip small{display:block;font-weight:500;font-size:11.5px;opacity:.8}
+.hose.miss-h{border-color:color-mix(in srgb,var(--red) 45%,var(--line));border-style:dashed}
+.hose.err{border-color:var(--red);background:var(--red-soft)}
+.slot.err{border-color:var(--red);background:var(--red-soft)}
+.slot .st{font-family:var(--f-display);font-weight:700;font-size:16px;line-height:1.1}
+.slot .st span{display:block;font-family:var(--f-body);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.slot .ph{aspect-ratio:4/3}
+.slot .sb{display:flex;gap:6px}
+.slot .sb label{flex:1;height:38px;font-size:13.5px;padding:0 6px}
+.ph.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center;border-style:dashed}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:700 15px var(--f-body);height:44px;padding:0 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dark{background:var(--chip-on);border-color:var(--chip-on);color:var(--chip-on-fg)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.sm{height:36px;font-size:14px;padding:0 12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar .in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:12px}
+.bar .prog{flex:1;min-width:0}
+.bar .prog .t{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:6px;background:var(--sunk);border-radius:3px;margin-top:5px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--chip-on);color:var(--chip-on-fg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
+.errbox{background:var(--red-soft);border:1px solid var(--red);color:var(--fg);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px}
+.errbox b{color:var(--red)}
+/* registros */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-family:var(--f-display);font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600}
+.stat.bad b{color:var(--red)}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-top:14px}
+@media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:1/-1}}
+.list{margin-top:12px;display:grid;gap:8px}
+.rec{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.rec.nc{border-left-color:var(--red)}
+.rec .tg{font-family:var(--f-mono);font-weight:600;font-size:16px}
+.rec .meta{font-size:13px;color:var(--muted);grid-column:1/-1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .rt{text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);margin-top:14px}
+.empty-state b{display:block;color:var(--fg);font-size:17px;margin-bottom:4px}
+dialog{border:0;border-radius:14px;padding:0;background:var(--surface);color:var(--fg);width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px)}
+#lb{width:min(1000px,calc(100% - 16px));background:#0e1116;color:#e7eaf0}
+.lb-h,.lb-f{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.lb-h b{margin-right:auto;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.lb-f{justify-content:space-between;font-variant-numeric:tabular-nums}
+.lb-b{display:flex;justify-content:center;background:#000}
+.lb-b img{max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;display:block}
+.gal button{all:unset;cursor:pointer;display:block;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--sunk);max-width:100%}
+.gal button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+dialog::backdrop{background:rgba(10,14,20,.55)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.dlg-h b{font-family:var(--f-mono);font-size:18px;margin-right:auto}
+.dlg-b{padding:12px 14px;display:grid;gap:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+pre.log{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;background:var(--sunk);border-radius:10px;padding:10px;margin:0;max-height:260px;overflow:auto}
+.ncl{margin:0;padding-left:18px;font-size:14px}
+.ncl li{color:var(--red)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.gal a{display:block;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--sunk);max-width:100%}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.confirm{background:var(--red-soft);border:1px solid var(--red);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>
+/* seletor de checklist (Hidrante / Gás inerte / Porta corta-fogo) – mesmo app, mesmo link */
+.mods a{line-height:1.1;display:flex;align-items:center;justify-content:center}
+@media (max-width:600px){.mods{grid-template-columns:repeat(6,1fr)!important}.mods a{grid-column:span 2}}
+.mods{flex-basis:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;background:var(--sunk);border-radius:10px;padding:3px}
+.mods a{font-family:var(--f-display);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.3px;padding:6px 4px;min-height:40px;border-radius:8px;color:var(--muted);text-decoration:none;text-align:center}
+.mods a[aria-current="page"]{background:var(--red);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.mods a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+</style>
+</head>
+<body data-mod="hidrante">
+
+<header class="top"><div class="in">
+  <div class="brand"><img class="logo" alt="Allonda" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWEAAAA6CAMAAABWHxhlAAAAYFBMVEUAKyj///8ABgMAFRExVlOInJtviIasurlYdXMAIBwPOjeWqKfm6upOami3w8JjfHva4eDF0M8dSEXQ2djL1NR9k5JGWlgiQD2BjIo4S0koMi8AAAAAAAAAAAAAAAAAAADfvQDkAAAAIHRSTlP/AP////////////8V//H/TrD/fZT///////8AAAAAAMwWzD0AAAolSURBVHja1VzbtqQoDFWCKOK1bqd6/v9DB62byk6A0/XSrJnVPaMFZIdskhAsyn+ndWsr/7FWZAhYV43Wp/bk/9H6z/B5Uv2ng/af2f14/AGvuMh49bz+5bwO3LbF0tr2dBvr98i3Jmj95fmwDh72flIO/CRopqqnFEwu7j42/SJM3zf99DcId9WtIKUUPZtS8+dh+/7fn6aq3e8temXgx6v7n9vdDzG5prXqMbB9/uv/q7g/p69Ae42sw0ea+Qlo9o+LYOLnSI936fHnXyB86f28bLFpdNqgX6C2G26g8AVqueHmkVSx4ORuHl3wU6/s2zov9ExdX4oPnipXnqlIbEr9EShpureHqZHeSVxV1b1ORPjcUyCmaj7PnQIQ7IYrDXhl28VubjelfoanWnn5Fxaq0HM1PvUUYmkn/BNujBNr0qMNIdnyotF351xjkhC+E4JnQwKN4sV8GSxYOQpaYdd7a/FPLjfaW81RhcvMe4hw/+RohdTeZCBcHKjus/EUwLK28lyNu5n+1plrHOH5B5vphkNPCL56B1sBwKIz4ja/bm+dx5liSCwjtHBq+kXDSO0t5SCsoU3/gZDY88bqy8YrpzmV/RRDuMKS2uJDUZOVny+4qUQaNp7b/CbmSKWsrxmi9eoY0HCNmZs3FDRHZnLbd6uqbG71oEf/twjCvcIz2tLsF2nYMwT5pXlTlGTBlSRquLkuas+h4WChiJBs17upS/PTLHTlZIS7H24+W3ggDZvf0HDjd7ZzORdJKPjfa8a+zliri9r7LIQpRPiPkrbeFw27snela8vIGp54Ud8eUYmZLYGG7QQowktUUxoIdOE4lWaGhk0mDYcs0QmQbFbM0JSeIUrdls0gIDwJotIHQeRgptBw4AnVK8BOUaIB+wkKkwNa9WqfswA+kp205p56fVmjmxZDqo0RfAkJ4O2+mUDDY9yd85CQWnmSjrEFs1BPLKeuPlao1UXt1yySOJKduOZ2i6rT1RoI645HeNebFaznWzSsFU3BCibSDTZsryGtBFwwDcOfkPWxOOsRMhRhI8vd9OO4pEFYhHe9tdry3SEAaNjbVjSqXjliKIcDwHYx+A5C7N8uSNiGQ61yNEzucqlvFHcl9pAwcc4mkpjFvMTWi1DV0R43rgRyMGnfawKPLNkj5+2GUEwFwzBbntldvYc07NXOp0c6a2OT3EFyPdrIwWyjmR+9s4dAxk13iAwPoVBCVO210CwoQ031WENGCftTSMNLZ9Av71l3Z4faFhKvlaONKJeF8G4mfpyW7w6Jv/XlkqLqslzkDzTxtDzoDhrI7u9VGWKpGBp+2MlAERreQ+LKo0aozkF4vwCoDLsbMmg4wZ3zS/gMlt1DeOhh+fR0YXlHjqFhmB65cKa4neRuctZ6z4f3ruII7+nQ6z6U8d3dHE/8ptBw6zki3Lgk4csL7zlZ7yMhtdf8ZLU8yQMkTdAVn+wuIrvcaipHjKjt/paG9/vCrJHTLAtvBN+0u6g06nhv2gwTMZDMgdx0ykB4L+oysyvfnVbRrGo8qi7dgDwDWXjNh2fqUmEaZv1ySMMfaj1AcgrXA+l0hAcVbPoN3x2k4Xl3ApVAwx1UlSC8p+2Cz8+TawioXchSo9X98TkPO8SytgNXoklH+ECHC1x8dwnnb1WKN3zU60b4K6bhWYrpdYvULqRHtEh2R0jOoX/EusMhwof1usLVst1dFX+KI7lzRnLA4zSsRBpO9+DeiwV6w1cswbI8AnPgzptChGsQWwjd/ZaGj+f4syA8wSFOeVmyRe08DddKOCgLILkCF4oNOAKEj/IswwjdIfHpssMuHlVzC13Yg6bSFnkIV7jo4JGlNtIpVwDJBaiEhkSEgy2yRQ7te5P9JQ0HB4ww0ysIX0DejuTrBb8crm7NQHJCUtlLGsKBy7Ra6pVVWML5W0JUzcAo7kFjPg3zWepOoOGAv9Y95NiXLaY0hANxVksNQ4azRMMuSsOBSUGuFoTPp+FGSo9gGn74nCeFfqL5GExEGNhRB2zo7c0mlEHMKeVU0OQl4buSMmnYSUUHAg2HDFmgZBYfNO8RDvatBxe1XHcJ528J7hxXhyMJj0ZuJZY4Z9Nwz0DSIO+OD+l2CIOM3zhN08CuwQQaTnDnGCYRhQ91Qk1PIg3z6RGOiTAkFdrh0xDuKNH03t0lnL/Fo2qOJAThHaznMfR1Gu4oHL5dWtQsIcLJ2/ML4YQyiKSqVvMNGrZSlMdUtT5peGRpGK37tYo5tY50h/BENrNeLoGGTQoNnyh3Dwo51Y8rIGynbBpumLMDBpIxAeH0eqMXRAllECk0jDb5bBr2iPAIL2rnaRiOv5KdVr8srIAIp+vrbRIJNByPqvEZyEt4xuRhdTtf9MdVtT78cjj+4nPOqvgmwhklc0+Ep+I7Va0jT8NY+PCQbOWBWiopE4oOGm6SWv11KfcG4Ywl/FLYt6padbbwDtbzDLwInZQeOTE0PKvimwjnVH0+Ef5SORV2yEThe1jdfraC78NnqWHWaZmkzoHExRCeKL9e7kuXC/ApkSB8jWkYjyaWUw1c8m8hnaxq+TjCv7g/8q2q1oqn4SqVhh/jcrXBTFXrc0NAC2WZZFYtN8UQ7shmI+ziru6YcoCEN7qB9URa5pJRyZ0+c5cLHhvCXeG9fMor5Y4hDF3Jx8VNFmG4C+mrebdxQJkC6s3mlZnBhXzh7awZ4XF1O4swR8PUO1fh3/hVjxX/uC1aSBXrGGG4WMywtIYYhKFN2u29VaNhLLF9ZebYk4oWp0lgVeuDVBiqYy8XrJPlyrIgJGO1NKCVGMIOH5hzRrzSetS9I11FXznxPpblTB6MLITYD/iHzHy9xjUIBet3xRA+8flRZHorwtFrUzRGS/oXH6tSucIbhoaZKwTLUsm9XFALpy7QICIIC0cM0FqYo6XgnKuhBB/HZAvP0TCOANmqVvFC78xvv9DvjiDcC7HthYsZ4temqlNUli7TT1ynBS8Zrc4hcTRcZLGEPwPVAiSwglNEGPv1De/SLghfvkHDOtcTX4bGl4zYQmPucoEwLYsSHx8/E1K0iLARLAI7ki6BPpUxKiU2zIt12Or2RyrKppdTiVocuXQbm7AXEW6lc4iGQTga8agqTsN1mbcJkZq56vZHkM4Ulujc+/gFSWdnuQjXSsp3crmbBBpui5Rr2Rm3NInJPrzLL1piyqkyIlb1w2WsK+noUUIYrsZ3lpyZ9PwtGs7Y5xVz1/NTBadxeqdWGUq8cVOyncRFAsKdaBFni+uNvkbD6wcAKAnfnxqz4KcKjimRTaVhH20Wjk3paSkXKCFs4Iearu8THtSMrzUiufmQOfKKemc6x2LzESz8qrLasV+nMpvPU/z+61RU/PT16yMMoLnPFwSE72MBhOt7BdorCXlBT++Xso62Kf7K5stqptdCa8zn62dgPu9nQzjb5YtiVUpzw2eI0QRtfKuxBk/XFBbT/gc3kmoEkVKGWQAAAABJRU5ErkJggg=="><b>Preventivas Allonda Incêndio</b><span>RIOgaleão · Hidrante · <i style="font-style:normal">versão 16/12 12h40</i></span></div>
+  <nav class="tabs" aria-label="Telas">
+    <a href="#nova" id="tab-nova">Nova</a>
+    <a href="#registros" id="tab-reg">Registros</a>
+  </nav>
+  <nav class="mods" aria-label="Checklist">
+    <a href="index.html" aria-current="page">Hidrante</a>
+    <a href="gas.html">Gás inerte</a>
+    <a href="porta.html">Porta corta‑fogo</a>
+    <a href="bomba.html">Casa de bombas</a>
+    <a href="vga.html">VGA</a>
+    <a href="poco.html">Poço de recalque</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div id="cap-note" class="notice" hidden></div>
+  <div id="edit-note" class="notice" hidden style="border-color:var(--s1)"></div>
+  <div id="fila" class="notice" hidden style="display:grid;gap:6px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b id="fila-t" style="margin-right:auto"></b><button type="button" class="btn sm dark" id="fila-btn">Enviar agora</button></div>
+    <div id="fila-s" style="font-size:13px;color:var(--muted)"></div>
+    <details><summary style="font-size:13px">Ver checklists na fila</summary><ul id="fila-lista" style="margin:6px 0 0;padding-left:18px;font-size:13px"></ul></details>
+  </div>
+
+  <!-- ============ NOVA ============ -->
+  <section id="v-nova">
+    <form id="frm" novalidate autocomplete="off">
+      <div class="card c0">
+        <h2 class="sec"><span class="n">i</span>Identificação</h2>
+        <div class="body" style="padding-top:12px;display:grid;gap:12px">
+          <div class="ac">
+            <label class="f" for="tag">TAG / Local (opcional)
+              <input type="search" id="tag" class="mono" placeholder="Digite a TAG ou o local (ex.: H115A, TPS2)" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tag-list" enterkeyhint="search">
+            </label>
+            <ul id="tag-list" role="listbox" hidden></ul>
+            <div class="picked" id="picked" hidden></div>
+          </div>
+          <div class="g2">
+            <label class="f" for="os">Nº da OS<input type="text" id="os" inputmode="numeric" class="mono" placeholder="Ex.: 66512345"></label>
+            <label class="f" for="data">Data<input type="date" id="data"></label>
+          </div>
+          <div class="g2" data-k="horas" id="horas-row">
+            <label class="f" for="hini">Hora de início
+              <span class="hr"><input type="time" id="hini"><button type="button" class="btn sm" id="hini-now">Agora</button></span></label>
+            <label class="f" for="hfim">Hora de término
+              <span class="hr"><input type="time" id="hfim"><button type="button" class="btn sm" id="hfim-now">Agora</button></span></label>
+          </div>
+          <div id="team-row" data-k="team">
+            <label class="f" for="mo">Responsável pelo checklist (mão de obra do Maximo)
+              <select id="mo"><option value="">Selecione…</option></select>
+            </label>
+          </div>
+          <div>
+            <div class="f" style="margin-bottom:6px">Tipo de hidrante</div>
+            <div class="tipos" id="tipos"></div>
+          </div>
+          <div data-k="ident" id="ident-row">
+            <div class="f" style="margin-bottom:2px">Identificação do hidrante</div>
+            <div style="font-size:13.5px;color:var(--muted);margin-bottom:6px">Placa / TAG presente, legível e igual à do sistema; sinalização do hidrante visível e desobstruída.</div>
+            <div id="ident"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card c0">
+        <h2 class="sec"><span class="n">F</span>Fotos antes de iniciar<small>obrigatórias</small></h2>
+        <div class="body"><div class="slots" id="slots-a"></div></div>
+      </div>
+
+      <div class="card c1">
+        <h2 class="sec"><span class="n">1</span>Abertura e acessórios<small>trincas · deformações · vedação · sujeira</small></h2>
+        <div class="body" id="sec1"></div>
+      </div>
+
+      <div class="card c2">
+        <h2 class="sec"><span class="n">2</span>Mangueiras<small>até 4 por bitola · NBR 12779</small></h2>
+        <div class="body" id="sec2"></div>
+      </div>
+
+      <div class="card c3">
+        <h2 class="sec"><span class="n">3</span>Válvula e pressão</h2>
+        <div class="body" id="sec3"></div>
+      </div>
+
+      <div class="card c4">
+        <h2 class="sec"><span class="n">4</span>Limpeza e fechamento</h2>
+        <div class="body" id="sec4"></div>
+      </div>
+
+      <div class="card c5">
+        <h2 class="sec"><span class="n">5</span>Observações e fotos finais</h2>
+        <div class="body" style="padding-top:12px;display:grid;gap:12px">
+          <label class="f" for="obs">Observações / pendências<textarea id="obs" placeholder="Descreva cada item F ou NC (nº do item e o que foi encontrado)"></textarea></label>
+          <div>
+            <div class="f">Fotos da limpeza e do fechamento</div>
+            <div class="slots" id="slots-b"></div>
+            <div style="margin-top:12px;display:grid;gap:6px">
+              <button type="button" class="btn" id="btn-baixar">Salvar as fotos no celular</button>
+              <div style="font-size:12.5px;color:var(--muted)">As fotos ficam guardadas neste app até o envio dar certo, mesmo se o navegador fechar. Este botão grava também uma cópia, já com data e hora, na pasta Downloads do celular.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="errs" class="errbox" hidden></div>
+    </form>
+  </section>
+
+  <!-- ============ REGISTROS ============ -->
+  <section id="v-reg" hidden>
+    <div class="stats">
+      <div class="stat"><b id="st-tot">–</b><span>Registros</span></div>
+      <div class="stat"><b id="st-hoje">–</b><span>Hoje</span></div>
+      <div class="stat bad"><b id="st-nc">–</b><span>Com F / NC</span></div>
+      <div class="stat"><b id="st-ret">–</b><span>Reteste vencido</span></div>
+    </div>
+    <div class="filters">
+      <label class="f wide" for="q">Buscar<input type="search" id="q" placeholder="TAG, local, OS ou responsável"></label>
+      <label class="f" for="fdata">Data<input type="date" id="fdata"></label>
+      <label class="f" for="fst">Situação<select id="fst"><option value="">Todas</option><option value="nc">Com F / NC</option><option value="ok">Sem pendência</option><option value="ret">Reteste vencido</option></select></label>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" class="btn sm" id="btn-reload">Atualizar lista</button></div>
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty-state"><b>Carregando registros…</b>As preventivas enviadas pela equipe aparecem aqui, mais recentes primeiro.</div>
+  </section>
+</main>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="prog"><div class="t" id="prog-t">0 de 0 itens marcados</div><div class="track"><i id="prog-i"></i></div></div>
+  <button type="button" class="btn" id="btn-clear">Limpar</button>
+  <button type="button" class="btn primary" id="btn-send">Enviar</button>
+</div></div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<dialog id="lb" aria-label="Foto ampliada">
+  <div class="lb-h"><b id="lb-t"></b><button class="btn sm" id="lb-x" type="button">Fechar</button></div>
+  <div class="lb-b"><img id="lb-img" alt=""></div>
+  <div class="lb-f"><button class="btn sm" id="lb-prev" type="button">‹ Anterior</button><span id="lb-n"></span><button class="btn sm" id="lb-next" type="button">Próxima ›</button></div>
+</dialog>
+<dialog id="dlg">
+  <div class="dlg-h"><b id="d-tag"></b><span id="d-pill"></span><button class="btn sm" id="d-close" type="button">Fechar</button></div>
+  <div class="dlg-b" id="d-body"></div>
+</dialog>
+
+<script>
+const HID = [["CAIXA DE HIDRANTE 302A", "PÁTIO / DESEMBARQUE / SETOR A / TPS1", "HDRT0171GL", "CX", "MPHDRT0171GL"], ["CAIXA DE HIDRANTE 303A", "PÁTIO / DESEMBARQUE / SETOR A / TPS1", "HDRT0172GL", "CX", "MPHDRT0149GL"], ["CAIXA DE HIDRANTE 304A", "PÁTIO / DESEMBARQUE / SETOR A / TPS1", "HDRT0173GL", "CX", "MPHDRT0173GL"], ["CAIXA DE HIDRANTE 312A", "PÁTIO / DESEMBARQUE / SETOR A / TPS1", "HDRT0148GL", "CX", "MPHDRT0148GL"], ["H 001", "CAIXA DE HIDRANTE H 001 TPS2/ EDG/ TÉRREO", "HDRT0599GL", "CX", "MPHDRT0599GL"], ["H 002", "CAIXA DE HIDRANTE H 002 TPS2/ EDG/ TÉRREO", "HDRT0600GL", "CX", "MPHDRT0600GL"], ["H 003", "CAIXA DE HIDRANTE H 003 TPS2/ EDG/ TÉRREO", "HDRT0601GL", "CX", "MPHDRT0601GL"], ["H 004", "CAIXA DE HIDRANTE H 004 TPS2/ EDG/ TÉRREO", "HDRT0602GL", "CX", "MPHDRT0602GL"], ["H 005", "CAIXA DE HIDRANTE H 005 TPS2/ EDG/ TÉRREO", "HDRT0603GL", "CX", "MPHDRT0603GL"], ["H 006", "CAIXA DE HIDRANTE H 006 TPS2/ EDG/ TÉRREO", "HDRT0604GL", "CX", "MPHDRT0604GL"], ["H 007", "CAIXA DE HIDRANTE H 007 TPS2/ EDG/ TÉRREO", "HDRT0605GL", "CX", "MPHDRT0605GL"], ["H 008", "CAIXA DE HIDRANTE H 008 TPS2/ EDG/ TÉRREO", "HDRT0606GL", "CX", "MPHDRT0606GL"], ["H 009", "CAIXA DE HIDRANTE H 009 TPS2/ EDG/ TÉRREO", "HDRT0607GL", "CX", "MPHDRT0607GL"], ["H 010", "CAIXA DE HIDRANTE H 010 TPS2/ EDG/ TÉRREO", "HDRT0608GL", "CX", "MPHDRT0608GL"], ["H 011", "CAIXA DE HIDRANTE H 011 TPS2/ EDG/ TÉRREO", "HDRT0609GL", "CX", "MPHDRT0609GL"], ["H 012", "CAIXA DE HIDRANTE H 012 TPS2/ EDG/ TÉRREO", "HDRT0610GL", "CX", "MPHDRT0610GL"], ["H 013", "CAIXA DE HIDRANTE H 013 TPS2/ EDG/ TÉRREO", "HDRT0611GL", "CX", "MPHDRT0611GL"], ["H 101", "CAIXA DE HIDRANTE 101 TP2/ EDG/ 1º ANDAR", "HDRT0316GL", "CX", "MPHDRT0316GL"], ["H 102", "CAIXA DE HIDRANTE 102 TP2/ EDG/ 1º ANDAR", "HDRT0317GL", "CX", "MPHDRT0317GL"], ["H 103", "CAIXA DE HIDRANTE 103 TP2/ EDG/ 1º ANDAR", "HDRT0318GL", "CX", "MPHDRT0318GL"], ["H 104", "CAIXA DE HIDRANTE 104 TP2/ EDG/ 1º ANDAR", "HDRT0319GL", "CX", "MPHDRT0319GL"], ["H 105", "CAIXA DE HIDRANTE 105 TP2/ EDG/ 1º ANDAR", "HDRT0320GL", "CX", "MPHDRT0320GL"], ["H 106", "CAIXA DE HIDRANTE 106 TP2/ EDG/ 1º ANDAR", "HDRT0321GL", "CX", "MPHDRT0321GL"], ["H 107", "CAIXA DE HIDRANTE 107 TP2/ EDG/ 1º ANDAR", "HDRT0322GL", "CX", "MPHDRT0322GL"], ["H 108", "CAIXA DE HIDRANTE 108 TP2/ EDG/ 1º ANDAR", "HDRT0323GL", "CX", "MPHDRT0323GL"], ["H 109", "CAIXA DE HIDRANTE 109 TP2/ EDG/ 1º ANDAR", "HDRT0324GL", "CX", "MPHDRT0324GL"], ["H 110", "CAIXA DE HIDRANTE 110 TP2/ EDG/ 1º ANDAR", "HDRT0325GL", "CX", "MPHDRT0325GL"], ["H 111", "CAIXA DE HIDRANTE 111 TP2/ EDG/ 1º ANDAR", "HDRT0326GL", "CX", "MPHDRT0326GL"], ["H 112", "CAIXA DE HIDRANTE 112 TP2/ EDG/ 1º ANDAR", "HDRT0327GL", "CX", "MPHDRT0327GL"], ["H 113", "CAIXA DE HIDRANTE 113 TP2/ EDG/ 1º ANDAR", "HDRT0652GL", "CX", "MPHDRT0652GL"], ["H 201", "CAIXA DE HIDRANTE H 201 TPS2/ EDG/ 2º ANDAR", "HDRT0328GL", "CX", "HDRT1328GL"], ["H 201 A", "TPS 2/ SETOR A/ MEZANINO 2 / RESTRITO", "HDRT0789GL", "CX", "MPHDRT0789GL"], ["H 201B", "TPS 2/ SETOR B/ MEZANINO 2 / MEZANINO", "HDRT0797GL", "CX", "MPHDRT0797GL"], ["H 202", "CAIXA DE HIDRANTE H 202 TPS2/ EDG/ 2º ANDAR", "HDRT0329GL", "CX", "HDRT1329GL"], ["H 202 A", "TPS 2/ SETOR A/ MEZANINO 2 / RESTRITO", "HDRT0790GL", "CX", "MPHDRT0790GL"], ["H 202B", "TPS 2/ SETOR B/ MEZANINO 2 / MEZANINO", "HDRT0798GL", "CX", "MPHDRT0798GL"], ["H 203", "CAIXA DE HIDRANTE H 203 TPS2/ EDG/ 2º ANDAR", "HDRT0330GL", "CX", "HDRT1330GL"], ["H 203 A", "TPS 2/ SETOR A/ MEZANINO 2 / RESTRITO", "HDRT0791GL", "CX", "MPHDRT0791GL"], ["H 203B", "TPS 2/ SETOR B/ MEZANINO 2/ RESTRITO", "HDRT0799GL", "CX", "MPHDRT0799GL"], ["H 204", "CAIXA DE HIDRANTE H 204 TPS2/ EDG/ 2º ANDAR", "HDRT0331GL", "CX", "HDRT1331GL"], ["H 204 A", "TPS 2/ SETOR A/ MEZANINO 2 / RESTRITO", "HDRT0792GL", "CX", "MPHDRT0792GL"], ["H 204B", "TPS 2/ SETOR B/ MEZANINO 2/ RESTRITO", "HDRT0800GL", "CX", "MPHDRT0800GL"], ["H 205", "CAIXA DE HIDRANTE H 205 TPS2/ EDG/ 2º ANDAR", "HDRT0332GL", "CX", "HDRT1332GL"], ["H 205 A", "TPS 2/ SETOR A/ MEZANINO 2 / RESTRITO", "HDRT0793GL", "CX", "MPHDRT0793GL"], ["H 206", "CAIXA DE HIDRANTE H 206 TPS2/ EDG/ 2º ANDAR", "HDRT0333GL", "CX", "HDRT0333GL"], ["H 206 A", "TPS 2/ SETOR A/ MEZANINO 2 / RESTRITO", "HDRT0794GL", "CX", "MPHDRT0794GL"], ["H 207", "CAIXA DE HIDRANTE H 207 TPS2/ EDG/ 2º ANDAR", "HDRT0334GL", "CX", "HDRT0334GL"], ["H 207 A", "TPS 2/ SETOR A/ MEZANINO 2 / RESTRITO", "HDRT0795GL", "CX", "MPHDRT0795GL"], ["H 208", "CAIXA DE HIDRANTE H 208 TPS2/ EDG/ 2º ANDAR", "HDRT0335GL", "CX", "HDRT0335GL"], ["H 208 A", "TPS 2/ SETOR A/ MEZANINO 2 / RESTRITO", "HDRT0796GL", "CX", "MPHDRT0796GL"], ["H 209", "CAIXA DE HIDRANTE H 209 TPS2/ EDG/ 2º ANDAR", "HDRT0336GL", "CX", "HDRT0336GL"], ["H 210", "CAIXA DE HIDRANTE H 210 TPS2/ EDG/ 2º ANDAR", "HDRT0337GL", "CX", "HDRT0337GL"], ["H 211", "CAIXA DE HIDRANTE H 211 TPS2/ EDG/ 2º ANDAR", "HDRT0338GL", "CX", "HDRT0338GL"], ["H 213", "CAIXA DE HIDRANTE H 213 TPS2/ EDG/ 2º ANDAR", "HDRT0651GL", "CX", "MPHDRT0651GL"], ["H 301", "CAIXA DE HIDRANTE 301 TPS2/ EDG/ 3º ANDAR", "HDRT0349GL", "CX", "HDRT1341GL"], ["H 302", "CAIXA DE HIDRANTE 302 TPS2/ EDG/ 3º ANDAR", "HDRT0350GL", "CX", "HDRT1350GL"], ["H 303", "CAIXA DE HIDRANTE 303 TPS2/ EDG/ 3º ANDAR", "HDRT0653GL", "CX", "HDRT1653GL"], ["H 304", "CAIXA DE HIDRANTE 304 TPS2/ EDG/ 3º ANDAR", "HDRT0352GL", "CX", "HDRT1352GL"], ["H 305", "CAIXA DE HIDRANTE 305 TPS2/ EDG/ 3º ANDAR", "HDRT0353GL", "CX", "HDRT1353GL"], ["H 306", "CAIXA DE HIDRANTE 306 TPS2/ EDG/ 3º ANDAR", "HDRT0354GL", "CX", "HDRT1354GL"], ["H 307", "CAIXA DE HIDRANTE 307 TPS2/ EDG/ 3º ANDAR", "HDRT0355GL", "CX", "MPHDRT0355GL"], ["H 308", "CAIXA DE HIDRANTE 308 TPS2/ EDG/ 3º ANDAR", "HDRT0356GL", "CX", "HDRT1356GL"], ["H 310", "CAIXA DE HIDRANTE 310 TPS2/ EDG/ 3º ANDAR", "HDRT0358GL", "CX", "HDRT1358GL"], ["H 311", "CAIXA DE HIDRANTE 311 TPS2/ EDG/ 3º ANDAR", "HDRT0359GL", "CX", "HDRT1359GL"], ["H 312", "CAIXA DE HIDRANTE 312 TPS2/ EDG/ 3º ANDAR", "HDRT0360GL", "CX", "HDRT1360GL"], ["H 313", "CAIXA DE HIDRANTE 313 TPS2/ EDG/ 3º ANDAR", "HDRT0361GL", "CX", "HDRT1361GL"], ["H 401", "CAIXA DE HIDRANTE H 401 TPS2/ EDG/ 4º ANDAR", "HDRT0612GL", "CX", "MPHDRT0612GL"], ["H 402", "CAIXA DE HIDRANTE H 402 TPS2/ EDG/ 4º ANDAR", "HDRT0613GL", "CX", "MPHDRT0613GL"], ["H 403", "CAIXA DE HIDRANTE H 403 TPS2/ EDG/ 4º ANDAR", "HDRT0614GL", "CX", "MPHDRT0614GL"], ["H 404", "CAIXA DE HIDRANTE H 404 TPS2/ EDG/ 4º ANDAR", "HDRT0615GL", "CX", "MPHDRT0615GL"], ["H 405", "CAIXA DE HIDRANTE H 405 TPS2/ EDG/ 4º ANDAR", "HDRT0616GL", "CX", "MPHDRT0616GL"], ["H 406", "CAIXA DE HIDRANTE H 406 TPS2/ EDG/ 4º ANDAR", "HDRT0617GL", "CX", "MPHDRT0617GL"], ["H 407", "CAIXA DE HIDRANTE H 407 TPS2/ EDG/ 4º ANDAR", "HDRT0618GL", "CX", "MPHDRT0618GL"], ["H 408", "CAIXA DE HIDRANTE H 408 TPS2/ EDG/ 4º ANDAR", "HDRT0619GL", "CX", "MPHDRT0619GL"], ["H 409", "CAIXA DE HIDRANTE H 409 TPS2/ EDG/ 4º ANDAR", "HDRT0620GL", "CX", "MPHDRT0620GL"], ["H 410", "CAIXA DE HIDRANTE H 410 TPS2/ EDG/ 4º ANDAR", "HDRT0621GL", "CX", "MPHDRT0621GL"], ["H 411", "CAIXA DE HIDRANTE H 411 TPS2/ EDG/ 4º ANDAR", "HDRT0622GL", "CX", "MPHDRT0622GL"], ["H 412", "CAIXA DE HIDRANTE H 412 TPS2/ EDG/ 4º ANDAR", "HDRT0623GL", "CX", "MPHDRT0623GL"], ["H 413", "CAIXA DE HIDRANTE H 413 TPS2/ EDG/ 4º ANDAR", "HDRT0624GL", "CX", "MPHDRT0624GL"], ["H 42", "RUAS / AREAS EXTERNAS / AREA DE APOIO GLP", "HDRT0863GL", "CCA", "MPHDRT0863GL"], ["H 43", "RUAS / AREAS EXTERNAS / AREA DE APOIO GLP", "HDRT0864GL", "CCA", "MPHDRT0864GL"], ["H 501", "CAIXA DE HIDRANTE H 501 TPS2/ EDG/ 5º ANDAR", "HDRT0625GL", "CX", "MPHDRT0625GL"], ["H 502", "CAIXA DE HIDRANTE H 502 TPS2/ EDG/ 5º ANDAR", "HDRT0626GL", "CX", "MPHDRT0626GL"], ["H 503", "CAIXA DE HIDRANTE H 503 TPS2/ EDG/ 5º ANDAR", "HDRT0627GL", "CX", "MPHDRT0627GL"], ["H 504", "CAIXA DE HIDRANTE H 504 TPS2/ EDG/ 5º ANDAR", "HDRT0628GL", "CX", "MPHDRT0628GL"], ["H 505", "CAIXA DE HIDRANTE H 505 TPS2/ EDG/ 5º ANDAR", "HDRT0629GL", "CX", "MPHDRT0629GL"], ["H 506", "CAIXA DE HIDRANTE H 506 TPS2/ EDG/ 5º ANDAR", "HDRT0630GL", "CX", "MPHDRT0630GL"], ["H 507", "CAIXA DE HIDRANTE H 507 TPS2/ EDG/ 5º ANDAR", "HDRT0631GL", "CX", "MPHDRT0631GL"], ["H 508", "CAIXA DE HIDRANTE H 508 TPS2/ EDG/ 5º ANDAR", "HDRT0632GL", "CX", "MPHDRT0632GL"], ["H 509", "CAIXA DE HIDRANTE H 509 TPS2/ EDG/ 5º ANDAR", "HDRT0633GL", "CX", "MPHDRT0633GL"], ["H 510", "CAIXA DE HIDRANTE H 510 TPS2/ EDG/ 5º ANDAR", "HDRT0634GL", "CX", "MPHDRT0634GL"], ["H 511", "CAIXA DE HIDRANTE H 511 TPS2/ EDG/ 5º ANDAR", "HDRT0635GL", "CX", "MPHDRT0635GL"], ["H 512", "CAIXA DE HIDRANTE H 512 TPS2/ EDG/ 5º ANDAR", "HDRT0636GL", "CX", "MPHDRT0636GL"], ["H 513", "CAIXA DE HIDRANTE H 513 TPS2/ EDG/ 5º ANDAR", "HDRT0637GL", "CX", "MPHDRT0637GL"], ["H 601", "CAIXA DE HIDRANTE H 601 TPS2/ EDG/ 6º ANDAR", "HDRT0638GL", "CX", "MPHDRT0638GL"], ["H 602", "CAIXA DE HIDRANTE H 602 TPS2/ EDG/ 6º ANDAR", "HDRT0639GL", "CX", "MPHDRT0639GL"], ["H 603", "CAIXA DE HIDRANTE H 603 TPS2/ EDG/ 6º ANDAR", "HDRT0640GL", "CX", "MPHDRT0640GL"], ["H 604", "CAIXA DE HIDRANTE H 604 TPS2/ EDG/ 6º ANDAR", "HDRT0641GL", "CX", "MPHDRT0641GL"], ["H 605", "CAIXA DE HIDRANTE H 605 TPS2/ EDG/ 6º ANDAR", "HDRT0642GL", "CX", "MPHDRT0642GL"], ["H 606", "CAIXA DE HIDRANTE H 606 TPS2/ EDG/ 6º ANDAR", "HDRT0643GL", "CX", "MPHDRT0643GL"], ["H 607", "CAIXA DE HIDRANTE H 607 TPS2/ EDG/ 6º ANDAR", "HDRT0644GL", "CX", "MPHDRT0644GL"], ["H 608", "CAIXA DE HIDRANTE H 608 TPS2/ EDG/ 6º ANDAR", "HDRT0645GL", "CX", "MPHDRT0645GL"], ["H 609", "CAIXA DE HIDRANTE H 609 TPS2/ EDG/ 6º ANDAR", "HDRT0646GL", "CX", "MPHDRT0646GL"], ["H 610", "CAIXA DE HIDRANTE H 610 TPS2/ EDG/ 6º ANDAR", "HDRT0647GL", "CX", "MPHDRT0647GL"], ["H 611", "CAIXA DE HIDRANTE H 611 TPS2/ EDG/ 6º ANDAR", "HDRT0648GL", "CX", "MPHDRT0648GL"], ["H 612", "CAIXA DE HIDRANTE H 612 TPS2/ EDG/ 6º ANDAR", "HDRT0649GL", "CX", "MPHDRT0649GL"], ["H 613", "CAIXA DE HIDRANTE H 613 TPS2/ EDG/ 6º ANDAR", "HDRT0650GL", "CX", "MPHDRT0650GL"], ["H001A", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2", "HDRT0276GL", "CX", "MPHDRT0276GL"], ["H001B", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS2", "HDRT0266GL", "CX", "MPHDRT0266GL"], ["H001C", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS2", "HDRT0269GL", "CX", "MPHDRT0269GL"], ["H001D", "VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2", "HDRT0272GL", "CX", "MPHDRT0272GL"], ["H002A", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2", "HDRT0264GL", "CX", "MPHDRT0264GL"], ["H002B", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS2", "HDRT0267GL", "CX", "MPHDRT0267GL"], ["H002C", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS2", "HDRT0270GL", "CX", "MPHDRT0270GL"], ["H002D", "VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2", "HDRT0273GL", "CX", "MPHDRT0273GL"], ["H003A", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2", "HDRT0265GL", "CX", "MPHDRT0265GL"], ["H003B", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS2", "HDRT0268GL", "CX", "MPHDRT0268GL"], ["H003C", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS2", "HDRT0271GL", "CX", "MPHDRT0271GL"], ["H003D", "VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2", "HDRT0274GL", "CX", "MPHDRT0274GL"], ["H004A", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2", "HDRT0808GL", "CX", "MPHDRT0808GL"], ["H004D", "VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2", "HDRT0275GL", "CX", "MPHDRT0275GL"], ["H01", "SUBESTAÇÃO PRINCIPAL / AREA EXTERNA (SEP)", "HDRT0887GL", "CCA", "HDRT0887GL"], ["H01", "PRIMEIRO PAVIMENTO / EDIFICIO GARAGEM / TECA", "HDRT0001GL", "CX", "MPHDRT1001GL"], ["H01", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0478GL", "CCA", "MPHDRT0478GL"], ["H02", "SUBESTAÇÃO PRINCIPAL / AREA EXTERNA (SEP)", "HDRT0888GL", "CCA", "HDRT0888GL"], ["H02", "PRIMEIRO PAVIMENTO / EDIFICIO GARAGEM / TECA", "HDRT0002GL", "CX", "MPHDRT1002GL"], ["H02", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0479GL", "CCA", "MPHDRT0479GL"], ["H03", "SUBESTAÇÃO PRINCIPAL / AREA EXTERNA (SEP)", "HDRT0889GL", "CCA", "HDRT0889GL"], ["H03", "PRIMEIRO PAVIMENTO / EDIFICIO GARAGEM / TECA", "HDRT0003GL", "CX", "MPHDRT1003GL"], ["H03", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0480GL", "CCA", "MPHDRT0480GL"], ["H04", "SUBESTAÇÃO PRINCIPAL / AREA EXTERNA (SEP)", "HDRT0890GL", "CCA", "HDRT0890GL"], ["H04", "SEGUNDO PAVIMENTO / EDIFICIO GARAGEM / TECA", "HDRT0004GL", "CX", "MPHDRT1004GL"], ["H04", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0481GL", "CCA", "MPHDRT0481GL"], ["H05", "SEGUNDO PAVIMENTO / EDIFICIO GARAGEM / TECA", "HDRT0005GL", "CX", "MPHDRT1005GL"], ["H05", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0482GL", "CCA", "MPHDRT0482GL"], ["H06", "SEGUNDO PAVIMENTO / EDIFICIO GARAGEM / TECA", "HDRT0006GL", "CX", "MPHDRT1006GL"], ["H06", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0483GL", "CCA", "MPHDRT0483GL"], ["H07", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0484GL", "CCA", "MPHDRT0484GL"], ["H08", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0485GL", "CCA", "MPHDRT0485GL"], ["H09", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0486GL", "CCA", "MPHDRT0486GL"], ["H10", "ESTACIONAMENTO / AREA COMUM / TECA", "HDRT0487GL", "CCA", "MPHDRT0487GL"], ["H101", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0030GL", "CX", "MPHDRT1030GL"], ["H101A", "TPS 2/ SETOR A/ DESEMBARQUE / PÚBLICO RAMPA DE ACESSO", "HDRT0283GL", "CX", "MPHDRT0283GL"], ["H101B", "TPS 2/ SETOR B / DESEMBARQUE INTERNACIONAL/ RESTRITO", "HDRT0288GL", "CX", "MPHDRT0288GL"], ["H101B", "RESTRITO / SUBSOLO 2 / SETOR B / TPS1", "HDRT0094GL", "CX", "HDRT1094GL"], ["H101C", "PÚBLICO / DESEMBARQUE / SETOR C / TPS2 RAMPA DE ACESSO", "HDRT0290GL", "CX", "MPHDRT0290GL"], ["H101C", "RESTRITO / SUBSOLO 2 / SETOR C / TPS1", "HDRT0096GL", "CX", "MPHDRT1096GL"], ["H101D", "TPS 2 / SETOR D / DESEMBARQUE / PÚBLICO RAMPA DE ACESSO", "HDRT0857GL", "CX", "MPHDRT0857GL"], ["H102", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0031GL", "CX", "MPHDRT1031GL"], ["H102A", "TPS 2/ SETOR A/ DESEMBARQUE / PÚBLICO RAMPA DE ACESSO", "HDRT0284GL", "CX", "MPHDRT0284GL"], ["H102B", "TPS 2 / SETOR B / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0280GL", "CX", "MPHDRT0280GL"], ["H102C", "PÚBLICO / DESEMBARQUE / SETOR C / TPS2 RAMPA DE ACESSO", "HDRT0838GL", "CX", "MPHDRT0838GL"], ["H102C", "RESTRITO / SUBSOLO 2 / SETOR C / TPS1", "HDRT0097GL", "CX", "MPHDRT1097GL"], ["H102D", "PÚBLICO / DESEMBARQUE / SETOR D / TPS2 RAMPA DE ACESSO", "HDRT0293GL", "CX", "MPHDRT0293GL"], ["H103", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0032GL", "CX", "MPHDRT1032GL"], ["H103A", "TPS 2/ SETOR A/ DESEMBARQUE / PÚBLICO RAMPA DE ACESSO", "HDRT0285GL", "CX", "MPHDRT0285GL"], ["H103C", "PÚBLICO / DESEMBARQUE / SETOR C / TPS2", "HDRT0839GL", "CX", "MPHDRT0839GL"], ["H104", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0033GL", "CX", "MPHDRT1033GL"], ["H104A", "TPS 2/ SETOR A/ DESEMBARQUE / PÚBLICO", "HDRT0286GL", "CX", "MPHDRT0286GL"], ["H104B", "CAIXA DE HIDRANTE 104B - TPS 2 / SETOR B / DESEMBARQUE/ RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0836GL", "CX", "HDRT0836GL"], ["H104C", "PÚBLICO / DESEMBARQUE / SETOR C / TPS2", "HDRT0840GL", "CX", "MPHDRT0840GL"], ["H104D", "TPS 2 / SETOR D / DESEMBARQUE / PÚBLICO", "HDRT0858GL", "CX", "MPHDRT0858GL"], ["H105", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0034GL", "CX", "MPHDRT1034GL"], ["H105A", "TPS 2/ SETOR A/ DESEMBARQUE INTERNACIONAL/ RESTRITO", "HDRT0287GL", "CX", "MPHDRT0287GL"], ["H105B", "CAIXA DE HIDRANTE 105B - TPS 2 / SETOR B / DESEMBARQUE/ RESTRITO/ PÁTIO-PASSARELA", "HDRT0837GL", "CX", "HDRT0837GL"], ["H105C", "PÚBLICO / DESEMBARQUE / SETOR C / TPS2", "HDRT0841GL", "CX", "MPHDRT0841GL"], ["H105D", "TPS 2 / SETOR D / DESEMBARQUE / RESTRITO", "HDRT0309GL", "CX", "MPHDRT0309GL"], ["H106", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0035GL", "CX", "MPHDRT1035GL"], ["H106A", "TPS 2/ SETOR A/ DESEMBARQUE INTERNACIONAL/ RESTRITO", "HDRT0572GL", "CX", "MPHDRT0572GL"], ["H106C", "RESTRITO / DESEMBARQUE / SETOR C / TPS2", "HDRT0282GL", "CX", "MPHDRT0282GL"], ["H106D", "TPS 2 / SETOR D / DESEMBARQUE / RESTRITO", "HDRT0297GL", "CX", "MPHDRT0297GL"], ["H107", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0036GL", "CX", "MPHDRT1036GL"], ["H107A", "TPS 2/ SETOR A/ DESEMBARQUE INTERNACIONAL/ RESTRITO", "HDRT0573GL", "CX", "MPHDRT0573GL"], ["H107C", "RESTRITO / DESEMBARQUE / SETOR C / TPS2", "HDRT0842GL", "CX", "MPHDRT0842GL"], ["H107D", "TPS 2 / SETOR D / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0298GL", "CX", "MPHDRT0298GL"], ["H108", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0037GL", "CX", "MPHDRT1037GL"], ["H108A", "TPS 2/ SETOR A/ DESEMBARQUE INTERNACIONAL/ RESTRITO", "HDRT0574GL", "CX", "MPHDRT0574GL"], ["H108C", "RESTRITO / DESEMBARQUE / SETOR C / TPS2", "HDRT0292GL", "CX", "MPHDRT0292GL"], ["H108D", "TPS 2 / SETOR D / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0294GL", "CX", "MPHDRT0294GL"], ["H109", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0038GL", "CX", "MPHDRT1038GL"], ["H109A", "TPS 2/ SETOR A/ DESEMBARQUE INTERNACIONAL/ RESTRITO", "HDRT0596GL", "CX", "MPHDRT0596GL"], ["H109C", "RESTRITO / DESEMBARQUE / SETOR C / TPS2", "HDRT0843GL", "CX", "MPHDRT0843GL"], ["H110", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0039GL", "CX", "MPHDRT1039GL"], ["H110A", "TPS 2/ SETOR A / DESEMBARQUE / RESTRITO / TRIAGEM DEBAGAGEM", "HDRT0852GL", "CX", "MPHDRT0852GL"], ["H110C", "RESTRITO / DESEMBARQUE / SETOR C / TPS2", "HDRT0844GL", "CX", "MPHDRT0844GL"], ["H110D", "TPS 2 / SETOR D / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0853GL", "CX", "MPHDRT0853GL"], ["H111", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0040GL", "CX", "MPHDRT1040GL"], ["H111A", "TPS 2/ SETOR A / DESEMBARQUE / RESTRITO / TRIAGEM DEBAGAGEM", "HDRT0830GL", "CX", "MPHDRT0830GL"], ["H111C", "TPS 2 / SETOR C / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0845GL", "CX", "MPHDRT0845GL"], ["H111D", "TPS 2 / SETOR D / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0295GL", "CX", "MPHDRT0295GL"], ["H112", "TERREO / PREDIO ADMINISTRATIVO / TECA", "HDRT0041GL", "CX", "MPHDRT1041GL"], ["H112A", "TPS 2/ SETOR A / DESEMBARQUE / RESTRITO / TRIAGEM DEBAGAGEM", "HDRT0831GL", "CX", "MPHDRT0831GL"], ["H112C", "TPS 2 / SETOR C / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0846GL", "CX", "MPHDRT0846GL"], ["H113A", "TPS 2/ SETOR A / DESEMBARQUE / RESTRITO / TRIAGEM DEBAGAGEM", "HDRT0832GL", "CX", "MPHDRT0832GL"], ["H113C", "TPS 2 / SETOR C / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0847GL", "CX", "MPHDRT0847GL"], ["H113D", "TPS 2 / SETOR D / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0299GL", "CX", "MPHDRT0299GL"], ["H114C", "TPS 2 / SETOR C / DESEMBARQUE / RESTRITO/ TRIAGEM DE BAGAGEM", "HDRT0848GL", "CX", "MPHDRT0848GL"], ["H114D", "TPS 2/ SETOR D / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0313GL", "CX", "MPHDRT0313GL"], ["H115A", "TPS 2/ SETOR A / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0833GL", "CX", "MPHDRT0833GL"], ["H115C", "TPS 2/ SETOR C / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0849GL", "CX", "MPHDRT0849GL"], ["H115D", "TPS 2/ SETOR D / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0314GL", "CX", "MPHDRT0314GL"], ["H116A", "TPS 2/ SETOR A / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0834GL", "CX", "MPHDRT0834GL"], ["H116C", "TPS 2/ SETOR C / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0850GL", "CX", "MPHDRT0850GL"], ["H116D", "TPS 2/ SETOR D / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0296GL", "CX", "MPHDRT0296GL"], ["H117A", "TPS 2/ SETOR A / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0835GL", "CX", "MPHDRT0835GL"], ["H117C", "TPS 2/ SETOR C / DESEMBARQUE/ RESTRITO /PÁTIO-PASSARELA", "HDRT0851GL", "CX", "MPHDRT0851GL"], ["H201", "PRIMEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA", "HDRT0042GL", "CX", "MPHDRT1042GL"], ["H201B", "RESTRITO/SUBSOLO 2 / SETOR B / TPS1", "HDRT0101GL", "CX", "MPHDRT1101GL"], ["H201C", "TPS 2/ SETOR C/ MEZANINO 2 / RESTRITO", "HDRT0801GL", "CX", "MPHDRT0801GL"], ["H201C", "RESTRITO/SUBSOLO 2 / SETOR C / TPS1", "HDRT0103GL", "CX", "MPHDRT1103GL"], ["H201D", "TPS 2/ SETOR D/ MEZANINO 1 / RESTRITO", "HDRT0803GL", "CX", "MPHDRT0803GL"], ["H202", "PRIMEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA", "HDRT0043GL", "CX", "MPHDRT1043GL"], ["H202B", "RESTRITO/SUBSOLO 2 / SETOR B / TPS1", "HDRT0102GL", "CX", "MPHDRT1102GL"], ["H202C", "TPS 2/ SETOR C/ MEZANINO 2 / RESTRITO", "HDRT0802GL", "CX", "MPHDRT0802GL"], ["H202C", "RESTRITO/SUBSOLO 2 / SETOR C / TPS1", "HDRT0104GL", "CX", "MPHDRT1104GL"], ["H202D", "TPS 2/ SETOR D/ MEZANINO 1 / RESTRITO", "HDRT0804GL", "CX", "MPHDRT0804GL"], ["H203", "PRIMEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA", "HDRT0044GL", "CX", "MPHDRT1044GL"], ["H203B", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS1", "HDRT0132GL", "CX", "HDRT1132GL"], ["H203C", "TPS 2/ SETOR C/ MEZANINO 2 / RESTRITO", "HDRT0345GL", "CX", "MPHDRT0345GL"], ["H203C", "RESTRITO/SUBSOLO 2 / SETOR C / TPS1", "HDRT0105GL", "CX", "MPHDRT1105GL"], ["H203D", "TPS 2/ SETOR D/ MEZANINO 1 / RESTRITO", "HDRT0346GL", "CX", "MPHDRT0346GL"], ["H204", "PRIMEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA", "HDRT0045GL", "CX", "MPHDRT1045GL"], ["H204B", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS1", "HDRT0133GL", "CX", "HDRT1133GL"], ["H204C", "PUBLICO / MEZANINO 1 / SETOR C / TPS2", "HDRT0343GL", "CX", "MPHDRT0343GL"], ["H204C", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1", "HDRT0137GL", "CX", "HDRT1137GL"], ["H204D", "TPS 2/ SETOR D/ MEZANINO 1 / RESTRITO", "HDRT0805GL", "CX", "MPHDRT0805GL"], ["H205B", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS1", "HDRT0134GL", "CX", "HDRT1134GL"], ["H205C", "PUBLICO / MEZANINO 1 / SETOR C / TPS2", "HDRT0344GL", "CX", "MPHDRT0344GL"], ["H205C", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1", "HDRT0138GL", "CX", "HDRT1138GL"], ["H205D", "TPS 2/ SETOR D/ MEZANINO 1 / RESTRITO", "HDRT0348GL", "CX", "MPHDRT0348GL"], ["H206B", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS1", "HDRT0135GL", "CX", "HDRT1135GL"], ["H206C", "PUBLICO / MEZANINO 1 / SETOR C / TPS2", "HDRT0341GL", "CX", "MPHDRT0341GL"], ["H206C", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1", "HDRT0139GL", "CX", "HDRT1139GL"], ["H206D", "TPS 2/ SETOR D/ MEZANINO 1 / RESTRITO", "HDRT0347GL", "CX", "MPHDRT0347GL"], ["H207B", "ESTACIONAMENTO / SETOR B / TPS1", "HDRT0114GL", "CX", "MPHDRT0114GL"], ["H207C", "PUBLICO / MEZANINO 1 / SETOR C / TPS2", "HDRT0340GL", "CX", "MPHDRT0340GL"], ["H207C", "VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1", "HDRT0140GL", "CX", "HDRT1140GL"], ["H207D", "TPS 2/ SETOR D/ MEZANINO 1 / RESTRITO", "HDRT0806GL", "CX", "MPHDRT0806GL"], ["H208B", "ESTACIONAMENTO / SETOR B / TPS1", "HDRT0115GL", "CX", "MPHDRT0115GL"], ["H208C", "PUBLICO / MEZANINO 1 / SETOR C / TPS2", "HDRT0342GL", "CX", "MPHDRT0342GL"], ["H208C", "ESTACIONAMENTO / SETOR C / TPS1", "HDRT0122GL", "CX", "MPHDRT0122GL"], ["H209B", "ESTACIONAMENTO / SETOR B / TPS1", "HDRT0116GL", "CX", "MPHDRT0116GL"], ["H209C", "ESTACIONAMENTO / SETOR C / TPS1", "HDRT0123GL", "CX", "MPHDRT0123GL"], ["H210B", "ESTACIONAMENTO / SETOR B / TPS1", "HDRT0117GL", "CX", "MPHDRT0117GL"], ["H210C", "ESTACIONAMENTO / SETOR C / TPS1", "HDRT0124GL", "CX", "MPHDRT0124GL"], ["H211B", "ESTACIONAMENTO / SETOR B / TPS1", "HDRT0118GL", "CX", "MPHDRT0118GL"], ["H211C", "ESTACIONAMENTO / SETOR C / TPS1", "HDRT0125GL", "CX", "MPHDRT0125GL"], ["H212B", "ESTACIONAMENTO / SETOR B / TPS1", "HDRT0119GL", "CX", "MPHDRT0119GL"], ["H212C", "ESTACIONAMENTO / SETOR C / TPS1", "HDRT0126GL", "CX", "MPHDRT0126GL"], ["H213B", "ESTACIONAMENTO / SETOR B / TPS1", "HDRT0120GL", "CX", "MPHDRT0120GL"], ["H213C", "ESTACIONAMENTO / SETOR C / TPS1", "HDRT0127GL", "CX", "MPHDRT0127GL"], ["H214C", "ESTACIONAMENTO / SETOR C / TPS1", "HDRT0566GL", "CX", "MPHDRT0566GL"], ["H301", "SEGUNDO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA", "HDRT0047GL", "CX", "MPHDRT1047GL"], ["H301A", "TPS2/ SETOR A/ EMBARQUE/ PÚBLICO", "HDRT0362GL", "CX", "MPHDRT0362GL"], ["H301B", "TPS2/ SETOR B/ EMBARQUE/ PÚBLICO", "HDRT0364GL", "CX", "MPHDRT0364GL"], ["H301B", "PÁTIO / DESEMBARQUE / SETOR B / TPS1", "HDRT0174GL", "CX", "MPHDRT0174GL"], ["H301C", "TPS2/ SETOR C/ EMBARQUE/ PÚBLICO/RAMPA DE ACESSO", "HDRT0367GL", "CX", "MPHDRT0367GL"], ["H301C", "PÁTIO / DESEMBARQUE / SETOR C / TPS1", "HDRT0178GL", "CX", "MPHDRT0178GL"], ["H301D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO/RAMPA DE ACESSO", "HDRT0377GL", "CX", "MPHDRT0377GL"], ["H302", "SEGUNDO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA", "HDRT0048GL", "CX", "MPHDRT1048GL"], ["H302A", "TPS2/ SETOR A/ EMBARQUE/ PÚBLICO", "HDRT0363GL", "CX", "MPHDRT0363GL"], ["H302B", "PÁTIO / DESEMBARQUE / SETOR B / TPS1", "HDRT0175GL", "CX", "MPHDRT0175GL"], ["H302C", "TPS2/ SETOR C/ EMBARQUE/ PÚBLICO/RAMPA DE ACESSO", "HDRT0368GL", "CX", "MPHDRT0368GL"], ["H302C", "PÁTIO / DESEMBARQUE / SETOR C / TPS1", "HDRT0179GL", "CX", "MPHDRT0179GL"], ["H302D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO/RAMPA DE ACESSO", "HDRT0378GL", "CX", "MPHDRT0378GL"], ["H303", "SEGUNDO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA", "HDRT0049GL", "CX", "MPHDRT1049GL"], ["H303 A", "TPS2/ SETOR A/ EMBARQUE/ PÚBLICO", "HDRT0575GL", "CX", "MPHDRT0575GL"], ["H303B", "TPS2/ SETOR B/ EMBARQUE/ PÚBLICO", "HDRT0822GL", "CX", "MPHDRT0822GL"], ["H303B", "PÁTIO / DESEMBARQUE / SETOR B / TPS1", "HDRT0176GL", "CX", "MPHDRT0176GL"], ["H303C", "TPS2/ SETOR C/ EMBARQUE/ PÚBLICO", "HDRT0369GL", "CX", "MPHDRT0369GL"], ["H303C", "PÁTIO / DESEMBARQUE / SETOR C / TPS1", "HDRT0180GL", "CX", "MPHDRT0180GL"], ["H303D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO", "HDRT0379GL", "CX", "MPHDRT0379GL"], ["H304", "SEGUNDO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA", "HDRT0050GL", "CX", "MPHDRT1050GL"], ["H304 A", "TPS2/ SETOR A/ EMBARQUE/ PÚBLICO", "HDRT0818GL", "CX", "MPHDRT0818GL"], ["H304B", "TPS2/ SETOR B/ EMBARQUE/ RESTRITO", "HDRT0823GL", "CX", "MPHDRT0823GL"], ["H304B", "PÁTIO / DESEMBARQUE / SETOR B / TPS1", "HDRT0177GL", "CX", "MPHDRT0177GL"], ["H304C", "TPS2/ SETOR C/ EMBARQUE/ PÚBLICO", "HDRT0370GL", "CX", "MPHDRT0370GL"], ["H304C", "PÁTIO / DESEMBARQUE / SETOR C / TPS1", "HDRT0181GL", "CX", "MPHDRT0181GL"], ["H304D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO", "HDRT0380GL", "CX", "MPHDRT0380GL"], ["H305A", "TPS2/ SETOR A/ EMBARQUE/ RESTRITO", "HDRT0819GL", "CX", "MPHDRT0819GL"], ["H305B", "TPS2/ SETOR B/ EMBARQUE/ RESTRITO", "HDRT0824GL", "CX", "MPHDRT0824GL"], ["H305C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0160GL", "CX", "MPHDRT0160GL"], ["H305D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO", "HDRT0381GL", "CX", "MPHDRT0381GL"], ["H306A", "TPS2/ SETOR A/ EMBARQUE/ RESTRITO", "HDRT0820GL", "CX", "MPHDRT0820GL"], ["H306B", "TPS2/ SETOR B/ EMBARQUE/ RESTRITO", "HDRT0825GL", "CX", "MPHDRT0825GL"], ["H306C", "TPS2/ SETOR C/ EMBARQUE/ PÚBLICO", "HDRT0826GL", "CX", "MPHDRT0826GL"], ["H306C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0161GL", "CX", "MPHDRT0161GL"], ["H306D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO", "HDRT0382GL", "CX", "MPHDRT0382GL"], ["H307A", "TPS2/ SETOR A/ EMBARQUE/ RESTRITO", "HDRT0821GL", "CX", "MPHDRT0821GL"], ["H307C", "TPS2/ SETOR C/ EMBARQUE/ PÚBLICO", "HDRT0827GL", "CX", "MPHDRT0827GL"], ["H307C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0162GL", "CX", "MPHDRT0162GL"], ["H307D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO", "HDRT0581GL", "CX", "MPHDRT0581GL"], ["H308C", "TPS2/ SETOR C/ EMBARQUE/ RESTRITO", "HDRT0828GL", "CX", "MPHDRT0828GL"], ["H308C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0163GL", "CX", "MPHDRT0163GL"], ["H308D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO", "HDRT0383GL", "CX", "MPHDRT0383GL"], ["H309C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0164GL", "CX", "MPHDRT0164GL"], ["H309D", "TPS2/ SETOR D/ EMBARQUE/ PÚBLICO", "HDRT0384GL", "CX", "MPHDRT0384GL"], ["H310C", "TPS2/ SETOR C/ EMBARQUE/ RESTRITO", "HDRT0373GL", "CX", "MPHDRT0373GL"], ["H310C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0165GL", "CX", "MPHDRT0165GL"], ["H310D", "TPS 2/ SETOR D/ EMBARQUE / RESTRITO", "HDRT0582GL", "CX", "MPHDRT0582GL"], ["H311C", "TPS2/ SETOR C/ EMBARQUE/ RESTRITO", "HDRT0374GL", "CX", "MPHDRT0374GL"], ["H311C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0166GL", "CX", "MPHDRT0166GL"], ["H311D", "TPS 2/ SETOR D/ EMBARQUE / RESTRITO", "HDRT0385GL", "CX", "MPHDRT0385GL"], ["H312C", "TPS2/ SETOR C/ EMBARQUE/ RESTRITO", "HDRT0375GL", "CX", "MPHDRT0375GL"], ["H312C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0167GL", "CX", "MPHDRT0167GL"], ["H312D", "TPS 2/ SETOR D/ EMBARQUE / RESTRITO", "HDRT0386GL", "CX", "MPHDRT0386GL"], ["H313C", "TPS2/ SETOR C/ EMBARQUE/ RESTRITO", "HDRT0376GL", "CX", "MPHDRT0376GL"], ["H313C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0168GL", "CX", "MPHDRT0168GL"], ["H314C", "TRIAGEM DE BAGAGEM / 1º ANDAR / SETOR C / TPS1", "HDRT0169GL", "CX", "MPHDRT0169GL"], ["H401", "TERCEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA RECEITA FEDERAL", "HDRT0051GL", "CX", "MPHDRT1051GL"], ["H401A", "TPS 2/ SETOR A/JARDINS / JIRAU", "HDRT0855GL", "CX", "MPHDRT0855GL"], ["H401C", "TPS 2 / SETOR C / JARDINS / JIRAU", "HDRT0590GL", "CX", "MPHDRT0590GL"], ["H401C", "RESTRITO / MEZANINO 1 / SETOR C / TPS1", "HDRT0188GL", "CX", "MPHDRT0188GL"], ["H401D", "TPS 2 / SETOR D / JARDINS / JIRAU", "HDRT0389GL", "CX", "MPHDRT0389GL"], ["H402", "TERCEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA RECEITA FEDERAL", "HDRT0052GL", "CX", "MPHDRT1052GL"], ["H402B", "RESTRITO / MEZANINO 1 / SETOR B / TPS1", "HDRT0186GL", "CX", "MPHDRT0186GL"], ["H402C", "TPS 2 / SETOR C / JARDINS / JIRAU", "HDRT0591GL", "CX", "MPHDRT0591GL"], ["H402C", "RESTRITO / MEZANINO 1 / SETOR C / TPS1", "HDRT0189GL", "CX", "MPHDRT0189GL"], ["H402D", "TPS 2 / SETOR D / JARDINS / JIRAU", "HDRT0390GL", "CX", "MPHDRT0390GL"], ["H403", "TERCEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA RECEITA FEDERAL", "HDRT0053GL", "CX", "MPHDRT1053GL"], ["H403B", "RESTRITO / MEZANINO 1 / SETOR B / TPS1", "HDRT0187GL", "CX", "MPHDRT0187GL"], ["H403C", "TPS 2 / SETOR C / JARDINS / JIRAU", "HDRT0592GL", "CX", "MPHDRT0592GL"], ["H403C", "RESTRITO / MEZANINO 1 / SETOR C / TPS1", "HDRT0190GL", "CX", "MPHDRT0190GL"], ["H403D", "TPS 2 / SETOR D / JARDINS / JIRAU", "HDRT0391GL", "CX", "MPHDRT0391GL"], ["H404", "TERCEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA RECEITA FEDERAL", "HDRT0054GL", "CX", "MPHDRT1054GL"], ["H404C", "TPS 2/ SETOR C/JARDINS / JIRAU", "HDRT0856GL", "CX", "MPHDRT0856GL"], ["H405", "TERCEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA RECEITA FEDERAL", "HDRT0055GL", "CX", "MPHDRT1055GL"], ["H406", "TERCEIRO PAVIMENTO / PREDIO ADMINISTRATIVO / TECA RECEITA FEDERAL", "HDRT0576GL", "CX", "MPHDRT1576GL"], ["H501", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0056GL", "CX", "MPHDRT0001GL"], ["H501A", "TPS 2/ SETOR A / PAVIMENTO TECNICO / RESTRITO", "HDRT0780GL", "CX", "MPHDRT0037GL"], ["H501B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0202GL", "CX", "MPHDRT0202GL"], ["H501C", "TPS 2/ SETOR C / PAVIMENTO TECNICO / RESTRITO", "HDRT0392GL", "CX", "MPHDRT0044GL"], ["H501C", "RESTRITO/ EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0213GL", "CX", "MPHDRT0213GL"], ["H501D", "TPS 2/ SETOR D / PAVIMENTO TECNICO / RESTRITO", "HDRT0398GL", "CX", "MPHDRT5222GL"], ["H502", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0057GL", "CX", "MPHDRT0002GL"], ["H502A", "TPS 2/ SETOR A / PAVIMENTO TECNICO / RESTRITO", "HDRT0781GL", "CX", "MPHDRT0038GL"], ["H502B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0203GL", "CX", "MPHDRT0203GL"], ["H502C", "TPS 2/ SETOR C / PAVIMENTO TECNICO / RESTRITO", "HDRT0394GL", "CX", "MPHDRT0045GL"], ["H502C", "RESTRITO/ EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0214GL", "CX", "MPHDRT0214GL"], ["H502D", "TPS 2/ SETOR D / PAVIMENTO TECNICO / RESTRITO", "HDRT0399GL", "CX", "MPHDRT0053GL"], ["H503", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0058GL", "CX", "MPHDRT0003GL"], ["H503A", "TPS 2/ SETOR A / PAVIMENTO TECNICO / RESTRITO", "HDRT0783GL", "CX", "MPHDRT0039GL"], ["H503B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0204GL", "CX", "MPHDRT0204GL"], ["H503C", "TPS 2/ SETOR C / PAVIMENTO TECNICO / RESTRITO", "HDRT0395GL", "CX", "MPHDRT0046GL"], ["H503C", "RESTRITO/ EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0215GL", "CX", "MPHDRT0215GL"], ["H503D", "TPS 2/ SETOR D / PAVIMENTO TECNICO / RESTRITO", "HDRT0400GL", "CX", "MPHDRT0054GL"], ["H504", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0059GL", "CX", "MPHDRT0004GL"], ["H504A", "TPS 2/ SETOR A / PAVIMENTO TECNICO / RESTRITO", "HDRT0782GL", "CX", "MPHDRT0040GL"], ["H504B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0205GL", "CX", "MPHDRT0205GL"], ["H504C", "TPS 2/ SETOR C / PAVIMENTO TECNICO / RESTRITO", "HDRT0396GL", "CX", "MPHDRT0047GL"], ["H504C", "RESTRITO/ EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0216GL", "CX", "MPHDRT0216GL"], ["H504D", "TPS 2/ SETOR D / PAVIMENTO TECNICO / RESTRITO", "HDRT0401GL", "CX", "MPHDRT0055GL"], ["H505", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0060GL", "CX", "MPHDRT0005GL"], ["H505A", "TPS 2/ SETOR A / PAVIMENTO TECNICO / RESTRITO", "HDRT0784GL", "CX", "MPHDRT0041GL"], ["H505B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0206GL", "CX", "MPHDRT0206GL"], ["H505C", "TPS 2/ SETOR C / PAVIMENTO TECNICO / RESTRITO", "HDRT0810GL", "CX", "MPHDRT0048GL"], ["H505C", "RESTRITO/ EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0217GL", "CX", "MPHDRT0217GL"], ["H505D", "TPS 2/ SETOR D / PAVIMENTO TECNICO / RESTRITO", "HDRT0402GL", "CX", "MPHDRT0056GL"], ["H506", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0061GL", "CX", "MPHDRT0006GL"], ["H506A", "TPS 2/ SETOR A / PAVIMENTO TECNICO / RESTRITO", "HDRT0785GL", "CX", "MPHDRT0042GL"], ["H506B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0207GL", "CX", "MPHDRT0207GL"], ["H506C", "TPS 2/ SETOR C / PAVIMENTO TECNICO / RESTRITO", "HDRT0393GL", "CX", "MPHDRT0049GL"], ["H506C", "RESTRITO/ EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0218GL", "CX", "MPHDRT0218GL"], ["H507", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0062GL", "CX", "MPHDRT0007GL"], ["H507A", "TPS 2/ SETOR A / PAVIMENTO TECNICO / RESTRITO", "HDRT0786GL", "CX", "MPHDRT0043GL"], ["H507B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0208GL", "CX", "MPHDRT0208GL"], ["H507C", "TPS 2/ SETOR C / PAVIMENTO TECNICO / RESTRITO", "HDRT0397GL", "CX", "MPHDRT0050GL"], ["H507C", "RESTRITO/ EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0219GL", "CX", "MPHDRT0219GL"], ["H508", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0063GL", "CX", "MPHDRT0008GL"], ["H508B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0209GL", "CX", "MPHDRT0209GL"], ["H508C", "TPS 2/ SETOR C / PAVIMENTO TECNICO / RESTRITO", "HDRT0811GL", "CX", "MPHDRT0051GL"], ["H508C", "RESTRITO/ EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0220GL", "CX", "MPHDRT0220GL"], ["H509", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0064GL", "CX", "MPHDRT0009GL"], ["H509B", "RESTRITO / EMBARQUE / 2º ANDAR/ SETOR B / TPS1", "HDRT0210GL", "CX", "MPHDRT0210GL"], ["H509C", "PUBLICO / EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0221GL", "CX", "MPHDRT0221GL"], ["H510", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0065GL", "CX", "MPHDRT0010G2"], ["H510B", "PUBLICO / EMBARQUE / 2º ANDAR/ SETOR A / TPS1", "HDRT0211GL", "CX", "MPHDRT0211GL"], ["H510C", "PUBLICO / EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0222GL", "CX", "MPHDRT0222GL"], ["H511", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0066GL", "CX", "MPHDRT0011GL"], ["H511B", "PUBLICO / EMBARQUE / 2º ANDAR/ SETOR A / TPS1", "HDRT0212GL", "CX", "MPHDRT0212GL"], ["H511C", "PUBLICO / EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0223GL", "CX", "MPHDRT0223GL"], ["H512", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0067GL", "CX", "MPHDRT0012GL"], ["H512C", "PUBLICO / EMBARQUE / 2º ANDAR/ SETOR C / TPS1", "HDRT0224GL", "CX", "MPHDRT0224GL"], ["H513", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0068GL", "CX", "MPHDRT0013GL"], ["H514", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0069GL", "CX", "MPHDRT0014GL"], ["H515", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0070GL", "CX", "MPHDRT0015GL"], ["H516", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0071GL", "CX", "MPHDRT0016GL"], ["H517", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0072GL", "CX", "MPHDRT0017GL"], ["H518", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0073GL", "CX", "MPHDRT0018GL"], ["H519", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0074GL", "CX", "MPHDRT0019GL"], ["H520", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0075GL", "CX", "MPHDRT0020GL"], ["H521", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0076GL", "CX", "MPHDRT0021GL"], ["H522", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0077GL", "CX", "MPHDRT0022GL"], ["H523", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0078GL", "CX", "MPHDRT2333GL"], ["H524", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0079GL", "CX", "MPHDRT0024GL"], ["H525", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0080GL", "CX", "MPHDRT0025GL"], ["H526", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0081GL", "CX", "MPHDRT0026GL"], ["H527", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0082GL", "CX", "MPHDRT0027GL"], ["H528", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0083GL", "CX", "MPHDRT0028GL"], ["H529", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0084GL", "CX", "MPHDRT0029GL"], ["H530", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0085GL", "CX", "MPHDRT0030GL"], ["H531", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0086GL", "CX", "MPHDRT0031GL"], ["H532", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0087GL", "CX", "MPHDRT0032GL"], ["H533", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0088GL", "CX", "MPHDRT0033GL"], ["H534", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0089GL", "CX", "MPHDRT0034GL"], ["H535", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0090GL", "CX", "MPHDRT0035GL"], ["H536", "ARMAZEM DE IMPORTAÇÃO / TECA", "HDRT0586GL", "CX", "MPHDRT0036GL"], ["H601B", "PÚBLICO / MEZANINO 1 / SETOR B / TPS1", "HDRT0229GL", "CX", "MPHDRT0229GL"], ["H601C", "PÚBLICO / MEZANINO 1 / SETOR C / TPS1", "HDRT0232GL", "CX", "MPHDRT0232GL"], ["H602B", "PÚBLICO / MEZANINO 1 / SETOR B / TPS1", "HDRT0230GL", "CX", "MPHDRT0230GL"], ["H602C", "PÚBLICO / MEZANINO 1 / SETOR C / TPS1", "HDRT0233GL", "CX", "MPHDRT0233GL"], ["H603B", "RESTRITO / MEZANINO 2 / SETOR B / TPS1", "HDRT0231GL", "CX", "MPHDRT0231GL"], ["H603C", "RESTRITO / MEZANINO 2 / SETOR C / TPS1", "HDRT0234GL", "CX", "MPHDRT0234GL"], ["H701B", "RESTRITO / 3º ANDAR / SETOR B / TPS1", "HDRT0243GL", "CX", "MPHDRT0243GL"], ["H701C", "RESTRITO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0249GL", "CX", "MPHDRT0249GL"], ["H702B", "RESTRITO / 3º ANDAR / SETOR B / TPS1", "HDRT0244GL", "CX", "MPHDRT0244GL"], ["H702C", "RESTRITO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0250GL", "CX", "MPHDRT0250GL"], ["H703C", "RESTRITO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0251GL", "CX", "MPHDRT0251GL"], ["H704B", "RESTRITO / 3º ANDAR / SETOR B / TPS1", "HDRT0245GL", "CX", "MPHDRT0245GL"], ["H704C", "RESTRITO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0252GL", "CX", "MPHDRT0252GL"], ["H705B", "RESTRITO / 3º ANDAR / SETOR B / TPS1", "HDRT0246GL", "CX", "MPHDRT0246GL"], ["H705C", "RESTRITO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0253GL", "CX", "MPHDRT0253GL"], ["H706B", "PÚBLICO / COMERCIAL / 3º ANDAR/ SETOR B / TPS1", "HDRT0247GL", "CX", "MPHDRT0247GL"], ["H706C", "RESTRITO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0254GL", "CX", "MPHDRT0254GL"], ["H707B", "PÚBLICO / COMERCIAL / 3º ANDAR/ SETOR B / TPS1", "HDRT0248GL", "CX", "MPHDRT0248GL"], ["H707C", "PÚBLICO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0255GL", "CX", "MPHDRT0255GL"], ["H708C", "PÚBLICO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0256GL", "CX", "MPHDRT0256GL"], ["H709C", "PÚBLICO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0257GL", "CX", "MPHDRT0257GL"], ["H710C", "RESTRITO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0258GL", "CX", "MPHDRT0258GL"], ["H711C", "PÚBLICO/ COMERCIAL / 3º ANDAR / SETOR C / TPS1", "HDRT0259GL", "CX", "MPHDRT0259GL"], ["H712C", "COR / COMERCIAL / SETOR C / TPS1", "HDRT0809GL", "CX", "MPHDRT0809GL"], ["H714C", "COR / COMERCIAL / SETOR C / TPS1", "HDRT0859GL", "CX", "MPHDRT0859GL"], ["H801B", "RESTRITO / COBERTURA / SETOR B / TPS1", "HDRT0261GL", "CX", "MPHDRT0261GL"], ["H801C", "RESTRITO / COBERTURA / SETOR C / TPS1", "HDRT0262GL", "CX", "MPHDRT0262GL"], ["HD 0005A", "HIDRANTE 005A - VIA DE SERVIÇO - TP2 - SETOR A", "HDRT0892GL", "CX", "HDRT0892GL"], ["HD 000A", "HIDRANTE DE RECALQUE 000A - DESEMBARQUE - PÚBLICO - TP2 - SETOR A", "HDRT0893GL", "CX", "HDRT0893GL"], ["HD 000A", "HIDRANTE DE RECALQUE 000A - VIA DE SERVIÇO - TP2 - SETOR A", "HDRT0891GL", "CX", "HDRT0891GL"], ["HD 000D", "HIDRANTE DE RECALQUE 000D - DESEMBARQUE PÚBLICO - TP2 - SETOR D", "HDRT0903GL", "CX", "HDRT0903GL"], ["HD 101-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0654GL", "CX", "MPHDRT0092GL"], ["HD 101-B", "PIER SUL / TÉRREO / SETOR B", "HDRT0669GL", "CX", "MPHDRT0106GL"], ["HD 101-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0676GL", "CX", "MPHDRT0676GL"], ["HD 102-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0655GL", "CX", "MPHDRT0093GL"], ["HD 102-B", "PIER SUL / TÉRREO / SETOR B", "HDRT0670GL", "CX", "MPHDRT0107GL"], ["HD 102-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0677GL", "CX", "MPHDRT0677GL"], ["HD 103-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0656GL", "CX", "MPHDRT0094GL"], ["HD 103-B", "PIER SUL / TÉRREO / SETOR B", "HDRT0671GL", "CX", "MPHDRT0108GL"], ["HD 103-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0678GL", "CX", "MPHDRT0678GL"], ["HD 104-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0657GL", "CX", "MPHDRT0095GL"], ["HD 104-B", "PIER SUL / TÉRREO / SETOR B", "HDRT0672GL", "CX", "MPHDRT0109GL"], ["HD 104-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0679GL", "CX", "MPHDRT0679GL"], ["HD 105-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0658GL", "CX", "MPHDRT0096GL"], ["HD 105-B", "PIER SUL / TÉRREO / SETOR B", "HDRT0673GL", "CX", "MPHDRT0110GL"], ["HD 105-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0680GL", "CX", "MPHDRT0680GL"], ["HD 106-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0659GL", "CX", "MPHDRT0097GL"], ["HD 106-B", "PIER SUL / TÉRREO / SETOR B", "HDRT0674GL", "CX", "MPHDRT0111GL"], ["HD 106-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0681GL", "CX", "MPHDRT0681GL"], ["HD 107-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0660GL", "CX", "MPHDRT0098GL"], ["HD 107-B", "PIER SUL / TÉRREO / SETOR B", "HDRT0675GL", "CX", "MPHDRT0112GL"], ["HD 107-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0682GL", "CX", "MPHDRT0682GL"], ["HD 108-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0661GL", "CX", "MPHDRT0099GL"], ["HD 108-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0683GL", "CX", "MPHDRT0683GL"], ["HD 108B", "HIDRANTE 108B - DESEMBARQUE - RESTRITO - TP2 - SETOR B", "HDRT0896GL", "CX", "HDRT0896GL"], ["HD 109-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0662GL", "CX", "MPHDRT0100GL"], ["HD 109-C", "PIER SUL / TÉRREO / SETOR C", "HDRT0760GL", "CX", "MPHDRT0760GL"], ["HD 110-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0663GL", "CX", "MPHDRT0101GL"], ["HD 110B", "HIDRANTE 110B - DESEMBARQUE - PÚBLICO - TP2 - SETOR B", "HDRT0897GL", "CX", "HDRT0897GL"], ["HD 111-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0664GL", "CX", "MPHDRT0102GL"], ["HD 112-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0665GL", "CX", "MPHDRT0103GL"], ["HD 112B", "HIDRANTE 112B - DESEMBARQUE - PÚBLICO - TP2 - SETOR B", "HDRT0898GL", "CX", "HDRT0898GL"], ["HD 113-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0666GL", "CX", "MPHDRT0104GL"], ["HD 114-A", "PIER SUL / TÉRREO / SETOR A", "HDRT0667GL", "CX", "MPHDRT0105GL"], ["HD 114A", "HIDRANTE 114A - TRIAGEM DE BAGAGEM - RESTRITO - TP2 - SETOR A", "HDRT0894GL", "CX", "HDRT0894GL"], ["HD 115B", "HIDRANTE 115B - DESEMBARQUE - PÚBLICO - TP2 - SETOR B", "HDRT0899GL", "CX", "HDRT0899GL"], ["HD 117D", "HIDRANTE 117D - DESEMBARQUE - PÚBLICO - TP2 - SETOR D", "HDRT0901GL", "CX", "HDRT0901GL"], ["HD 118C", "HIDRANTE 118C - DESEMBARQUE - RESTRITO - TP2 - SETOR C", "HDRT0900GL", "CX", "HDRT0900GL"], ["HD 119D", "HIDRANTE 119D - TRIAGEM DE BAGAGEM - RESTRITO - TP2 - SETOR D", "HDRT0902GL", "CX", "HDRT0902GL"], ["HD 121A", "HIDRANTE 121A - DESEMBARQUE - PÚBLICO - TP2 - SETOR A", "HDRT0895GL", "CX", "HDRT0895GL"], ["HD 201-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0684GL", "CX", "MPHDRT0057GL"], ["HD 201-B", "PIER SUL / DESEMBARQUE / SETOR B", "HDRT0696GL", "CX", "MPHDRT0070GL"], ["HD 201-C", "PIER SUL / DESEMBARQUE / SETOR C / CONECTOR", "HDRT0703GL", "CX", "MPHDRT0088GL"], ["HD 202-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0685GL", "CX", "MPHDRT0058GL"], ["HD 202-B", "PIER SUL / DESEMBARQUE / SETOR B", "HDRT0697GL", "CX", "MPHDRT0071GL"], ["HD 202-C", "PIER SUL / DESEMBARQUE / SETOR C / CONECTOR", "HDRT0704GL", "CX", "MPHDRT0089GL"], ["HD 203-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0686GL", "CX", "MPHDRT0059GL"], ["HD 203-B", "PIER SUL / DESEMBARQUE / SETOR B", "HDRT0698GL", "CX", "MPHDRT0072GL"], ["HD 203-C", "PIER SUL / DESEMBARQUE / SETOR C / CONECTOR", "HDRT0705GL", "CX", "MPHDRT0090GL"], ["HD 204-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0687GL", "CX", "MPHDRT0060GL"], ["HD 204-B", "PIER SUL / DESEMBARQUE / SETOR B", "HDRT0699GL", "CX", "MPHDRT0073GL"], ["HD 204-C", "PIER SUL / DESEMBARQUE / SETOR C / CONECTOR", "HDRT0706GL", "CX", "MPHDRT0091GL"], ["HD 205-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0688GL", "CX", "MPHDRT0061GL"], ["HD 205-B", "PIER SUL / DESEMBARQUE / SETOR B", "HDRT0700GL", "CX", "MPHDRT0074GL"], ["HD 205-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0707GL", "CX", "MPHDRT0078GL"], ["HD 206-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0689GL", "CX", "MPHDRT0062GL"], ["HD 206-B", "PIER SUL / DESEMBARQUE / SETOR B", "HDRT0701GL", "CX", "MPHDRT0075GL"], ["HD 206-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0708GL", "CX", "MPHDRT0079GL"], ["HD 207-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0690GL", "CX", "MPHDRT0063GL"], ["HD 207-B", "PIER SUL / DESEMBARQUE / SETOR B", "HDRT0702GL", "CX", "MPHDRT0076GL"], ["HD 207-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0709GL", "CX", "MPHDRT0080GL"], ["HD 207B", "HIDRANTE 207B - MEZANINO - POLÍCIA FEDERAL - TP2 - SETOR B", "HDRT0911GL", "CX", "HDRT0911GL"], ["HD 208-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0691GL", "CX", "MPHDRT0064GL"], ["HD 208-B", "PIER SUL / DESEMBARQUE / SETOR B", "HDRT0759GL", "CX", "MPHDRT0077GL"], ["HD 208-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0710GL", "CX", "MPHDRT0081GL"], ["HD 208D", "HIDRANTE 208D - MEZANINO - RESTRITO - TP2 - SETOR D", "HDRT0921GL", "CX", "HDRT0921GL"], ["HD 209-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0692GL", "CX", "MPHDRT0065GL"], ["HD 209-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0711GL", "CX", "MPHDRT0082GL"], ["HD 209A", "HIDRANTE - 209A - MEZANINO - SEBAG - TP2 - SETOR A", "HDRT0904GL", "CX", "HDRT0904GL"], ["HD 209B", "HIDRANTE 209 B - MEZANINO - RESTRITO - TP2 - SETOR B", "HDRT0912GL", "CX", "HDRT0912GL"], ["HD 210-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0693GL", "CX", "MPHDRT0066GL"], ["HD 210-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0712GL", "CX", "MPHDRT0083GL"], ["HD 210A", "HIDRANTE 210A - MEZANINO - RESTRITO - TP2 - SETOR A", "HDRT0905GL", "CX", "HDRT0905GL"], ["HD 210B", "HIDRANTE 210 B - MEZANINO - RESTRITO - TP2 - SETOR B", "HDRT0913GL", "CX", "HDRT0913GL"], ["HD 210D", "HIDRANTE 210D - MEZANINO - PÚBLICO - TP2 - SETOR D", "HDRT0922GL", "CX", "HDRT0922GL"], ["HD 211-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0694GL", "CX", "MPHDRT0067GL"], ["HD 211-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0713GL", "CX", "MPHDRT0084GL"], ["HD 211A", "HIDRANTE 211A - MEZANINO - RESTRITO - TP2 - SETOR A", "HDRT0906GL", "CX", "HDRT0906GL"], ["HD 211C", "HIDRANTE 211C - MEZANINO - RESTRITO - TP2 - SETOR C", "HDRT0917GL", "CX", "HDRT0917GL"], ["HD 211D", "HIDRANTE 211D - MEZANINO - RESTRITO - TP2 - SETOR D", "HDRT0923GL", "CX", "HDRT0923GL"], ["HD 212-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0695GL", "CX", "MPHDRT0068GL"], ["HD 212-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0714GL", "CX", "MPHDRT0085GL"], ["HD 212A", "HIDRANTE 212A - MEZANINO - RESTRITO - TP2 - SETOR A", "HDRT0907GL", "CX", "HDRT0907GL"], ["HD 212B", "HIDRANTE 212B - MEZANINO - PÚBLICO - TP2 - SETOR B", "HDRT0914GL", "CX", "HDRT0914GL"], ["HD 213-A", "PIER SUL / DESEMBARQUE / SETOR A", "HDRT0758GL", "CX", "MPHDRT0069GL"], ["HD 213-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0715GL", "CX", "MPHDRT0086GL"], ["HD 213A", "HIDRANTE 213A - MEZANINO - SEBAG - TP2 - SETOR A", "HDRT0908GL", "CX", "HDRT0908GL"], ["HD 213B", "HIDRANTE 213B - MEZANINO - RESTRITO - TP2 - SETOR B", "HDRT0915GL", "CX", "HDRT0915GL"], ["HD 213C", "HIDRANTE 213C - MEZANINO - RESTRITO - TP2 - SETOR C", "HDRT0918GL", "CX", "HDRT0918GL"], ["HD 214-C", "PIER SUL / DESEMBARQUE / SETOR C", "HDRT0716GL", "CX", "MPHDRT0087GL"], ["HD 214A", "HIDRANTE 214A - MEZANINO - RESTRITO - TP2 - SETOR A", "HDRT0909GL", "CX", "HDRT0909GL"], ["HD 214B", "HIDRANTE 214B - MEZANINO - RESTRITO - TP2 - SETOR B", "HDRT0916GL", "CX", "HDRT0916GL"], ["HD 214C", "HIDRANTE 214C - MEZANINO - RESTRITO - TP2 - SETOR C", "HDRT0919GL", "CX", "HDRT0919GL"], ["HD 214D", "HIDRANTE 214D - MEZANINO - RESTRITO - TP2 - SETOR D", "HDRT0924GL", "CX", "HDRT0924GL"], ["HD 215C", "HIDRANTE 215C - MEZANINO - POLÍCIA FEDERAL - TP2 - SETOR C", "HDRT0920GL", "CX", "HDRT0920GL"], ["HD 216A", "HIDRANTE 216A - MEZANINO - SEBAG - TP2 - SETOR A", "HDRT0910GL", "CX", "HDRT0910GL"], ["HD 301-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0718GL", "CX", "MPHDRT0718GL"], ["HD 301-B", "PIER SUL / EMBARQUE / SETOR B", "HDRT0733GL", "CX", "MPHDRT0733GL"], ["HD 301-C", "PIER SUL / EMBARQUE / SETOR C / CONECTOR", "HDRT0739GL", "CX", "MPHDRT0739GL"], ["HD 302-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0719GL", "CX", "MPHDRT0719GL"], ["HD 302-B", "PIER SUL / EMBARQUE / SETOR B", "HDRT0734GL", "CX", "MPHDRT0734GL"], ["HD 302-C", "PIER SUL / EMBARQUE / SETOR C / CONECTOR", "HDRT0740GL", "CX", "MPHDRT0740GL"], ["HD 303-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0720GL", "CX", "MPHDRT0720GL"], ["HD 303-B", "PIER SUL / EMBARQUE / SETOR B", "HDRT0735GL", "CX", "MPHDRT0735GL"], ["HD 303-C", "PIER SUL / EMBARQUE / SETOR C / CONECTOR", "HDRT0741GL", "CX", "MPHDRT0741GL"], ["HD 304-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0721GL", "CX", "MPHDRT0721GL"], ["HD 304-B", "PIER SUL / EMBARQUE / SETOR B", "HDRT0736GL", "CX", "MPHDRT0736GL"], ["HD 304-C", "PIER SUL / EMBARQUE / SETOR C / CONECTOR", "HDRT0742GL", "CX", "MPHDRT0742GL"], ["HD 305-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0722GL", "CX", "MPHDRT0722GL"], ["HD 305-B", "PIER SUL / EMBARQUE / SETOR B", "HDRT0737GL", "CX", "MPHDRT0737GL"], ["HD 305-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0743GL", "CX", "MPHDRT0743GL"], ["HD 306-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0723GL", "CX", "MPHDRT0723GL"], ["HD 306-B", "PIER SUL / EMBARQUE / SETOR B", "HDRT0738GL", "CX", "MPHDRT0738GL"], ["HD 306-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0744GL", "CX", "MPHDRT0744GL"], ["HD 307-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0724GL", "CX", "MPHDRT0724GL"], ["HD 307-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0745GL", "CX", "MPHDRT0745GL"], ["HD 308-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0725GL", "CX", "MPHDRT0725GL"], ["HD 308-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0746GL", "CX", "MPHDRT0746GL"], ["HD 308A", "HIDRANTE 308A - EMBARQUE - PÚBLICO - TP2 - SETOR A", "HDRT0925GL", "CX", "HDRT0925GL"], ["HD 309-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0726GL", "CX", "MPHDRT0726GL"], ["HD 309-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0747GL", "CX", "MPHDRT0747GL"], ["HD 309B", "HIDRANTE 309B - EMBARQUE - PÚBLICO - TP2 - SETOR B", "HDRT0927GL", "CX", "HDRT0927GL"], ["HD 310-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0727GL", "CX", "MPHDRT0727GL"], ["HD 310-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0748GL", "CX", "MPHDRT0748GL"], ["HD 311-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0728GL", "CX", "MPHDRT0728GL"], ["HD 311-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0749GL", "CX", "MPHDRT0749GL"], ["HD 312-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0729GL", "CX", "MPHDRT0729GL"], ["HD 312-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0750GL", "CX", "MPHDRT0750GL"], ["HD 312A", "HIDRANTE 312A - EMBARQUE - PÚBLICO - TP2 - SETOR A", "HDRT0926GL", "CX", "HDRT0926GL"], ["HD 313-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0730GL", "CX", "MPHDRT0730GL"], ["HD 313-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0751GL", "CX", "MPHDRT0751GL"], ["HD 314-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0731GL", "CX", "MPHDRT0731GL"], ["HD 314-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0752GL", "CX", "MPHDRT0752GL"], ["HD 315-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0732GL", "CX", "MPHDRT0732GL"], ["HD 315-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0753GL", "CX", "MPHDRT0753GL"], ["HD 316-A", "PIER SUL / EMBARQUE / SETOR A", "HDRT0757GL", "CX", "MPHDRT0757GL"], ["HD 316-C", "PIER SUL / EMBARQUE / SETOR C", "HDRT0754GL", "CX", "MPHDRT0754GL"], ["HD 317-C", "PIER SUL / EMBARQUE / SETOR C / CONECTOR", "HDRT0755GL", "CX", "MPHDRT0755GL"], ["HD 318-C", "PIER SUL / EMBARQUE / SETOR C / CONECTOR", "HDRT0756GL", "CX", "MPHDRT0756GL"], ["HD 401-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0761GL", "CX", "MPHDRT0761GL"], ["HD 402-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0762GL", "CX", "MPHDRT0762GL"], ["HD 402B", "HIDRANTE 402B - JIRAU - POLÍCIA FEDERAL - TP2 - SETOR B", "HDRT0928GL", "CX", "HDRT0928GL"], ["HD 403-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0763GL", "CX", "MPHDRT0763GL"], ["HD 404-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0764GL", "CX", "MPHDRT0764GL"], ["HD 404B", "HIDRANTE 404B - JIRAU - POLÍCIA FEDERAL - TP2 - SETOR B", "HDRT0929GL", "CX", "HDRT0929GL"], ["HD 405-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0765GL", "CX", "MPHDRT0765GL"], ["HD 405D", "HIDRANTE 405D - JIRAU - PÚBLICO - TP2 - SETOR D", "HDRT0930GL", "CX", "HDRT0930GL"], ["HD 406-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0766GL", "CX", "MPHDRT0766GL"], ["HD 407-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0767GL", "CX", "MPHDRT0767GL"], ["HD 408-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0768GL", "CX", "MPHDRT0768GL"], ["HD 409-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0769GL", "CX", "MPHDRT0769GL"], ["HD 410-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0770GL", "CX", "MPHDRT0770GL"], ["HD 411-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0771GL", "CX", "MPHDRT0771GL"], ["HD 412-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0772GL", "CX", "MPHDRT0772GL"], ["HD 413-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0773GL", "CX", "MPHDRT0773GL"], ["HD 414-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0774GL", "CX", "MPHDRT0774GL"], ["HD 415-C", "PIER SUL / JIRAU / CONECTOR", "HDRT0775GL", "CX", "MPHDRT0775GL"], ["HD 501B", "HIDRANTE 501B - PAV. TÉCNICO - CONTROLADA - TP2 - SETOR B", "HDRT0931GL", "CX", "HDRT0931GL"], ["HD 502B", "HIDRANTE 502B - PAV. TÉCNICO - CONTROLADA - TP2 - SETOR B", "HDRT0932GL", "CX", "HDRT0932GL"], ["HD 601B", "HIDRANTE 601B - COBERTURA - CONTROLADA - TP2 - SETOR D", "HDRT0935GL", "CX", "HDRT0935GL"], ["HD 601C", "HIDRANTE 601C - COBERTURA - CONTROLADA - TP2 - SETOR C", "HDRT0937GL", "CX", "HDRT0937GL"], ["HD 601D", "HIDRANTE 601D - COBERTURA - CONTROLADA - TP2 - SETOR D", "HDRT0939GL", "CX", "HDRT0939GL"], ["HD 602A", "HIDRANTE 602A - COBERTURA - CONTROLADA - TP2 - SETOR A", "HDRT0933GL", "CX", "HDRT0933GL"], ["HD 602B", "HIDRANTE 602B - COBERTURA - CONTROLADA - TP2 - SETOR D", "HDRT0936GL", "CX", "HDRT0936GL"], ["HD 602C", "HIDRANTE 602C - COBERTURA - CONTROLADA - TP2 - SETOR C", "HDRT0938GL", "CX", "HDRT0938GL"], ["HD 602D", "HIDRANTE 602D - COBERTURA - CONTROLADA - TP2 - SETOR D", "HDRT0940GL", "CX", "HDRT0940GL"], ["HEI01", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0488GL", "CSA", "MPHDRT0488GL"], ["HEI02", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0489GL", "CSA", "MPHDRT0489GL"], ["HEI03", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0490GL", "CSA", "MPHDRT0490GL"], ["HEI04", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0491GL", "CSA", "MPHDRT0491GL"], ["HEI05", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0492GL", "CSA", "MPHDRT0492GL"], ["HEI06", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0493GL", "CSA", "MPHDRT0493GL"], ["HEI07", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0494GL", "CSA", "MPHDRT0494GL"], ["HEI08", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0495GL", "CSA", "MPHDRT0495GL"], ["HEI09", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0496GL", "CSA", "MPHDRT0496GL"], ["HEI10", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0497GL", "CSA", "MPHDRT0497GL"], ["HEI11", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0498GL", "CSA", "MPHDRT0498GL"], ["HEI12", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0499GL", "CSA", "MPHDRT0499GL"], ["HEI13", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0500GL", "CSA", "MPHDRT0500GL"], ["HEI14", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0501GL", "CSA", "MPHDRT0501GL"], ["HEI15", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0502GL", "CSA", "MPHDRT0502GL"], ["HEI16", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0503GL", "CSA", "MPHDRT0503GL"], ["HEI17", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0504GL", "CSA", "MPHDRT0504GL"], ["HEI18", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0505GL", "CSA", "MPHDRT0505GL"], ["HEI19", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0506GL", "CSA", "MPHDRT0506GL"], ["HEI20", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0507GL", "CSA", "MPHDRT0507GL"], ["HEI21", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0508GL", "CSA", "MPHDRT0508GL"], ["HEI22", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0509GL", "CSA", "MPHDRT0509GL"], ["HEI23", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0510GL", "CSA", "MPHDRT0510GL"], ["HEI24", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0511GL", "CSA", "MPHDRT0511GL"], ["HEI25", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0512GL", "CSA", "MPHDRT0512GL"], ["HEI26", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0513GL", "CSA", "MPHDRT0513GL"], ["HEI27", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0514GL", "CSA", "MPHDRT0514GL"], ["HEI28", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0515GL", "CSA", "MPHDRT0515GL"], ["HEI29", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0516GL", "CSA", "MPHDRT0516GL"], ["HEI30", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0517GL", "CSA", "MPHDRT0517GL"], ["HEI31", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0518GL", "CSA", "MPHDRT0518GL"], ["HEI32", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0519GL", "CSA", "MPHDRT0519GL"], ["HEI33", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0520GL", "CSA", "MPHDRT0520GL"], ["HEI34", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0521GL", "CSA", "MPHDRT0521GL"], ["HEI35", "RUAS / AREAS EXTERNAS / AREA DE APOIO", "HDRT0522GL", "CSA", "MPHDRT0522GL"], ["HEI36", "AREAS EXTERNAS / EIXO VIÁRIO", "HDRT0812GL", "CU", "MPHDRT0812GL"], ["HEI37", "AREAS EXTERNAS / EIXO VIÁRIO", "HDRT0813GL", "CU", "MPHDRT0813GL"], ["HEI38", "AREAS EXTERNAS / EIXO VIÁRIO", "HDRT0814GL", "CU", "MPHDRT0814GL"], ["HEI39", "AREAS EXTERNAS / EIXO VIÁRIO", "HDRT0815GL", "CU", "MPHDRT0815GL"], ["HEI40", "AREAS EXTERNAS / EIXO VIÁRIO", "HDRT0816GL", "CU", "MPHDRT0816GL"], ["HEI41", "AREAS EXTERNAS / EIXO VIÁRIO", "HDRT0817GL", "CU", "MPHDRT0817GL"], ["HPP01", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0551GL", "PCA", "MPHDRT0551GL"], ["HPP02", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0552GL", "PCA", "MPHDRT0552GL"], ["HPP03", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0554GL", "PCA", "MPHDRT0554GL"], ["HPP04", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0557GL", "PCA", "MPHDRT0557GL"], ["HPP05", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0558GL", "PCA", "MPHDRT0558GL"], ["HPP06", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0559GL", "PCA", "MPHDRT0559GL"], ["HPP07", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0560GL", "PCA", "MPHDRT0560GL"], ["HPP08", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0561GL", "PCA", "MPHDRT0561GL"], ["HPP09", "PASSARELA /PÁTIO / DESEMBARQUE / TPS1", "HDRT0562GL", "PCA", "MPHDRT0562GL"], ["HPR01", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0525GL", "CCA", "MPHDRT0525GL"], ["HPR02", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0526GL", "CCA", "MPHDRT0526GL"], ["HPR03", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0527GL", "CCA", "MPHDRT0527GL"], ["HPR04", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0528GL", "CCA", "MPHDRT0528GL"], ["HPR05", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0529GL", "CCA", "MPHDRT0529GL"], ["HPR06", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0530GL", "CCA", "MPHDRT0530GL"], ["HPR07", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0531GL", "CCA", "MPHDRT0531GL"], ["HPR08", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0532GL", "CCA", "MPHDRT0532GL"], ["HPR09", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0533GL", "CCA", "MPHDRT0533GL"], ["HPR10", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0534GL", "CCA", "MPHDRT0534GL"], ["HPR11", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0535GL", "CCA", "MPHDRT0535GL"], ["HPR12", "ÁREA REMOTA /PÁTIO / TPS1", "HDRT0536GL", "CCA", "MPHDRT0536GL"], ["HPR13", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0537GL", "CCA", "MPHDRT0537GL"], ["HPR14", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0538GL", "CCA", "MPHDRT0538GL"], ["HPR15", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0539GL", "CCA", "MPHDRT0539GL"], ["HPR16", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0540GL", "CCA", "MPHDRT0540GL"], ["HPR17", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0541GL", "CCA", "MPHDRT0541GL"], ["HPR18", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0542GL", "CCA", "MPHDRT0542GL"], ["HPR19", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0543GL", "CCA", "MPHDRT0543GL"], ["HPR20", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0544GL", "CCA", "MPHDRT0544GL"], ["HPR21", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0545GL", "CCA", "MPHDRT0545GL"], ["HPR22", "ÁREA REMOTA /PÁTIO / TPS2", "HDRT0546GL", "CCA", "MPHDRT0546GL"], ["U201", "VIA DE SERVIÇO / UAC", "HDRT0405GL", "CX", "MPHDRT0405GL"], ["U202", "VIA DE SERVIÇO / UAC", "HDRT0406GL", "CX", "MPHDRT0406GL"], ["U203", "VIA DE SERVIÇO / UAC", "HDRT0407GL", "CX", "MPHDRT0407GL"], ["U204", "VIA DE SERVIÇO / UAC", "HDRT0408GL", "CX", "MPHDRT0408GL"], ["U205", "VIA DE SERVIÇO / UAC", "HDRT0409GL", "CX", "MPHDRT0409GL"], ["U206", "VIA DE SERVIÇO / UAC", "HDRT0410GL", "CX", "MPHDRT0410GL"], ["U207", "VIA DE SERVIÇO / UAC", "HDRT0411GL", "CX", "MPHDRT0411GL"], ["U208", "VIA DE SERVIÇO / UAC", "HDRT0412GL", "CX", "MPHDRT0412GL"], ["U209", "VIA DE SERVIÇO / UAC", "HDRT0413GL", "CX", "MPHDRT0413GL"], ["U301", "PRIMEIRO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0414GL", "CX", "MPHDRT0414GL"], ["U302", "PRIMEIRO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0415GL", "CX", "MPHDRT0415GL"], ["U303", "PRIMEIRO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0416GL", "CX", "MPHDRT0416GL"], ["U304", "PRIMEIRO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0417GL", "CX", "MPHDRT0417GL"], ["U305", "PRIMEIRO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0418GL", "CX", "MPHDRT0418GL"], ["U306", "PRIMEIRO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0419GL", "CX", "MPHDRT0419GL"], ["U307", "PREDIO ANEXO / UAC", "HDRT0776GL", "CX", "MPHDRT0776GL"], ["U308", "PREDIO ANEXO / UAC", "HDRT0777GL", "CX", "MPHDRT0777GL"], ["U309", "PREDIO ANEXO / UAC", "HDRT0778GL", "CX", "MPHDRT0778GL"], ["U310", "PREDIO ANEXO / UAC", "HDRT0779GL", "CX", "MPHDRT0779GL"], ["U401", "SEGUNDO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0420GL", "CX", "MPHDRT0420GL"], ["U402", "SEGUNDO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0421GL", "CX", "MPHDRT0421GL"], ["U403", "SEGUNDO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0422GL", "CX", "MPHDRT0422GL"], ["U404", "SEGUNDO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0423GL", "CX", "MPHDRT0423GL"], ["U405", "SEGUNDO ANDAR / PREDIO PRINCIPAL / UAC", "HDRT0424GL", "CX", "MPHDRT0424GL"], ["U901", "COBERTURA / PREDIO PRINCIPAL / UAC", "HDRT0568GL", "CX", "MPHDRT0568GL"], ["U902", "COBERTURA / PREDIO PRINCIPAL / UAC", "HDRT0569GL", "CX", "MPHDRT0569GL"], ["U903", "COBERTURA / PREDIO PRINCIPAL / UAC", "HDRT0570GL", "CX", "MPHDRT0570GL"], ["U904", "COBERTURA / PREDIO PRINCIPAL / UAC", "HDRT0571GL", "CX", "MPHDRT0571GL"]];
+const TIPOS = [["CX","Caixa de hidrante"],["CCA","Coluna c/ abrigo"],["CSA","Coluna s/ abrigo"],["PCA","Piso c/ abrigo"],["CU","Coluna urbano"]];
+const TIPO_NOME = Object.fromEntries(TIPOS);
+const ACC = [["02","Chave Storz"],["03",'Esguicho 2.1/2"'],["04",'Esguicho 1.1/2"'],["05",'Adaptador 2.1/2"'],["06",'Adaptador 1.1/2"'],["07",'Tampão cego 2.1/2"'],["08",'Tampão cego 1.1/2"']];
+const CNC = { "09":["Porta e dobradiças da caixa",""], "10":["Mangotinho","conexão, esguicho, vedação · válvula fechada"],
+  "11":["Volante da válvula",""], "12":["Vazamentos e conexões",""], "13":["Manifold conectado e pressão medida",""],
+  "14":["Limpeza geral da caixa e componentes",""], "15":["Arrumação das mangueiras e componentes",""], "16":["Lubrificação das dobradiças da porta",""], "17":["Novo lacre instalado",""] };
+const FOTOS = ["HD antes de iniciar","HD porta aberta","Equipe limpando","HD limpo, porta aberta","HD limpo e lacrado"];
+// Mão de obra de incêndio – arquivo "06.Mão de Obra/Incêndio.xlsx" (cadastro do Maximo)
+let MAO_OBRA = [{"cod": "4943", "nome": "ALLONDA PREVENTIVA SCI", "cat": "TÉCNICO"}, {"cod": "2478", "nome": "CARLOS ALBERTO RAIMUNDO DE MENEZES", "cat": "BOMBEIRO HIDRÁULICO"}];
+const BIT = [["b25",'2.1/2"'],["b15",'1.1/2"']];
+const $ = s => document.querySelector(s);
+const el = (t, a={}, ...k) => { const e=document.createElement(t); for (const [x,v] of Object.entries(a)) { if (x==="class") e.className=v; else if (x==="text") e.textContent=v; else if (x.startsWith("on")) e.addEventListener(x.slice(2),v); else e.setAttribute(x,v); } for (const c of k) if (c!=null) e.append(c); return e; };
+const today = () => { const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const fmtD = s => s ? s.split("-").reverse().join("/") : "";
+const fmtM = s => s ? s.split("-").reverse().join("/") : "";
+const nowMonth = () => today().slice(0,7);
+
+/* ---------- state ---------- */
+const blank = () => ({ ativo:"", tag:"", local:"", tipo:"", os:"", data:today(), lacreAntigo:"", lacreNovo:"", pressao:"", obs:"", resp:"", hIni:"", hFim:"",
+  it:{}, mang:{b25:{n:0,l:[]}, b15:{n:0,l:[]}} });
+let S = blank();
+let photos = [null,null,null,null,null];   // slot -> {file,url} | null
+let editing = null;       // {id, fotos:[assetId|null x5], autor, criadoEm}
+const DRAFT = "prev-hid-draft-v1";
+function saveDraft(){ if(editing) return; try{ localStorage.setItem(DRAFT, JSON.stringify(S)); }catch(e){} }
+function loadDraft(){ try{ const d=JSON.parse(localStorage.getItem(DRAFT)||"null"); if (d && d.it) S = Object.assign(blank(), d); }catch(e){} }
+
+/* ---------- build form ---------- */
+function chipGroup(values, cur, onPick, cls=v=>"") {
+  const w = el("div",{class:"chips",role:"group"});
+  for (const v of values) {
+    const b = el("button",{type:"button",class:"chip "+cls(v),"aria-pressed":String(cur===v),text:String(v)});
+    b.addEventListener("click",()=>{ onPick(cur===v ? null : v); });
+    w.append(b);
+  }
+  return w;
+}
+const condCls = v => (v==="Ok"||v==="C") ? "ok" : (v==="F"||v==="NC") ? "bad" : "";
+function it(k){ return S.it[k] || (S.it[k]={}); }
+
+function renderIdent(){
+  const o=it("ID"); $("#ident").replaceChildren(chipGroup(["C","NC"], o.c, v=>{o.c=v; changed();}, condCls));
+}
+function renderTipos(){ renderIdent();
+  const w=$("#tipos"); w.replaceChildren();
+  for (const [c,n] of TIPOS) { const b=el("button",{type:"button",class:"chip","aria-pressed":String(S.tipo===c),text:n}); b.onclick=()=>{S.tipo=S.tipo===c?"":c; changed();}; w.append(b); }
+}
+function rowEl(num, lbl, sub, ...ctls){
+  return el("div",{class:"row","data-k":num}, el("div",{class:"num",text:num}), el("div",{class:"lbl"}, lbl, sub?el("small",{text:sub}):null), el("div",{class:"ctl"},...ctls));
+}
+function grp(k, node){ return el("div",{class:"grp"}, el("span",{class:"k",text:k}), node); }
+
+function renderSec1(){
+  const w=$("#sec1"); w.replaceChildren();
+  const inp = el("input",{type:"text",id:"lacreAntigo",class:"mono",placeholder:"Nº do lacre antigo",value:S.lacreAntigo,style:"max-width:240px"});
+  inp.oninput=()=>{S.lacreAntigo=inp.value; changed(false);};
+  if(S.semLacreHD){ inp.disabled=true; inp.value=""; }
+  const sl=el("button",{type:"button",class:"chip bad","aria-pressed":String(!!S.semLacreHD),text:"Hidrante sem lacre"});
+  sl.onclick=()=>{ S.semLacreHD=!S.semLacreHD; if(S.semLacreHD) S.lacreAntigo=""; changed(); };
+  w.append(rowEl("01","Romper o lacre","Anote o número do lacre retirado ou marque se estava sem lacre", inp, sl));
+  for (const [k,n] of ACC) {
+    const o=it(k);
+    w.append(rowEl(k,n,"",
+      grp("Condição", chipGroup(["Ok","F","N/A"], o.c, v=>{o.c=v; if(v==="N/A"){o.ex=null;o.fa=null;} changed();}, condCls)),
+      grp("Existente", chipGroup([1,2,3], o.ex, v=>{o.ex=v; changed();})),
+      grp("Faltante", chipGroup([1,2,3], o.fa, v=>{o.fa=v; if(v) o.c="F"; changed();}, ()=> "miss"))
+    ));
+  }
+  for (const k of ["09","10"]) { const o=it(k); w.append(rowEl(k,CNC[k][0],CNC[k][1], chipGroup(["C","NC","N/A"], o.c, v=>{o.c=v; changed();}, condCls))); }
+}
+function renderSec2(){
+  const w=$("#sec2"); w.replaceChildren();
+  w.append(el("div",{style:"font-size:13.5px;color:var(--muted);padding-top:8px"},"Informe quantas mangueiras existem e quantas faltam em cada bitola, e preencha cada uma existente: engates girando livremente, sem trincas, deformações, falha de vedação ou sujeira."));
+  for (const [b,nome] of BIT) {
+    const M=S.mang[b];
+    w.append(el("div",{class:"hose-head"}, el("b",{text:"Mangueiras "+nome}),
+      grp("Existentes", chipGroup([0,1,2,3,4], M.n, v=>{ M.n = v==null?0:v; while(M.l.length<M.n) M.l.push({}); changed(); })),
+      grp("Faltantes", chipGroup([1,2,3,4], M.fa||null, v=>{ M.fa = v||0; M.faT=(M.faT||[]).slice(0,M.fa); M.faC=(M.faC||[]).slice(0,M.fa); changed(); }, ()=>"miss"))));
+    for (let i=0;i<(M.fa||0);i++){ M.faT=M.faT||[]; M.faC=M.faC||[];
+      w.append(el("div",{class:"hose miss-h","data-k":`${b}-f${i}`},
+        el("div",{class:"t",style:"color:var(--red)"}, `Faltante ${i+1} – ${nome}`),
+        grp("Tipo", chipGroup([2,4], M.faT[i]||null, v=>{ M.faT[i]=v; M.faC[i]="15 m"; changed(); }, ()=>"miss")),
+        el("div",{style:"font-size:12.5px;color:var(--muted)",text:"Reposição sempre com mangueira de 15 m (alinhado com a fiscalização)."}))); }
+    for (let i=0;i<M.n;i++){
+      const h=M.l[i]||(M.l[i]={});
+      const val=el("input",{type:"month",id:`val-${b}-${i}`,value:h.val||"","aria-label":`Validade do reteste M${i+1} ${nome}`});
+      val.onchange=()=>{h.val=val.value; if(h.val) h.semLacre=false; changed();};
+      if(h.semLacre){ val.disabled=true; val.value=""; }
+      const sl=el("button",{type:"button",class:"chip","aria-pressed":String(!!h.semLacre),text:"Sem lacre"});
+      sl.onclick=()=>{ h.semLacre=!h.semLacre; if(h.semLacre) h.val=""; changed(); };
+      const venc = h.val && h.val < nowMonth();
+      w.append(el("div",{class:"hose","data-k":`${b}-${i}`},
+        el("div",{class:"t"}, `M${i+1} – ${nome} `, venc?el("span",{class:"pill bad",text:"reteste vencido"}):null),
+        grp("Tipo", chipGroup([1,2,3,4], h.tipo, v=>{h.tipo=v; changed();})),
+        grp("Comprimento", chipGroup(["15 m","30 m"], h.comp, v=>{h.comp=v; changed();})),
+        grp("Validade", el("div",{class:"chips",style:"align-items:center"}, val, sl)),
+        grp("Condição", chipGroup(["C","NC"], h.c, v=>{h.c=v; if(v==="C") h.av=false; changed();}, condCls)),
+        avariaEl(h)
+      ));
+    }
+  }
+}
+function avariaEl(h){
+  const tg=el("button",{type:"button",class:"chip bad","aria-pressed":String(!!h.av),text:"Mangueira avariada"});
+  tg.onclick=()=>{ h.av=!h.av; if(h.av) h.c="NC"; changed(); };
+  return el("div",{class:"grp"}, el("span",{class:"k",text:"Avaria"}), tg);
+}
+function renderSec3(){
+  const w=$("#sec3"); w.replaceChildren();
+  for (const k of ["11","12","13"]) { const o=it(k); w.append(rowEl(k,CNC[k][0],CNC[k][1], chipGroup(["C","NC","N/A"], o.c, v=>{o.c=v; changed();}, condCls))); }
+  const p=el("input",{type:"number",id:"pressao",inputmode:"decimal",step:"0.1",min:"0",placeholder:"0,0",value:S.pressao,style:"max-width:140px"});
+  p.oninput=()=>{S.pressao=p.value; changed(false);};
+  w.append(el("div",{class:"row"}, el("div",{class:"num",text:"P"}), el("div",{class:"lbl"},"Pressão da rede", el("small",{text:"lida no manifold"})), el("div",{class:"ctl"}, p, el("span",{text:"kgf/cm²",style:"color:var(--muted)"}))));
+}
+function renderSec4(){
+  const w=$("#sec4"); w.replaceChildren();
+  for (const k of ["14","15","16","17"]) { const o=it(k); w.append(rowEl(k,CNC[k][0],CNC[k][1], chipGroup(["C","NC","N/A"], o.c, v=>{o.c=v; changed();}, condCls))); }
+  const l=el("input",{type:"text",id:"lacreNovo",class:"mono",placeholder:"Nº do lacre novo",value:S.lacreNovo,style:"max-width:240px"});
+  l.oninput=()=>{S.lacreNovo=l.value; changed(false);};
+  w.append(el("div",{class:"row"}, el("div",{class:"num",text:"L"}), el("div",{class:"lbl"},"Lacre novo"), el("div",{class:"ctl"}, l)));
+}
+function renderPicked(){
+  const p=$("#picked");
+  if (S.ativo) { p.hidden=false; p.replaceChildren(mpEl(mpDe(S)), el("b",{class:"mono",text:S.tag}), " · "+S.local+" · ", el("span",{class:"mono",text:S.ativo})); }
+  else if (S.tag && $("#tag-list").hidden) { p.hidden=false; p.textContent="TAG fora da lista do P52S – confira antes de enviar."; }
+  else p.hidden=true;
+}
+/* ---------- backup das fotos no celular (IndexedDB) ---------- */
+const IDB={ db:null,
+  open(){ if(this.db) return Promise.resolve(this.db); return new Promise((res,rej)=>{ try{ const r=indexedDB.open("checklist-hidrantes",2);
+    r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains("fotos")) d.createObjectStore("fotos"); if(!d.objectStoreNames.contains("fila")) d.createObjectStore("fila",{keyPath:"qid"}); }; r.onsuccess=()=>{this.db=r.result; res(this.db);}; r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); },
+  async tx(mode,fn){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction("fotos",mode); const st=t.objectStore("fotos"); const out=fn(st); t.oncomplete=()=>res(out&&out.result); t.onerror=()=>rej(t.error); }); },
+  put(i,blob){ return this.tx("readwrite",st=>st.put({blob,type:blob.type||"image/jpeg",ts:Date.now()},i)).catch(()=>{}); },
+  del(i){ return this.tx("readwrite",st=>st.delete(i)).catch(()=>{}); },
+  clear(){ return this.tx("readwrite",st=>st.clear()).catch(()=>{}); },
+  async all(){ try{ const db=await this.open(); return await new Promise((res,rej)=>{ const out={}; const t=db.transaction("fotos","readonly"); const c=t.objectStore("fotos").openCursor();
+    c.onsuccess=()=>{ const cur=c.result; if(cur){ out[cur.key]=cur.value; cur.continue(); } }; t.oncomplete=()=>res(out); t.onerror=()=>rej(t.error); }); }catch(e){ return {}; } }
+};
+/* ---------- fila de envio ---------- */
+const FILA={
+  async put(item){ const db=await IDB.open(); return new Promise((res,rej)=>{ const t=db.transaction("fila","readwrite"); t.objectStore("fila").put(item); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); },
+  async del(qid){ const db=await IDB.open(); return new Promise((res,rej)=>{ const t=db.transaction("fila","readwrite"); t.objectStore("fila").delete(qid); t.oncomplete=()=>res(); t.onerror=()=>rej(t.error); }); },
+  async all(){ try{ const db=await IDB.open(); return await new Promise((res,rej)=>{ const t=db.transaction("fila","readonly"); const q=t.objectStore("fila").getAll(); q.onsuccess=()=>res((q.result||[]).sort((a,b)=>a.ts-b.ts)); q.onerror=()=>rej(q.error); }); }catch(e){ return []; } }
+};
+let filaRodando=false, filaN=0, filaErro="";
+async function atualizarBanner(){
+  const L=await FILA.all(); filaN=L.length; const bn=$("#fila");
+  if(!filaN){ bn.hidden=true; return; }
+  bn.hidden=false;
+  $("#fila-t").textContent = filaRodando ? `Enviando ${filaN} checklist(s) da fila…` : `${filaN} checklist(s) aguardando envio`;
+  $("#fila-s").textContent = filaErro ? `Última tentativa: ${filaErro}. Nova tentativa automática quando a internet voltar.` : "Ficam guardados neste celular e são enviados sozinhos quando houver internet. Não limpe os dados do navegador.";
+  $("#fila-lista").replaceChildren(...L.map(x=>el("li",{text:`OS ${x.rec.os} · ${x.rec.tag||"sem TAG"} · ${fmtD(x.rec.data)} ${x.rec.hIni||""}`})));
+  $("#fila-btn").disabled=filaRodando;
+}
+async function processarFila(){
+  if(filaRodando) return; const L=await FILA.all(); if(!L.length){ atualizarBanner(); return; }
+  filaRodando=true; filaErro=""; atualizarBanner(); let ok=0;
+  for(const x of L){
+    try{ await run("salvarCheck", x.rec, x.fotos); await FILA.del(x.qid); ok++; }
+    catch(e){ filaErro=(e&&e.message==="offline")?"sem conexão com o servidor":((e&&e.message)||"falha de rede"); break; }
+  }
+  filaRodando=false; await atualizarBanner();
+  if(ok) { toast(`${ok} checklist(s) da fila enviado(s).`); if(VIEW==="#registros") carregar(); }
+}
+addEventListener("online",()=>setTimeout(processarFila,1500));
+setInterval(()=>{ if(filaN && navigator.onLine!==false) processarFila(); },60000);
+async function restaurarFotos(){
+  const all=await IDB.all(); let n=0;
+  for(let i=0;i<5;i++){ const v=all[i]; if(v&&v.blob&&!photos[i]){ photos[i]={file:v.blob,url:URL.createObjectURL(v.blob)}; n++; } }
+  if(n){ renderPhotos(); progress(); toast(`${n} foto(s) recuperada(s) do celular.`); }
+}
+function nomeFoto(i){ const os=(S.os||"sem-OS").replace(/[^\w-]/g,""); const d=(S.data||"").split("-").reverse().join("-"); return `OS ${os} - ${d} - foto ${i+1} de 5 - ${FOTOS[i].replace(/,/g,"")}.jpg`; }
+async function baixarFotos(){
+  const idx=[0,1,2,3,4].filter(i=>photos[i]); if(!idx.length){ toast("Nenhuma foto para salvar."); return; }
+  try{
+    for(const i of idx){ const b=await shrink(photos[i].file, stampText(i)); const u=URL.createObjectURL(b);
+      const a=document.createElement("a"); a.href=u; a.download=nomeFoto(i); document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
+      await new Promise(r=>setTimeout(r,600)); }
+    toast(`${idx.length} foto(s) enviada(s) para a pasta Downloads do celular.`);
+  }catch(e){ toast("O celular não permitiu salvar. As fotos continuam guardadas no app até o envio."); }
+}
+function slotEl(i){
+  const ex = editing && editing.fotos[i]; const nw = photos[i];
+  const src = nw ? nw.url : ex ? "data:image/gif;base64,R0lGODlhAQABAAAAACw=" : null;
+  const box = el("div",{class:"slot"+(src?" done":""),"data-k":"foto"+i});
+  box.append(el("div",{class:"st"}, el("span",{text:`Foto ${i+1}`}), FOTOS[i]));
+  if(!ex){ const w=stampWhen(i); const ref=i<2?"data e hora de início":i===2?"hora de início + 10 min":"hora de início + 15 min";
+    box.append(el("div",{style:"font-size:12px;color:var(--muted);line-height:1.3",text: stampText(i) ? `Registrada com ${stampText(i)}` : `Registrada com a ${ref}`})); }
+  if(editing && (ex||nw)) box.append(horaFotoEl(i));
+  if (src) {
+    const rm=el("button",{type:"button","aria-label":`Remover foto ${i+1}`,text:"×"});
+    rm.onclick=()=>{ if(nw){URL.revokeObjectURL(nw.url); photos[i]=null; IDB.del(i);} else editing.fotos[i]=null; renderPhotos(); progress(); };
+    const im=el("img",{src,alt:FOTOS[i],style:"cursor:zoom-in",title:"Toque para ampliar"}); if(!nw && ex) fotoURL(ex).then(u=>{im.src=u;}).catch(()=>{});
+    const ampliar=()=>{ const lst=[]; for(let j=0;j<5;j++){ if(photos[j]) lst.push({url:photos[j].url,i:j}); else if(editing&&editing.fotos[j]) lst.push({id:editing.fotos[j],i:j}); }
+      openLb(lst, Math.max(0,lst.findIndex(x=>x.i===i))); };
+    im.addEventListener("click",ampliar);
+    box._ampliar=ampliar;
+    box.append(el("div",{class:"ph"}, im, rm));
+  } else box.append(el("div",{class:"ph empty",text:"sem foto"}));
+  const cam=el("input",{type:"file",accept:"image/"+"*",capture:"environment",id:`cam${i}`,hidden:""});
+  const gal=el("input",{type:"file",accept:"image/"+"*",id:`gal${i}`,hidden:""});
+  const pick=async e=>{ const f0=e.target.files&&e.target.files[0]; e.target.value=""; if(!f0) return; let f; try{ f=await shrink(f0,null); }catch(err){ toast(`Foto ${i+1}: ${msgFoto(err)}`); return; } if(photos[i]) URL.revokeObjectURL(photos[i].url); photos[i]={file:f,url:URL.createObjectURL(f)}; if(!editing) IDB.put(i,f); if(i<2 && !S.hIni){ S.hIni=hhmm(); $("#hini").value=S.hIni; saveDraft(); toast("Hora de início preenchida: "+S.hIni); }
+    if(i>=3 && !S.hFim){ S.hFim=hhmm(); $("#hfim").value=S.hFim; saveDraft(); toast("Hora de término preenchida: "+S.hFim); } renderPhotos(); progress(); };
+  cam.onchange=pick; gal.onchange=pick;
+  box.append(el("div",{class:"sb"}, el("label",{class:"btn dark",for:`cam${i}`,text:src?"Refazer":"Câmera"}), el("label",{class:"btn",for:`gal${i}`,text:"Galeria"}), cam, gal));
+  return box;
+}
+function renderPhotos(){
+  $("#slots-a").replaceChildren(slotEl(0), slotEl(1));
+  $("#slots-b").replaceChildren(slotEl(2), slotEl(3), slotEl(4));
+}
+function renderTeam(){
+  const sel=$("#mo");
+  sel.replaceChildren(el("option",{value:"",text:"Selecione…"}), ...MAO_OBRA.slice().sort((x,y)=>x.nome.localeCompare(y.nome)).map(m=>{ const o=el("option",{value:m.cod,text:`${m.nome} – ${m.cod} (${m.cat})`}); if(m.cod===S.resp) o.selected=true; return o; }));
+}
+$("#mo").addEventListener("change",e=>{ S.resp=e.target.value; saveDraft(); progress(); });
+const moByCod = c => MAO_OBRA.find(m=>m.cod===c);
+function renderAll(){ renderTeam(); renderTipos(); renderSec1(); renderSec2(); renderSec3(); renderSec4(); renderPicked(); renderPhotos();
+  $("#tag").value=S.tag; $("#os").value=S.os; $("#data").value=S.data; $("#hini").value=S.hIni||""; $("#hfim").value=S.hFim||""; $("#obs").value=S.obs; progress(); }
+function changed(full=true){ if(full){ const y=scrollY; renderTipos(); renderSec1(); renderSec2(); renderSec3(); renderSec4(); scrollTo(0,y);} saveDraft(); progress(); }
+
+/* ---------- validation ---------- */
+function problems(){
+  const p=[];
+  if(!S.os) p.push(["os","Informe o nº da OS"]);
+  if(!S.data) p.push(["data","Informe a data"]);
+  if(!S.hIni) p.push(["horas","Informe a hora de início"]);
+  if(!S.hFim) p.push(["horas","Informe a hora de término"]);
+  else if(S.hIni && S.hFim<=S.hIni) p.push(["horas","A hora de término deve ser depois da hora de início"]);
+  if(!moByCod(S.resp)) p.push(["team","Selecione o responsável pelo checklist"]);
+  if(!S.tipo) p.push(["tipos","Marque o tipo de hidrante"]);
+  if(!(S.it.ID||{}).c) p.push(["ident","Avalie a identificação do hidrante (C ou NC)"]);
+  if(!S.lacreAntigo && !S.semLacreHD) p.push(["01","Item 01: nº do lacre antigo ou marque \"Hidrante sem lacre\""]);
+  for (const [k,n] of ACC){ const o=S.it[k]||{}; if(!o.c) p.push([k,`Item ${k}: condição de ${n}`]); else if(o.c!=="N/A" && !o.ex && !o.fa) p.push([k,`Item ${k}: quantidade existente ou faltante de ${n}`]); }
+  for (const k of Object.keys(CNC)){ if(!(S.it[k]||{}).c) p.push([k,`Item ${k}: ${CNC[k][0]}`]); }
+  for (const [b,nome] of BIT){ const M=S.mang[b]; for(let i=0;i<(M.fa||0);i++){ if(!(M.faT||[])[i]) p.push([`${b}-f${i}`,`Mangueira faltante ${i+1} ${nome}: tipo (2 ou 4)`]); } }
+  for (const [b,nome] of BIT){ const M=S.mang[b]; for(let i=0;i<M.n;i++){ const h=M.l[i]||{}; if(!h.tipo||!h.comp||!(h.val||h.semLacre)||!h.c) p.push([`${b}-${i}`,`Mangueira M${i+1} ${nome}: tipo, comprimento, validade e condição`]); } }
+  if(!S.lacreNovo) p.push(["lacreNovo","Nº do lacre novo"]);
+  if(nc(S).length && !S.obs.trim()) p.push(["obs","Descreva os itens F / NC em Observações"]);
+  for(let i=0;i<5;i++){ if(!photos[i] && !(editing&&editing.fotos[i])) p.push(["foto"+i,`Foto ${i+1}: ${FOTOS[i]}`]); }
+  return p;
+}
+function totalReq(){ let t=3+2+1+1+1+ACC.length+Object.keys(CNC).length+1+5; for(const [b] of BIT) t+=S.mang[b].n+(S.mang[b].fa||0); return t; }
+function progress(){
+  const t=totalReq(), miss=problems().filter(x=>x[0]!=="obs").length, done=Math.max(0,t-miss);
+  $("#prog-t").textContent=`${done} de ${t} campos preenchidos`+(nc(S).length?` · ${nc(S).length} com F/NC`:"");
+  $("#prog-i").style.width=(t?done/t*100:0)+"%";
+}
+function nc(r){
+  const out=[];
+  if(((r.it||{}).ID||{}).c==="NC") out.push("Identificação do hidrante");
+  for (const [k,n] of ACC){ const o=(r.it||{})[k]||{}; if(o.c==="F") out.push(`${k} ${n}`+(o.fa?` (faltam ${o.fa})`:"")); }
+  for (const k of Object.keys(CNC)){ if(((r.it||{})[k]||{}).c==="NC") out.push(`${k} ${CNC[k][0]}`); }
+  for (const [b,nome] of BIT){ const M=(r.mang||{})[b]; if(M&&M.fa) out.push(`Mangueira ${nome}: falta(m) ${M.fa}`+((M.faT||[]).filter(Boolean).length?` (${[...Array(M.fa)].map((_,i)=>`tipo ${(M.faT||[])[i]||"?"} ${(M.faC||[])[i]||""}`.trim()).join("; ")})`:"")); }
+  for (const [b,nome] of BIT){ const M=(r.mang||{})[b]; if(!M) continue; for(let i=0;i<M.n;i++){ const h=M.l[i]||{}; if(h.av) out.push(`M${i+1} ${nome} avariada`); else if(h.c==="NC") out.push(`M${i+1} ${nome}`); if(h.val && h.val<(r.data||today()).slice(0,7)) out.push(`M${i+1} ${nome} reteste vencido (${fmtM(h.val)})`); } }
+  return out;
+}
+const retVencido = r => { for (const [b] of BIT){ const M=(r.mang||{})[b]; if(!M) continue; for(let i=0;i<M.n;i++){ const h=M.l[i]||{}; if(h.val && h.val<(r.data||"").slice(0,7)) return true; } } return false; };
+
+/* ---------- log text (mesmo formato do Word) ---------- */
+function logText(r){
+  const L=[]; const mark=(opts,v)=>opts.map(o=>`(${o===v?"X":" "}) ${o}`).join("  ");
+  L.push("PREVENTIVA DE HIDRANTE – REGISTRO");
+  L.push(`Nº da OS: ${r.os}`); if(mpDe(r)) L.push(`MP: ${mpDe(r)}`); L.push(`TAG / Local: ${r.tag?r.tag+(r.local?" – "+r.local:""):"não informado"}`); if(r.ativo) L.push(`Ativo: ${r.ativo}`);
+  L.push(`Tipo de hidrante: ${TIPO_NOME[r.tipo]||""}`); L.push(`Identificação do hidrante (placa/TAG e sinalização): ${mark(["C","NC"],((r.it||{}).ID||{}).c)}`); L.push(`Data: ${fmtD(r.data)}`); L.push(`Hora início: ${r.hIni||"-"}   Hora término: ${r.hFim||"-"}`);
+  if (r.responsavel) L.push(`Responsável pelo checklist (mão de obra): ${r.responsavel.codigo?r.responsavel.codigo+" – ":""}${r.responsavel.nome}${r.responsavel.categoria?` (${r.responsavel.categoria})`:""}`);
+  L.push(""); L.push("1. ABERTURA E ACESSÓRIOS");
+  L.push(r.semLacreHD ? "01 - Romper o lacre: HIDRANTE ENCONTRADO SEM LACRE" : `01 - Romper o lacre: Nº do lacre antigo: ${r.lacreAntigo}`);
+  for (const [k,n] of ACC){ const o=r.it[k]||{}; L.push(`${k} - ${n}: ${mark(["Ok","F","N/A"],o.c)}   Existente: ${o.ex||"-"}   Faltante: ${o.fa||"-"}`); }
+  for (const k of ["09","10"]) L.push(`${k} - ${CNC[k][0]}: ${mark(["C","NC","N/A"],(r.it[k]||{}).c)}`);
+  L.push(""); L.push("2. MANGUEIRAS");
+  for (const [b,nome] of BIT){ const M=r.mang[b]; if(M.fa) L.push(`Mangueiras ${nome} FALTANTES: ${M.fa} (${[...Array(M.fa)].map((_,i)=>`tipo ${(M.faT||[])[i]||"-"} ${(M.faC||[])[i]||""}`.trim()).join("; ")})`); if(!M.n){ L.push(`Mangueiras ${nome}: nenhuma existente`); continue; }
+    for(let i=0;i<M.n;i++){ const h=M.l[i]||{}; L.push(`M${i+1} – ${nome}: Tipo ${h.tipo||"-"} | ${h.comp||"-"} | Reteste ${h.semLacre?"SEM LACRE":(fmtM(h.val)||"-")} | ${h.c||"-"}`+(h.av?" | AVARIADA":"")); } }
+  L.push(""); L.push("3. VÁLVULA E PRESSÃO");
+  for (const k of ["11","12","13"]) L.push(`${k} - ${CNC[k][0]}: ${mark(["C","NC","N/A"],(r.it[k]||{}).c)}`);
+  L.push(`Pressão da rede: ${r.pressao||"-"} kgf/cm²`);
+  L.push(""); L.push("4. LIMPEZA E FECHAMENTO");
+  for (const k of ["14","15","16","17"]) L.push(`${k} - ${CNC[k][0]}: ${mark(["C","NC","N/A"],(r.it[k]||{}).c)}`);
+  L.push(`Nº do lacre novo: ${r.lacreNovo}`);
+  L.push(""); L.push("5. OBSERVAÇÕES / PENDÊNCIAS");
+  const n=nc(r); L.push(n.length?("Itens F/NC: "+n.join("; ")):"Sem pendências.");
+  if (r.obs) L.push(r.obs);
+  L.push(`Fotos: ${(r.fotos||[]).filter(Boolean).length} de 5 (${FOTOS.map((f,i)=>`${i+1} ${f}`).join("; ")})`);
+  return L.join("\n");
+}
+
+/* ---------- TAG autocomplete ---------- */
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+const HIDX = HID.map(h=>({tag:h[0],local:h[1],ativo:h[2],tipo:h[3],mp:h[4],k:norm(h[0]+" "+h[1]+" "+h[2]+" "+h[4])}));
+const MP_DE = Object.fromEntries(HID.map(h=>[h[2],h[4]]));
+const mpDe = r => (r&&(r.mp||MP_DE[r.ativo]))||"";
+const mpEl = c => c ? el("span",{class:"mp",text:c}) : null;
+let acSel=-1, acRes=[];
+function acRender(){
+  const ul=$("#tag-list"), q=norm($("#tag").value).trim();
+  if(!q){ ul.hidden=true; $("#tag").setAttribute("aria-expanded","false"); return; }
+  const parts=q.split(/\s+/);
+  acRes=HIDX.filter(h=>parts.every(p=>h.k.includes(p))).sort((a,b)=>(b.tag.toUpperCase().startsWith(q)?1:0)-(a.tag.toUpperCase().startsWith(q)?1:0)).slice(0,30);
+  ul.replaceChildren(...acRes.map((h,i)=>{ const li=el("li",{role:"option",id:"opt-"+i,"aria-selected":String(i===acSel)}, el("b",{}, mpEl(h.mp), h.tag), el("span",{text:`${h.local} · ${TIPO_NOME[h.tipo]} · ${h.ativo}`})); li.onmousedown=e=>{e.preventDefault(); acPick(h);}; return li; }));
+  if(!acRes.length) ul.replaceChildren(el("li",{"aria-disabled":"true"}, el("span",{text:"Nenhum hidrante do P52S com esse texto. A TAG digitada será usada como está."})));
+  ul.hidden=false; $("#tag").setAttribute("aria-expanded","true");
+}
+function acPick(h){ S.tag=h.tag; S.local=h.local; S.ativo=h.ativo; S.tipo=h.tipo; S.mp=h.mp; $("#tag").value=h.tag; $("#tag-list").hidden=true; acSel=-1; renderPicked(); changed(); }
+$("#tag").addEventListener("input",()=>{ S.tag=$("#tag").value.trim(); S.ativo=""; S.local=""; S.mp=""; acSel=-1; acRender(); renderPicked(); saveDraft(); progress(); });
+$("#tag").addEventListener("keydown",e=>{ if($("#tag-list").hidden) return;
+  if(e.key==="ArrowDown"){acSel=Math.min(acSel+1,acRes.length-1); acRender(); e.preventDefault();}
+  else if(e.key==="ArrowUp"){acSel=Math.max(acSel-1,0); acRender(); e.preventDefault();}
+  else if(e.key==="Enter"&&acSel>=0){acPick(acRes[acSel]); e.preventDefault();}
+  else if(e.key==="Escape"){$("#tag-list").hidden=true;} });
+$("#tag").addEventListener("blur",()=>setTimeout(()=>{$("#tag-list").hidden=true; renderPicked();},150));
+$("#os").addEventListener("input",e=>{S.os=e.target.value.trim(); saveDraft(); progress();});
+$("#data").addEventListener("input",e=>{S.data=e.target.value; saveDraft(); progress(); renderPhotos();});
+const hhmm = () => { const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+$("#hini").addEventListener("input",e=>{S.hIni=e.target.value; saveDraft(); progress(); renderPhotos();});
+$("#hfim").addEventListener("input",e=>{S.hFim=e.target.value; saveDraft(); progress(); renderPhotos();});
+$("#hini-now").addEventListener("click",()=>{S.hIni=hhmm(); $("#hini").value=S.hIni; saveDraft(); progress(); renderPhotos();});
+$("#hfim-now").addEventListener("click",()=>{S.hFim=hhmm(); $("#hfim").value=S.hFim; saveDraft(); progress(); renderPhotos();});
+$("#obs").addEventListener("input",e=>{S.obs=e.target.value; saveDraft(); progress();});
+$("#frm").addEventListener("submit",e=>e.preventDefault());
+
+/* ---------- photos ---------- */
+function addMin(dateStr,hm,mins){ const [y,mo,d]=dateStr.split("-").map(Number); const [h,mi]=hm.split(":").map(Number); const t=new Date(y,mo-1,d,h,mi+mins);
+  const p=n=>String(n).padStart(2,"0"); return `${p(t.getDate())}/${p(t.getMonth()+1)}/${t.getFullYear()} ${p(t.getHours())}:${p(t.getMinutes())}`; }
+function stampWhen(i){
+  if(!S.data) return null;
+  if(i<2) return S.hIni ? {quando:addMin(S.data,S.hIni,0), ref:"Início da preventiva"} : null;
+  if(i===2) return S.hIni ? {quando:addMin(S.data,S.hIni,10), ref:"Equipe limpando"} : null;
+  return S.hIni ? {quando:addMin(S.data,S.hIni,15), ref:"Hidrante limpo"} : null;
+}
+
+/* ---------- data e hora de cada foto (ajuste manual na edição) ---------- */
+const brToIso = q => { const m=/^(\d{2})\/(\d{2})\/(\d{4}) (\d{2}):(\d{2})$/.exec(q||""); return m ? `${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}` : ""; };
+const isoToBr = v => { const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(v||""); return m ? `${m[3]}/${m[2]}/${m[1]} ${m[4]}:${m[5]}` : null; };
+function stampText(i){ const ov=(S.fotoHora||{})[i]; if(ov) return isoToBr(ov); const w=stampWhen(i); return w ? w.quando : null; }
+function horaFotoEl(i){
+  const ov=(S.fotoHora||{})[i]; const auto=stampWhen(i);
+  const val=ov || (auto?brToIso(auto.quando):"");
+  const d=el("input",{type:"date",value:val.slice(0,10),"aria-label":`Data na foto ${i+1}`,style:"font-size:14px;padding:6px 8px;min-height:36px;width:100%"});
+  const t=el("input",{type:"time",value:val.slice(11,16),"aria-label":`Hora na foto ${i+1}`,style:"font-size:14px;padding:6px 8px;min-height:36px;width:100%"});
+  const salvar=()=>{ if(!d.value||!t.value) return; S.fotoHora=Object.assign({},S.fotoHora||{}); S.fotoHora[i]=`${d.value}T${t.value}`; renderPhotos(); progress(); };
+  d.addEventListener("change",salvar); t.addEventListener("change",salvar);
+  const box=el("div",{style:"display:grid;gap:4px;margin:2px 0 4px"},
+    el("div",{style:"font-size:12px;font-weight:600;color:var(--fg)",text:"Data e hora na foto"}), d, t);
+  if(ov){ const b=el("button",{type:"button",class:"btn sm",style:"min-height:32px;font-size:12.5px",text:"Voltar ao automático"});
+    b.onclick=()=>{ const x=Object.assign({},S.fotoHora||{}); delete x[i]; S.fotoHora=x; renderPhotos(); progress(); }; box.append(b); }
+  else box.append(el("div",{style:"font-size:11.5px;color:var(--muted)",text:"Automático pela hora de início. Altere se precisar."}));
+  return box;
+}
+
+/* abre qualquer foto (JPEG, PNG; HEIC/HEIF quando o aparelho suporta), inclusive a guardada no backup do celular */
+async function abrirImg(blob){
+  if(!blob || !blob.size) throw new Error("foto vazia");
+  if(window.createImageBitmap){ try{ return await createImageBitmap(blob,{imageOrientation:"from-image"}); }catch(e){} try{ return await createImageBitmap(blob); }catch(e){} }
+  const tenta=src=>new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error("x")); im.src=src; });
+  const u=URL.createObjectURL(blob);
+  try{ return await tenta(u); }catch(e){} finally{ setTimeout(()=>URL.revokeObjectURL(u),30000); }
+  try{ return await tenta(await blobToDataURL(blob)); }catch(e){}
+  /* foto HEIC/HEIF (Samsung, iPhone): converte para JPEG aqui mesmo no celular */
+  if(await ehHeif(blob)){
+    try{ toast("Convertendo a foto HEIC para JPEG…"); }catch(e){}
+    let lib; try{ lib=await carregarHeic(); }catch(e){ throw new Error("heic-rede"); }
+    let jpg; try{ jpg=await lib({blob, toType:"image/jpeg", quality:0.9}); }catch(e){ throw new Error("heic"); }
+    if(Array.isArray(jpg)) jpg=jpg[0];
+    if(window.createImageBitmap){ try{ return await createImageBitmap(jpg); }catch(e){} }
+    try{ return await tenta(await blobToDataURL(jpg)); }catch(e){}
+    throw new Error("heic");
+  }
+  throw new Error("ilegivel");
+}
+async function ehHeif(blob){
+  if(/hei[cf]/i.test(blob.type||"")||/\.hei[cf]$/i.test(blob.name||"")) return true;
+  try{ const b=new Uint8Array(await blob.slice(4,12).arrayBuffer()); const t=String.fromCharCode(...b); return /^ftyp(hei|hev|mif1|msf1)/.test(t); }catch(e){ return false; }
+}
+let heicLib=null;
+function carregarHeic(){
+  if(window.heic2any) return Promise.resolve(window.heic2any);
+  if(heicLib) return heicLib;
+  heicLib=new Promise((res,rej)=>{ const sc=document.createElement("script");
+    sc.src="heic2any.min.js";
+    sc.onload=()=>window.heic2any?res(window.heic2any):rej(new Error("heic"));
+    sc.onerror=()=>{ heicLib=null; rej(new Error("heic-rede")); };
+    document.head.append(sc); });
+  return heicLib;
+}
+function msgFoto(err){
+  const m=(err&&err.message)||"";
+  if(m==="heic-rede") return "essa foto está em HEIC e, para converter em JPEG, o celular precisa de internet. Conecte e escolha a foto de novo, ou tire pelo botão Câmera.";
+  if(m==="heic") return "não foi possível converter essa foto HEIC em JPEG. Tire pelo botão Câmera ou, na câmera do celular, mude o formato para JPEG.";
+  if(m==="foto vazia") return "o arquivo da foto veio vazio. Tire a foto de novo.";
+  return "não foi possível abrir essa foto. Tire de novo pelo botão Câmera.";
+}
+const dimsImg = img => [img.naturalWidth||img.width, img.naturalHeight||img.height];
+const canvasJpg = (c,q) => new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("conversão")),"image/jpeg",q));
+async function shrink(file, stamp){
+  const img=await abrirImg(file);
+  const M=1600; let [w,h]=dimsImg(img); const s=Math.min(1,M/Math.max(w,h)); w=Math.round(w*s); h=Math.round(h*s);
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d"); g.drawImage(img,0,0,w,h); if(img.close) img.close();
+  if(stamp){ const fs=Math.max(16,Math.round(Math.min(w,h)*0.045)); g.font=`700 ${fs}px Arial, sans-serif`; const pad=Math.round(fs*0.5);
+    const tw=Math.min(w-2*pad, g.measureText(stamp).width); g.fillStyle="rgba(0,0,0,.62)"; g.fillRect(0,h-fs-2*pad,tw+2*pad*2,fs+2*pad);
+    g.fillStyle="#ffd84d"; g.textBaseline="middle"; g.fillText(stamp,pad*2,h-pad-fs/2,w-4*pad); }
+  return canvasJpg(c,0.8);
+}
+
+/* ---------- toast ---------- */
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,3200); }
+
+/* ---------- servidor (Google Apps Script) ---------- */
+const run=(fn,...args)=>new Promise((res,rej)=>{ if(!(window.google&&google.script&&google.script.run)) return rej(new Error("offline")); google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args); });
+function capNote(h){ const n=$("#cap-note"); n.innerHTML=h; n.hidden=false; }
+const blobToDataURL = b => new Promise((res,rej)=>{ const fr=new FileReader(); fr.onload=()=>res(fr.result); fr.onerror=()=>rej(new Error("leitura da foto")); fr.readAsDataURL(b); });
+async function boot(){
+  try{ const l=await run("listarResponsaveis"); if(Array.isArray(l)&&l.length){ MAO_OBRA=l; renderTeam(); } }
+  catch(e){ if(e&&e.message==="offline") capNote("Sem internet agora. Pode preencher normalmente: o checklist fica guardado no celular e é enviado sozinho quando conectar."); }
+}
+
+/* ---------- enviar ---------- */
+let sending=false;
+$("#btn-send").addEventListener("click", async ()=>{
+  if (sending) return;
+  const p=problems(); const box=$("#errs");
+  document.querySelectorAll(".row.err,.slot.err,.hose.err,#ident-row.err,#team-row.err,#horas-row.err").forEach(r=>r.classList.remove("err"));
+  if(p.length){
+    box.hidden=false; box.replaceChildren(el("b",{text:`Faltam ${p.length} informação(ões) para enviar:`}), el("ul",{class:"ncl",style:"color:var(--fg)"}, ...p.slice(0,12).map(x=>el("li",{text:x[1],style:"color:var(--fg)"}))), ...(p.length>12?[el("div",{text:`… e mais ${p.length-12}.`})]:[]));
+    for(const [k] of p){ const r=document.querySelector(`[data-k="${k}"]`); if(r && (r.classList.contains("row")||r.classList.contains("slot")||r.classList.contains("hose")||r.id==="ident-row"||r.id==="team-row"||r.id==="horas-row")) r.classList.add("err"); }
+    const first=document.querySelector(`[data-k="${p[0][0]}"]`)||document.getElementById(p[0][0]); (first||box).scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  box.hidden=true;
+  if(editing){ salvarEdicao(); return; }
+  sending=true; const btn=$("#btn-send"); btn.disabled=true;
+  try{
+    const fotos=[];
+    for (let i=0;i<5;i++){ btn.textContent=`Preparando foto ${i+1}/5…`; let fb; try{ fb=await shrink(photos[i].file, stampText(i)); }catch(err){ URL.revokeObjectURL(photos[i].url); photos[i]=null; IDB.del(i); renderPhotos(); progress(); throw new Error(`foto ${i+1}: ${msgFoto(err)}`); } fotos.push(await blobToDataURL(fb)); }
+    btn.textContent="Enviando…";
+    const rec = JSON.parse(JSON.stringify(S));
+    { const m=moByCod(S.resp); rec.responsavel={codigo:m.cod,nome:m.nome,categoria:m.cat}; }
+    rec.nc=nc(S); rec.temNC=rec.nc.length>0; rec.retVencido=retVencido(S);
+    rec.fotos=[1,1,1,1,1]; rec.log=logText(rec); delete rec.fotos;
+    rec.qid=Date.now()+"-"+Math.random().toString(36).slice(2,7);
+    let enviado=false, erro="";
+    let resp=null;
+    if(navigator.onLine!==false){ try{ resp=await run("salvarCheck", rec, fotos); enviado=true; }catch(e){ erro=(e&&e.message)||"falha de rede"; } }
+    if(!enviado){
+      try{ await FILA.put({qid:rec.qid, ts:Date.now(), rec, fotos}); }
+      catch(e2){ toast("Sem internet e não foi possível guardar na fila. Não feche o app e tente Enviar de novo."); return; }
+    }
+    photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); try{localStorage.removeItem(DRAFT);}catch(e){}
+    renderAll(); scrollTo(0,0);
+    if(enviado){ toast(resp&&resp.rm ? `Preventiva enviada. RM ${resp.rm.nome.replace(/\.xlsx$/,"")} gerada com ${resp.rm.itens} item(ns).` : resp&&resp.rmErro ? "Preventiva enviada, mas a RM não foi gerada. Avise o coordenador." : "Preventiva enviada. Fotos salvas no Drive."); go("#registros"); }
+    else { filaErro=erro==="offline"?"sem conexão com o servidor":(erro||"sem internet"); toast("Sem internet: checklist guardado na fila. Pode fazer o próximo."); }
+    atualizarBanner();
+  }catch(e){
+    toast("Não foi possível preparar o envio: "+((e&&e.message)||"tente de novo."));
+  }finally{ sending=false; btn.disabled=false; btn.textContent="Enviar"; }
+});
+/* ---------- edição pelo coordenador ---------- */
+let PIN=null; try{ PIN=sessionStorage.getItem("pin-edicao"); }catch(e){}
+const DRAFT_BAK=DRAFT+"-antes-da-edicao";
+function iniciarEdicao(r){
+  try{ localStorage.setItem(DRAFT_BAK, JSON.stringify(S)); }catch(e){}
+  S=Object.assign(blank(), JSON.parse(JSON.stringify(r)));
+  ["id","fotos","nc","temNC","retVencido","criadoEm","editadoEm","edicoes","responsavel","rm","rmAnterior","rmErro","log","qid"].forEach(k=>delete S[k]);
+  S.resp=(r.responsavel&&r.responsavel.codigo)||S.resp||"";
+  const ids=[null,null,null,null,null]; (r.fotos||[]).forEach((f,k)=>{ const sl=f.slot!=null?f.slot:k; if(sl<5) ids[sl]=f.id; });
+  editing={id:r.id, fotos:ids, orig:{data:r.data,hIni:r.hIni,hFim:r.hFim,fotoHora:JSON.parse(JSON.stringify(r.fotoHora||{}))}};
+  photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null];
+  $("#dlg").close(); renderAll();
+  $("#btn-send").textContent="Salvar alterações"; $("#btn-clear").textContent="Cancelar edição";
+  const n=$("#edit-note"); n.hidden=false; n.replaceChildren(el("b",{text:`Editando a inspeção OS ${r.os} · ${r.tag||"sem TAG"} · ${fmtD(r.data)}. `}), "Corrija o que precisar e toque em Salvar alterações. A data e a hora de cada foto podem ser ajustadas abaixo dela; se mudar a data ou a hora de início, as fotos ganham o novo carimbo.");
+  go("#nova");
+}
+function sairEdicao(){
+  editing=null; photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null];
+  S=blank(); try{ const d=JSON.parse(localStorage.getItem(DRAFT_BAK)||"null"); if(d&&d.it) S=Object.assign(blank(),d); localStorage.removeItem(DRAFT_BAK); }catch(e){}
+  saveDraft(); $("#edit-note").hidden=true; $("#btn-send").textContent="Enviar"; $("#btn-clear").textContent="Limpar"; $("#errs").hidden=true; renderAll(); restaurarFotos();
+}
+
+/* ---------- recarimbar foto já enviada (edição com nova data/hora) ---------- */
+async function restamp(blob, stamp){
+  const img=await abrirImg(blob); const [w,h]=dimsImg(img);
+  const c=document.createElement("canvas"); c.width=w; c.height=h; const g=c.getContext("2d"); g.drawImage(img,0,0); if(img.close) img.close();
+  const fs=Math.max(16,Math.round(Math.min(w,h)*0.045)); g.font=`700 ${fs}px Arial, sans-serif`; const pad=Math.round(fs*0.5);
+  const larg=Math.max(g.measureText(stamp).width, g.measureText("00/00/0000 00:00").width)*1.06;
+  const tw=Math.min(w-2*pad, larg);
+  g.fillStyle="#141414"; g.fillRect(0,h-fs-2*pad-3,tw+2*pad*2+6,fs+2*pad+3);   /* cobre o carimbo antigo */
+  g.fillStyle="#ffd84d"; g.textBaseline="middle"; g.fillText(stamp,pad*2,h-pad-fs/2,w-4*pad);
+  return canvasJpg(c,0.85);
+}
+function stampTextDe(rec,i){ const salvo=S; try{ S=Object.assign({},S,{data:rec.data,hIni:rec.hIni,hFim:rec.hFim,fotoHora:rec.fotoHora||{}}); return stampText(i); } finally{ S=salvo; } }
+async function fotosRecarimbadas(btn, n, novas){
+  if(!editing||!editing.orig) return 0; let k=0;
+  for(let i=0;i<n;i++){
+    if(photos[i]||!editing.fotos[i]) continue;
+    const novo=stampText(i), velho=stampTextDe(editing.orig,i);
+    if(!novo||novo===velho) continue;
+    btn.textContent=`Atualizando data e hora da foto ${i+1}…`;
+    const url=await fotoURL(editing.fotos[i]);
+    const blob=await (await fetch(url)).blob();
+    novas[i]=await blobToDataURL(await restamp(blob, novo)); k++;
+  }
+  return k;
+}
+async function salvarEdicao(){
+  if(sending) return; sending=true; const btn=$("#btn-send"); btn.disabled=true;
+  try{
+    const novas={};
+    for(let i=0;i<5;i++){ if(photos[i]){ btn.textContent=`Preparando foto ${i+1}…`; novas[i]=await blobToDataURL(await shrink(photos[i].file, stampText(i))); } }
+    const recarimbadas=await fotosRecarimbadas(btn, 5, novas);
+    btn.textContent="Salvando…";
+    const rec=JSON.parse(JSON.stringify(S));
+    { const m=moByCod(S.resp); rec.responsavel={codigo:m.cod,nome:m.nome,categoria:m.cat}; }
+    rec.nc=nc(S); rec.temNC=rec.nc.length>0; rec.retVencido=retVencido(S);
+    rec.fotos=[1,1,1,1,1]; rec.log=logText(rec); delete rec.fotos;
+    const res=await run("atualizarCheck", editing.id, rec, novas, PIN);
+    sairEdicao(); scrollTo(0,0);
+    toast((res&&res.rmNova ? "Inspeção atualizada. Nova RM gerada com os itens corrigidos." : res&&res.rmErro ? "Inspeção atualizada, mas a RM não foi gerada." : "Inspeção atualizada.")+(recarimbadas?` ${recarimbadas} foto(s) com nova data e hora.`:""));
+    go("#registros");
+  }catch(e){
+    const m=(e&&e.message)||"";
+    if(/senha/i.test(m)){ PIN=null; try{sessionStorage.removeItem("pin-edicao");}catch(_){} }
+    toast(m==="offline"?"Sem conexão: a edição precisa de internet para salvar.":"Não foi possível salvar: "+(m||"verifique a conexão."));
+  }finally{ sending=false; btn.disabled=false; btn.textContent=editing?"Salvar alterações":"Enviar"; }
+}
+function pedirSenha(r, onde){
+  if(PIN){ iniciarEdicao(r); return; }
+  const box=el("div",{class:"confirm",style:"background:var(--sunk);border-color:var(--line)"});
+  const inp=el("input",{type:"password",placeholder:"Senha do coordenador",autocomplete:"off",style:"flex:1;min-width:160px"});
+  const ok=el("button",{type:"button",class:"btn dark sm",text:"Entrar"});
+  const msg=el("span",{style:"font-size:13px;color:var(--red);width:100%"});
+  ok.onclick=async()=>{ ok.disabled=true; msg.textContent="";
+    try{ const v=await run("verificarSenha", inp.value); if(v){ PIN=inp.value; try{sessionStorage.setItem("pin-edicao",PIN);}catch(_){} iniciarEdicao(r); } else msg.textContent="Senha incorreta."; }
+    catch(e){ msg.textContent=(e&&e.message)||"Sem conexão."; } finally{ ok.disabled=false; } };
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter") ok.click(); });
+  box.append(inp, ok, msg); onde.after(box); inp.focus();
+}
+
+let clearArm=false;
+$("#btn-clear").addEventListener("click",()=>{
+  if(editing){ sairEdicao(); scrollTo(0,0); toast("Edição cancelada. Nada foi alterado."); return; }
+  if(!clearArm){ clearArm=true; $("#btn-clear").textContent="Confirmar"; setTimeout(()=>{clearArm=false; $("#btn-clear").textContent="Limpar";},3000); return; }
+  clearArm=false; photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); try{localStorage.removeItem(DRAFT);}catch(e){}
+  $("#btn-clear").textContent="Limpar"; $("#errs").hidden=true; renderAll(); scrollTo(0,0);
+});
+
+/* ---------- registros ---------- */
+let RECS=[], carregado=false;
+function setEmpty(t,s){ const e=$("#empty"); e.hidden=false; e.replaceChildren(el("b",{text:t}), s||""); }
+async function carregar(){
+  setEmpty("Carregando registros…","");
+  try{ RECS=await run("listarRegistros"); carregado=true; renderList(); }
+  catch(e){ setEmpty("Não foi possível carregar os registros", e&&e.message==="offline"?"Sem internet: a lista aparece quando o celular conectar.":"Verifique a conexão e toque em Atualizar lista."); }
+}
+$("#btn-reload").addEventListener("click",carregar);
+function renderList(){
+  const q=norm($("#q").value).trim(), fd=$("#fdata").value, fs=$("#fst").value, hoje=today();
+  $("#st-tot").textContent=RECS.length; $("#st-hoje").textContent=RECS.filter(r=>r.data===hoje).length;
+  $("#st-nc").textContent=RECS.filter(r=>r.temNC).length; $("#st-ret").textContent=RECS.filter(r=>r.retVencido).length;
+  const L=RECS.filter(r=>{ if(fd && r.data!==fd) return false; if(fs==="nc"&&!r.temNC) return false; if(fs==="ok"&&r.temNC) return false; if(fs==="ret"&&!r.retVencido) return false;
+    if(q){ const k=norm([mpDe(r),r.tag,r.local,r.os,r.ativo,r.responsavel&&r.responsavel.nome,r.responsavel&&r.responsavel.codigo].join(" ")); if(!q.split(/\s+/).every(p=>k.includes(p))) return false; } return true; });
+  const w=$("#list"); w.replaceChildren(...L.map(r=>{ const b=el("button",{type:"button",class:"rec"+(r.temNC?" nc":"")},
+      el("div",{class:"tg"}, mpEl(mpDe(r)), r.tag||"Sem TAG"), el("div",{class:"rt",text:`${fmtD(r.data)} ${r.hIni||""}`}),
+      el("div",{class:"meta",text:`OS ${r.os} · ${TIPO_NOME[r.tipo]||""} · ${r.local||"local não listado"} · ${r.responsavel?r.responsavel.nome:""}`}),
+      el("div",{class:"meta"}, r.temNC?el("span",{class:"pill bad",text:`${(r.nc||[]).length} F/NC`}):el("span",{class:"pill ok",text:"sem pendência"}), r.retVencido?el("span",{class:"pill warn",text:"reteste vencido",style:"margin-left:6px"}):null, `  ${(r.fotos||[]).length} foto(s)`));
+    b.onclick=()=>openRec(r); return b; }));
+  if(!RECS.length) setEmpty("Nenhuma preventiva enviada ainda","Preencha a tela Nova e toque em Enviar: o registro aparece aqui.");
+  else if(!L.length) setEmpty("Nenhum registro com esses filtros","Limpe a busca, a data ou a situação para ver os demais.");
+  else $("#empty").hidden=true;
+}
+["#q","#fdata","#fst"].forEach(s=>$(s).addEventListener("input",renderList));
+
+const FOTO_CACHE={};
+function fotoURL(id){ if(!FOTO_CACHE[id]) FOTO_CACHE[id]=run("abrirFoto",id).catch(e=>{ delete FOTO_CACHE[id]; throw e; }); return FOTO_CACHE[id]; }
+function openRec(r){
+  $("#d-tag").replaceChildren(mpEl(mpDe(r)), r.tag||"Sem TAG");
+  $("#d-pill").replaceChildren(r.temNC?el("span",{class:"pill bad",text:`${(r.nc||[]).length} F/NC`}):el("span",{class:"pill ok",text:"sem pendência"}));
+  const txt=r.log||logText(r);
+  const body=$("#d-body"); body.replaceChildren();
+  body.append(el("dl",{class:"kv"},
+    el("dt",{text:"OS"}),el("dd",{style:"display:flex;align-items:center;gap:10px;flex-wrap:wrap"}, el("span",{class:"mono",text:r.os}), (()=>{ const c=el("button",{type:"button",class:"btn sm",style:"min-height:34px;padding:4px 12px;font-size:13px",text:"Copiar nº da OS"}); c.onclick=()=>copiarTexto(String(r.os||"").trim(), `Nº da OS ${r.os} copiado.`); if(!r.os) c.disabled=true; return c; })()),
+    el("dt",{text:"Data"}),el("dd",{text:fmtD(r.data)}),
+    el("dt",{text:"Horário"}),el("dd",{text:r.hIni?`${r.hIni} às ${r.hFim}`:"—"}),
+    el("dt",{text:"Local"}),el("dd",{text:r.local||"—"}),
+    el("dt",{text:"Ativo"}),el("dd",{class:"mono",text:r.ativo||"—"}),
+    el("dt",{text:"Tipo"}),el("dd",{text:TIPO_NOME[r.tipo]||"—"}),
+    el("dt",{text:"Identificação"}),el("dd",{text:((r.it||{}).ID||{}).c==="NC"?"NC":"C"}),
+    el("dt",{text:"Responsável"}),el("dd",{text:r.responsavel?`${r.responsavel.codigo?r.responsavel.codigo+" – ":""}${r.responsavel.nome}${r.responsavel.categoria?` (${r.responsavel.categoria})`:""}`:"—"}),
+    el("dt",{text:"Lacres"}),el("dd",{class:"mono",text:`${r.semLacreHD?"sem lacre":r.lacreAntigo} → ${r.lacreNovo}`}),
+    el("dt",{text:"Pressão"}),el("dd",{text:r.pressao?`${r.pressao} kgf/cm²`:"—"})));
+  if(r.nc&&r.nc.length) body.append(el("div",{}, el("b",{text:"Itens F / NC"}), el("ul",{class:"ncl"},...r.nc.map(x=>el("li",{text:x})))));
+  if(r.obs) body.append(el("div",{}, el("b",{text:"Observações"}), el("div",{style:"white-space:pre-wrap",text:r.obs})));
+  if(r.rm){ const brm=el("button",{type:"button",class:"btn dark sm",style:"margin-top:8px",text:"Baixar RM"}); brm.onclick=()=>baixarRMArq(r.rm, brm);
+    body.append(el("div",{class:"notice",style:"margin:0"}, el("b",{text:"RM gerada: "}), r.rm.url?el("a",{href:r.rm.url,target:"_blank",rel:"noopener",text:r.rm.nome}):r.rm.nome, el("div",{style:"font-size:13px;color:var(--muted)",text:(r.rm.itens||[]).map(x=>`${x.qtd} × ${x.desc}`).join(" · ")}), brm)); }
+  else if(r.rmErro) body.append(el("div",{class:"errbox",style:"margin:0",text:"A RM não foi gerada: "+r.rmErro}));
+  const fl=(r.fotos||[]).map((f,k)=>({id:f.id,i:(f.slot!=null?f.slot:k)}));
+  if(fl.length){
+    const gal=el("div",{class:"gal"});
+    fl.forEach((f,k)=>{ const img=el("img",{alt:FOTOS[f.i]||"Foto"}); const bt=el("button",{type:"button","aria-label":`Ampliar foto ${f.i+1}: ${FOTOS[f.i]}`}, img);
+      bt.onclick=()=>openLb(fl,k); gal.append(el("figure",{style:"margin:0;min-width:0"}, bt, el("figcaption",{style:"font-size:12px;color:var(--muted);margin-top:3px",text:`${f.i+1}. ${FOTOS[f.i]||"Foto"}`})));
+      fotoURL(f.id).then(u=>{img.src=u;}).catch(()=>{ img.alt="Foto indisponível"; }); });
+    body.append(gal);
+  }
+  const pre=el("pre",{class:"log",text:txt});
+  const copy=el("button",{type:"button",class:"btn dark sm",text:"Copiar texto para o log da OS"});
+  copy.onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast("Texto copiado. Cole no log da OS no Maximo."); }catch(e){ const s=getSelection(), rg=document.createRange(); rg.selectNodeContents(pre); s.removeAllRanges(); s.addRange(rg); toast("Texto selecionado. Use Copiar do aparelho."); } };
+  const ed=el("button",{type:"button",class:"btn sm",text:"Editar (coordenador)"});
+  const fz=el("button",{type:"button",class:"btn sm",text:`Baixar todas as fotos (${(r.fotos||[]).length})`});
+  fz.onclick=()=>baixarTodasFotos((r.fotos||[]).slice().sort((a,b)=>(a.slot||0)-(b.slot||0)), nomeZip(r, r.tag||r.ativo||"sem TAG"), fz);
+  if(!(r.fotos||[]).length) fz.disabled=true;
+  const acts=el("div",{class:"btns"}, copy, fz, ed);
+  ed.onclick=()=>pedirSenha(r, acts);
+  if(r.editadoEm) body.append(el("div",{style:"font-size:12.5px;color:var(--muted)",text:`Editada pelo coordenador em ${new Date(r.editadoEm).toLocaleString("pt-BR")}`}));
+  if(r.rmAnterior) body.append(el("div",{style:"font-size:12.5px;color:var(--muted)",text:`RM anterior (substituída): ${r.rmAnterior.nome}`}));
+  body.append(acts, el("details",{}, el("summary",{text:"Ver texto do log"}), pre));
+  $("#dlg").showModal();
+}
+$("#d-close").onclick=()=>$("#dlg").close();
+
+/* ---------- baixar arquivo vindo do servidor em base64 ---------- */
+function baixarB64(nome, b64, tipo){
+  const bin=atob(b64); const u8=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([u8],{type:tipo||"application/octet-stream"}));
+  const a=document.createElement("a"); a.href=url; a.download=nome; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),8000);
+}
+async function copiarTexto(txt, msg){
+  try{ await navigator.clipboard.writeText(txt); toast(msg); }
+  catch(e){ const t=document.createElement("textarea"); t.value=txt; t.setAttribute("readonly",""); t.style.position="fixed"; t.style.opacity="0"; document.body.append(t); t.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} t.remove(); toast(ok?msg:`Nº da OS: ${txt} (copie manualmente)`); }
+}
+async function baixarRMArq(rm, bt){
+  const t0=bt.textContent; bt.disabled=true; bt.textContent="Preparando a RM…";
+  try{ const z=await run("baixarRM", rm.id||rm.url); baixarB64(z.nome, z.b64, z.tipo); toast(`RM baixada: ${z.nome}`); }
+  catch(e){ toast(e&&e.message==="offline"?"Sem conexão: baixar a RM precisa de internet.":"Não foi possível baixar a RM: "+((e&&e.message)||"tente de novo.")); }
+  finally{ bt.disabled=false; bt.textContent=t0; }
+}
+/* ---------- baixar todas as fotos do registro (planejador) ---------- */
+async function baixarTodasFotos(lista, nome, bt){
+  if(!lista.length){ toast("Este registro não tem fotos."); return; }
+  const txt0=bt.textContent; bt.disabled=true; let ok=0;
+  try{
+    for(let k=0;k<lista.length;k++){
+      const f=lista[k]; bt.textContent=`Baixando foto ${k+1} de ${lista.length}…`;
+      const url=await fotoURL(f.id);
+      const blob=await (await fetch(url)).blob();
+      let n=String(f.nome||`${nome} - foto ${(f.slot!=null?f.slot:k)+1}`).replace(/[\\/:*?"<>|]/g,"-").replace(/\.(jpe?g|png|webp)$/i,"")+".jpg";
+      const jpg = /jpe?g/i.test(blob.type) ? blob : await new Promise((res,rej)=>{ const im=new Image(), u=URL.createObjectURL(blob); im.onload=()=>{ const c=document.createElement("canvas"); c.width=im.width; c.height=im.height; c.getContext("2d").drawImage(im,0,0); URL.revokeObjectURL(u); c.toBlob(b=>b?res(b):rej(new Error("conversão")),"image/jpeg",0.92); }; im.onerror=()=>rej(new Error("foto ilegível")); im.src=u; });
+      const u=URL.createObjectURL(jpg); const a=document.createElement("a"); a.href=u; a.download=n; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),8000);
+      ok++; await new Promise(r=>setTimeout(r,500));
+    }
+    toast(`${ok} foto(s) baixada(s) em JPG.`);
+  }catch(e){ toast((ok?`${ok} foto(s) baixada(s). `:"")+(e&&e.message==="offline"?"Sem conexão: baixar as fotos precisa de internet.":"Não foi possível baixar as fotos: "+((e&&e.message)||"tente de novo."))); }
+  finally{ bt.disabled=false; bt.textContent=txt0; }
+}
+const nomeZip = (r, quem) => `OS ${String(r.os||"sem OS").replace(/[^\w-]/g,"")} - ${quem} - ${fmtD(r.data).replace(/\//g,"-")}`;
+
+let LB=[], LBi=0;
+function showLb(){ const f=LB[LBi]; const im=$("#lb-img"); im.removeAttribute("src"); im.alt="Carregando…"; (f.url?Promise.resolve(f.url):fotoURL(f.id)).then(u=>{ if(LB[LBi]===f){ im.src=u; im.alt=FOTOS[f.i]||"Foto"; } }).catch(()=>{ im.alt="Foto indisponível"; });
+  $("#lb-t").textContent=`Foto ${f.i+1} – ${FOTOS[f.i]||""}`; $("#lb-n").textContent=`${LBi+1} de ${LB.length}`; $("#lb-prev").disabled=LBi===0; $("#lb-next").disabled=LBi===LB.length-1; }
+function openLb(list,k){ LB=list; LBi=k; showLb(); $("#lb").showModal(); }
+$("#lb-x").onclick=()=>$("#lb").close();
+$("#lb-prev").onclick=()=>{ if(LBi>0){LBi--; showLb();} };
+$("#lb-next").onclick=()=>{ if(LBi<LB.length-1){LBi++; showLb();} };
+$("#lb").addEventListener("keydown",e=>{ if(e.key==="ArrowLeft") $("#lb-prev").click(); if(e.key==="ArrowRight") $("#lb-next").click(); });
+
+/* ---------- telas ---------- */
+let VIEW="#nova";
+function go(v){ VIEW=v; route(); scrollTo(0,0); if(v==="#registros") carregar(); }
+function route(){
+  const reg = VIEW==="#registros";
+  $("#v-nova").hidden=reg; $("#v-reg").hidden=!reg; $("#bar").hidden=reg;
+  $("#tab-nova").removeAttribute("aria-current"); $("#tab-reg").removeAttribute("aria-current");
+  (reg?$("#tab-reg"):$("#tab-nova")).setAttribute("aria-current","page");
+}
+document.querySelectorAll("nav.tabs a").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); go(a.getAttribute("href")); }));
+
+$("#btn-baixar").addEventListener("click",baixarFotos);
+$("#fila-btn").addEventListener("click",processarFila);
+loadDraft(); renderAll(); route(); boot(); restaurarFotos(); atualizarBanner().then(()=>{ if(filaN) setTimeout(processarFila,2000); });
+</script>
+
+</body>
+</html>

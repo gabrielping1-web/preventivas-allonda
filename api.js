@@ -49,9 +49,10 @@
     {db:"checklist-porta-corta-fogo", mod:"porta", fn:function(x){ return ["salvarMod", ["porta", x.rec, x.fotos]]; }},
     {db:"checklist-casa-de-bombas", mod:"bomba", fn:function(x){ return ["salvarMod", ["bomba", x.rec, x.fotos]]; }},
     {db:"checklist-vga", mod:"vga", fn:function(x){ return ["salvarMod", ["vga", x.rec, x.fotos]]; }},
-    {db:"checklist-poco-recalque", mod:"poco", fn:function(x){ return ["salvarMod", ["poco", x.rec, x.fotos]]; }}
+    {db:"checklist-poco-recalque", mod:"poco", fn:function(x){ return ["salvarMod", ["poco", x.rec, x.fotos]]; }},
+    {db:"checklist-equipamentos", mod:"equip", fn:function(x){ return ["salvarMod", ["equip", x.rec, x.fotos]]; }}
   ];
-  function abrirDb(nome){ return new Promise(function(res){ try{ var r = indexedDB.open(nome, 1);
+  function abrirDb(nome){ return new Promise(function(res){ try{ var r = indexedDB.open(nome);
     r.onupgradeneeded = function(){ var d = r.result; if(!d.objectStoreNames.contains("fotos")) d.createObjectStore("fotos"); if(!d.objectStoreNames.contains("fila")) d.createObjectStore("fila", {keyPath:"qid"}); };
     r.onsuccess = function(){ res(r.result); }; r.onerror = function(){ res(null); }; }catch(e){ res(null); } }); }
   function tx(db, modo, fn){ return new Promise(function(res, rej){ var t = db.transaction("fila", modo); var q = fn(t.objectStore("fila")); t.oncomplete = function(){ res(q && q.result); }; t.onerror = function(){ rej(t.error); }; }); }

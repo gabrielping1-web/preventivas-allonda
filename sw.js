@@ -1,5 +1,5 @@
 /* Guarda o app no celular para abrir sem internet. Troque VERSAO a cada atualização. */
-const VERSAO = "16-12-2026b";
+const VERSAO = "27-12-2026b";
 const CACHE = "preventivas-" + VERSAO;
 const ARQUIVOS = [
  "./",
@@ -9,6 +9,7 @@ const ARQUIVOS = [
  "bomba.html",
  "vga.html",
  "poco.html",
+ "equip.html",
  "fonts.css",
  "config.js",
  "api.js",

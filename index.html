@@ -189,6 +189,15 @@ pre.log{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;backgrou
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .confirm{background:var(--red-soft);border:1px solid var(--red);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* OS programadas */
+#pg{display:grid;gap:10px;margin:12px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}#pg[hidden],#frm[hidden]{display:none!important}
+.pg-h,.pg-res{display:flex;align-items:center;justify-content:space-between;gap:10px}.pg-h b{font-family:var(--f-display);font-size:22px;line-height:1.1}.pg-res{font-size:14.5px;font-weight:600}.pg-res .btn{flex:none}
+.pg-abas{display:flex;flex-wrap:wrap;gap:6px}.pg-abas .chip{flex:1 1 auto}
+.pg-l{display:grid}.pg-i{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35}.pg-i.ok{color:var(--muted)}
+.pg-t{font-weight:700;font-variant-numeric:tabular-nums}.pg-c{overflow-wrap:anywhere}.pg-c small{color:var(--muted);font-size:13px}.pg-b{display:grid;gap:4px;justify-items:end}
+.pg-d{padding:8px 0 4px;font-weight:700;border-top:1px solid var(--line);color:var(--s1)}.pg-v{padding:18px 0;text-align:center;color:var(--muted)}.pg-e,.pg-s{font-size:13px;color:var(--muted)}.pg-s{padding:5px 0;border-top:1px solid var(--line)}
+.pg-o{display:grid;gap:8px;font-size:14px}.pg-o a{color:var(--s1);font-weight:700;margin-right:10px;display:inline-block;padding:4px 0}.pg-o summary{padding:6px 0;font-weight:600;cursor:pointer}
+nav.mods a:last-child{grid-column:1/-1}
 </style>
 <style>
 /* seletor de checklist (Hidrante / Gás inerte / Porta corta-fogo) – mesmo app, mesmo link */
@@ -203,7 +212,7 @@ pre.log{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;backgrou
 <body data-mod="hidrante">
 
 <header class="top"><div class="in">
-  <div class="brand"><img class="logo" alt="Allonda" src="data:image/png;base64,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"><b>Preventivas Allonda Incêndio</b><span>RIOgaleão · Hidrante · <i style="font-style:normal">versão 16/12 12h40</i></span></div>
+  <div class="brand"><img class="logo" alt="Allonda" src="data:image/png;base64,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"><b>Preventivas Allonda Incêndio</b><span>RIOgaleão · Hidrante · <i style="font-style:normal">versão 27/12 13h00</i></span></div>
   <nav class="tabs" aria-label="Telas">
     <a href="#nova" id="tab-nova">Nova</a>
     <a href="#registros" id="tab-reg">Registros</a>
@@ -215,6 +224,7 @@ pre.log{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;backgrou
     <a href="bomba.html">Casa de bombas</a>
     <a href="vga.html">VGA</a>
     <a href="poco.html">Poço de recalque</a>
+    <a href="equip.html">Equipamentos</a>
   </nav>
 </div></header>
 
@@ -229,6 +239,7 @@ pre.log{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;backgrou
 
   <!-- ============ NOVA ============ -->
   <section id="v-nova">
+    <div id="pg" hidden></div>
     <form id="frm" novalidate autocomplete="off">
       <div class="card c0">
         <h2 class="sec"><span class="n">i</span>Identificação</h2>
@@ -568,7 +579,7 @@ function renderTeam(){
 $("#mo").addEventListener("change",e=>{ S.resp=e.target.value; saveDraft(); progress(); });
 const moByCod = c => MAO_OBRA.find(m=>m.cod===c);
 function renderAll(){ renderTeam(); renderTipos(); renderSec1(); renderSec2(); renderSec3(); renderSec4(); renderPicked(); renderPhotos();
-  $("#tag").value=S.tag; $("#os").value=S.os; $("#data").value=S.data; $("#hini").value=S.hIni||""; $("#hfim").value=S.hFim||""; $("#obs").value=S.obs; progress(); }
+  $("#tag").value=S.tag; $("#os").value=S.os; $("#data").value=S.data; $("#hini").value=S.hIni||""; $("#hfim").value=S.hFim||""; $("#obs").value=S.obs; progress(); pgSync(); }
 function changed(full=true){ if(full){ const y=scrollY; renderTipos(); renderSec1(); renderSec2(); renderSec3(); renderSec4(); scrollTo(0,y);} saveDraft(); progress(); }
 
 /* ---------- validation ---------- */
@@ -652,7 +663,7 @@ function acRender(){
   if(!acRes.length) ul.replaceChildren(el("li",{"aria-disabled":"true"}, el("span",{text:"Nenhum hidrante do P52S com esse texto. A TAG digitada será usada como está."})));
   ul.hidden=false; $("#tag").setAttribute("aria-expanded","true");
 }
-function acPick(h){ S.tag=h.tag; S.local=h.local; S.ativo=h.ativo; S.tipo=h.tipo; S.mp=h.mp; $("#tag").value=h.tag; $("#tag-list").hidden=true; acSel=-1; renderPicked(); changed(); }
+function acPick(h){ S.tag=h.tag; S.local=h.local; S.ativo=h.ativo; S.tipo=h.tipo; S.mp=h.mp; $("#tag").value=h.tag; $("#tag-list").hidden=true; acSel=-1; pgAuto("",S.ativo); renderPicked(); changed(); }
 $("#tag").addEventListener("input",()=>{ S.tag=$("#tag").value.trim(); S.ativo=""; S.local=""; S.mp=""; acSel=-1; acRender(); renderPicked(); saveDraft(); progress(); });
 $("#tag").addEventListener("keydown",e=>{ if($("#tag-list").hidden) return;
   if(e.key==="ArrowDown"){acSel=Math.min(acSel+1,acRes.length-1); acRender(); e.preventDefault();}
@@ -796,7 +807,7 @@ $("#btn-send").addEventListener("click", async ()=>{
       try{ await FILA.put({qid:rec.qid, ts:Date.now(), rec, fotos}); }
       catch(e2){ toast("Sem internet e não foi possível guardar na fila. Não feche o app e tente Enviar de novo."); return; }
     }
-    photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); try{localStorage.removeItem(DRAFT);}catch(e){}
+    pgFeita(S.os); photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); try{localStorage.removeItem(DRAFT);}catch(e){}
     renderAll(); scrollTo(0,0);
     if(enviado){ toast(resp&&resp.rm ? `Preventiva enviada. RM ${resp.rm.nome.replace(/\.xlsx$/,"")} gerada com ${resp.rm.itens} item(ns).` : resp&&resp.rmErro ? "Preventiva enviada, mas a RM não foi gerada. Avise o coordenador." : "Preventiva enviada. Fotos salvas no Drive."); go("#registros"); }
     else { filaErro=erro==="offline"?"sem conexão com o servidor":(erro||"sem internet"); toast("Sem internet: checklist guardado na fila. Pode fazer o próximo."); }
@@ -890,7 +901,7 @@ let clearArm=false;
 $("#btn-clear").addEventListener("click",()=>{
   if(editing){ sairEdicao(); scrollTo(0,0); toast("Edição cancelada. Nada foi alterado."); return; }
   if(!clearArm){ clearArm=true; $("#btn-clear").textContent="Confirmar"; setTimeout(()=>{clearArm=false; $("#btn-clear").textContent="Limpar";},3000); return; }
-  clearArm=false; photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); try{localStorage.removeItem(DRAFT);}catch(e){}
+  clearArm=false; pgManual=false; pgAberta=false; photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); try{localStorage.removeItem(DRAFT);}catch(e){}
   $("#btn-clear").textContent="Limpar"; $("#errs").hidden=true; renderAll(); scrollTo(0,0);
 });
 
@@ -1020,13 +1031,109 @@ function route(){
   const reg = VIEW==="#registros";
   $("#v-nova").hidden=reg; $("#v-reg").hidden=!reg; $("#bar").hidden=reg;
   $("#tab-nova").removeAttribute("aria-current"); $("#tab-reg").removeAttribute("aria-current");
-  (reg?$("#tab-reg"):$("#tab-nova")).setAttribute("aria-current","page");
+  (reg?$("#tab-reg"):$("#tab-nova")).setAttribute("aria-current","page"); pgSync();
 }
 document.querySelectorAll("nav.tabs a").forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); go(a.getAttribute("href")); }));
 
 $("#btn-baixar").addEventListener("click",baixarFotos);
 $("#fila-btn").addEventListener("click",processarFila);
-loadDraft(); renderAll(); route(); boot(); restaurarFotos(); atualizarBanner().then(()=>{ if(filaN) setTimeout(processarFila,2000); });
+/* ---------- OS programadas (vêm do app Programação Semanal 52S) ---------- */
+const PG_CACHE="pg-programacao-v1", PG_FEITAS="pg-feitas-v1";
+let PG_L=[], PG_EM="", pgManual=false, pgAberta=false, pgAba="hoje", pgBusca="", pgErro="";
+const pgLer=k=>{ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } };
+const pgGuardar=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+let pgLocais=new Set(pgLer(PG_FEITAS)||[]);
+const pgFeito=x=>!!x.feita||pgLocais.has(x.os);
+function pgFeita(os){ os=String(os||"").trim(); if(!os) return; pgLocais.add(os); pgGuardar(PG_FEITAS,[...pgLocais].slice(-400)); pgManual=false; pgAberta=false; }
+const pgDaTela=()=>PG_L.filter(x=>PGA.daTela(x));
+const pgTem=()=>pgDaTela().length>0;
+const pgOrd=(a,b)=>(a.data||"9").localeCompare(b.data||"9")||(a.ini||"99").localeCompare(b.ini||"99")||a.mp.localeCompare(b.mp);
+async function pgCarregar(manual){
+  try{ const r=await PGA.srv("listarProgramacao"); PG_L=(r&&r.itens)||[]; PG_EM=new Date().toISOString(); pgErro=r&&r.aviso||""; pgGuardar(PG_CACHE,{itens:PG_L,em:PG_EM}); if(manual) toast("OS programadas atualizadas."); }
+  catch(e){ if(manual) toast(e&&e.message==="offline"?"Sem internet: mostrando as OS baixadas antes.":"Não foi possível atualizar as OS programadas."); }
+  pgSync();
+}
+function pgIniciar(){
+  const c=pgLer(PG_CACHE); if(c&&Array.isArray(c.itens)){ PG_L=c.itens; PG_EM=c.em||""; }
+  const vazia=!pgTem(); pgSync(); pgCarregar().then(()=>{ if(vazia && pgTem() && PGA.chegou) PGA.chegou(); });
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden && Date.now()-Date.parse(PG_EM||0)>120000) pgCarregar(); });
+  setInterval(()=>{ if(!document.hidden && navigator.onLine!==false) pgCarregar(); },300000);
+}
+/* mostra a lista de OS ou o formulário, conforme o que está em andamento */
+function pgSync(){
+  const c=$("#pg"); if(!c) return; const f=$("#frm"), emNova=PGA.naTela();
+  const some=!!editing||!PGA.usa(); const cheio=PGA.temPreenchimento();
+  const lista=!some && pgTem() && (pgAberta || (!cheio && !pgManual));
+  f.hidden=lista; if(emNova) $("#bar").hidden=lista;
+  c.hidden=some||(!PG_L.length&&!pgErro); if(c.hidden) return;
+  if(lista) pgLista(c); else pgResumo(c);
+}
+function pgResumo(c){
+  const x=PG_L.find(y=>y.os===S.os), nada=!pgTem();
+  const outras=PGA.outras();
+  c.replaceChildren(el("div",{class:"pg-res"}, el("span",{text: x?`OS programada ${x.os}${x.data?" · "+fmtD(x.data).slice(0,5):""}${x.ini?" às "+x.ini:""}` : nada?(pgErro||"Nenhuma OS programada para este checklist. Preencha à mão."):"Preenchendo à mão, sem OS programada."}),
+    nada?el("button",{type:"button",class:"btn sm",text:"Atualizar",onclick:()=>pgCarregar(true)}):el("button",{type:"button",class:"btn sm",text:x?"Trocar OS":"Ver OS programadas",onclick:()=>{ pgAberta=true; pgSync(); scrollTo(0,0); }})), ...(outras?[outras]:[]));
+}
+function pgLista(c){
+  const h=today(), L=pgDaTela().sort(pgOrd);
+  const G={hoje:L.filter(x=>x.data===h), atras:L.filter(x=>x.data&&x.data<h&&!pgFeito(x)), outros:L.filter(x=>!x.data||x.data>h)};
+  const pend=l=>l.filter(x=>!pgFeito(x)).length;
+  const foco=document.activeElement&&document.activeElement.id==="pg-q";
+  const q=el("input",{type:"search",id:"pg-q",placeholder:"Buscar OS, código ou local","aria-label":"Buscar OS programada",value:pgBusca});
+  q.addEventListener("input",()=>{ pgBusca=q.value; corpo(); });
+  const abas=el("div",{class:"pg-abas"}, ...[["hoje",`Hoje (${pend(G.hoje)})`],["atras",`Atrasadas (${G.atras.length})`],["outros",`Outros dias (${pend(G.outros)})`]].map(([k,t])=>{ const b=el("button",{type:"button",class:"chip","aria-pressed":String(pgAba===k),text:t}); b.onclick=()=>{ pgAba=k; pgBusca=""; pgSync(); }; return b; }));
+  const box=el("div",{class:"pg-l"});
+  function corpo(){
+    const p=norm(pgBusca).trim().split(/\s+/).filter(Boolean);
+    const l=(p.length?L.filter(x=>{ const k=norm([x.os,x.mp,x.ativo,x.desc,x.local].join(" ")); return p.every(t=>k.includes(t)); }):G[pgAba]).slice().sort((a,b)=>pgFeito(a)-pgFeito(b)||pgOrd(a,b));
+    let dia=null; const out=[];
+    for(const x of l.slice(0,150)){ const d=x.data||"";
+      if((pgAba!=="hoje"||p.length)&&d+pgFeito(x)!==dia){ dia=d+pgFeito(x); out.push(el("div",{class:"pg-d",text:(d?fmtD(d):"Sem dia definido na semana")+(pgFeito(x)?" · feitas":"")})); }
+      out.push(pgLinha(x)); }
+    if(!out.length) out.push(el("div",{class:"pg-v",text:p.length?"Nenhuma OS programada com essa busca.":pgAba==="hoje"?"Nenhuma OS programada para hoje.":pgAba==="atras"?"Nenhuma OS atrasada.":"Nenhuma OS nos outros dias."}));
+    box.replaceChildren(...out);
+  }
+  corpo();
+  const mao=el("button",{type:"button",class:"btn",text:"Não achei a OS: preencher à mão"}); mao.onclick=()=>{ pgManual=true; pgAberta=false; pgSync(); scrollTo(0,0); };
+  const outras=PGA.outras();
+  c.replaceChildren(el("div",{class:"pg-h"}, el("b",{text:"OS programadas"}), el("button",{type:"button",class:"btn sm",text:"Atualizar",onclick:()=>pgCarregar(true)})), q, abas, box, mao,
+    ...(outras?[outras]:[]), el("div",{class:"pg-e",text:PG_EM?"Lista baixada em "+new Date(PG_EM).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):""}));
+  if(foco){ const n=$("#pg-q"); n.focus(); try{ n.setSelectionRange(n.value.length,n.value.length); }catch(e){} }
+}
+function pgLinha(x){
+  const ok=pgFeito(x); const b=el("button",{type:"button",class:"btn sm "+(ok?"":"primary"),text:ok?"Fazer de novo":"Executar","aria-label":`${ok?"Fazer de novo":"Executar"} a OS ${x.os}`}); b.onclick=()=>pgEscolher(x);
+  return el("div",{class:"pg-i"+(ok?" ok":"")}, el("div",{class:"pg-t",text:x.ini||"--:--"}),
+    el("div",{class:"pg-c"}, el("b",{text:"OS "+x.os}), el("span",{text:" · "+x.mp}), el("div",{text:x.desc}), el("small",{text:[x.local,x.eq].filter(Boolean).join(" · ")})),
+    el("div",{class:"pg-b"}, ok?el("span",{class:"pill ok",text:"feita"}):null, b));
+}
+let pgArm=0;
+function pgEscolher(x){
+  if(S.os===x.os && PGA.temPreenchimento()){ pgAberta=false; pgSync(); return; }
+  if(PGA.temPreenchimento() && Date.now()-pgArm>4000){ pgArm=Date.now(); toast("Há um checklist em andamento. Toque de novo para descartá-lo e abrir esta OS."); return; }
+  pgArm=0; pgAberta=false; pgManual=false; PGA.abrir(x); S.os=x.os; S.osProg=x.os; $("#errs").hidden=true; saveDraft(); renderAll(); scrollTo(0,0);
+}
+/* ativo escolhido à mão: se houver uma OS programada para ele, preenche o número */
+function pgAuto(mp, ativo){
+  if(editing) return; if(S.os && S.os!==S.osProg) return;
+  const l=PG_L.filter(x=>!pgFeito(x) && (mp?x.mp===mp:true) && (!ativo||x.ativo===ativo)); const d=S.data||today();
+  const x=l.find(y=>y.data===d) || (l.filter(y=>!y.data||y.data<=d).length===1 ? l.find(y=>!y.data||y.data<=d) : null);
+  const os=x?x.os:""; if(os!==S.os){ S.os=os; S.osProg=os; $("#os").value=os; if(os) toast(`OS programada ${os} preenchida. Confira.`); }
+}
+/* cada OS abre no checklist do tipo de ativo; o que não tem checklist aparece numa lista à parte */
+const PG_MOD={HDRT:"hidrante",PAIC:"gas",PTCF:"porta",CSBM:"bomba",SPKL:"vga",PREC:"poco",MBOM:"equip",QCMD:"equip",CONI:"equip",PRES:"equip",FLUX:"equip",INET:"equip",INAP:"equip",ETVL:"equip",RSVT:"equip",RSFB:"equip"}, PG_NOME={hidrante:"Hidrante",gas:"Gás inerte",porta:"Porta corta-fogo",bomba:"Casa de bombas",vga:"VGA",poco:"Poço de recalque",equip:"Equipamentos"};
+const pgModAtual=()=>{ const m=(document.body.dataset.mod||"").trim(); return PG_NOME[m]?m:"hidrante"; };
+const pgModDe=x=>PG_MOD[String(x.ativo||"").slice(0,4)]||"";
+const PGA={ srv:run, daTela:x=>pgModDe(x)===pgModAtual(), usa:()=>true, naTela:()=>VIEW!=="#registros",
+  temPreenchimento:()=>!!(S.ativo||S.tag||S.os||S.obs||photos.some(Boolean)||Object.keys(S.it||{}).some(k=>S.it[k]&&Object.keys(S.it[k]).length)),
+  outras(){ const h=today(), P=PG_L.filter(x=>!pgFeito(x)), n={}; for(const x of P) if(x.data&&x.data<=h){ const m=pgModDe(x); if(m&&m!==pgModAtual()) n[m]=(n[m]||0)+1; }
+    const links=document.querySelectorAll("nav.mods a"), ord=Object.keys(PG_NOME);
+    const sem=P.filter(x=>!pgModDe(x)).sort(pgOrd), box=el("div",{class:"pg-o"});
+    if(Object.keys(n).length) box.append(el("div",{}, "Também pendentes até hoje: ", ...ord.filter(m=>n[m]).map(m=>{ const a=links[ord.indexOf(m)]; return a?el("a",{href:a.getAttribute("href"),target:a.getAttribute("target")||"_top",text:`${PG_NOME[m]} (${n[m]})`}):el("span",{text:`${PG_NOME[m]} (${n[m]})`}); })));
+    if(sem.length) box.append(el("details",{}, el("summary",{text:`OS programadas sem checklist neste app: ${sem.length}`}), el("div",{class:"pg-e",text:"Estes ativos ainda não têm checklist aqui. Execute e feche direto no Maximo."}), ...sem.slice(0,60).map(x=>el("div",{class:"pg-s",text:`${x.data?fmtD(x.data).slice(0,5):"sem dia"} ${x.ini||""} · OS ${x.os} · ${x.mp} · ${x.desc}`}))));
+    return box.childNodes.length?box:null; },
+  abrir(x){ const resp=S.resp; photos.forEach(p=>p&&URL.revokeObjectURL(p.url)); photos=[null,null,null,null,null]; IDB.clear(); S=blank(); S.resp=resp; S.os=x.os; S.osProg=x.os; PG_ABRIR(x); } };
+const PG_ABRIR=x=>{ const h=HIDX.find(y=>y.ativo===x.ativo); if(h) acPick(h); else { S.tag=x.ativo; S.local=x.local; S.mp=x.mp; } };
+loadDraft(); renderAll(); route(); boot(); pgIniciar(); restaurarFotos(); atualizarBanner().then(()=>{ if(filaN) setTimeout(processarFila,2000); });
 </script>
 
 </body>
